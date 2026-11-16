@@ -1,0 +1,407 @@
+<section class="page" id="p-home">
+  <div class="hero" id="hero"><div class="wrap hero-grid">
+    <div class="hero-main">
+      <p class="eyebrow" data-i="hx_eyebrow">Temporary email</p>
+      <h1 data-i="hx_title">A temporary inbox. A little more control.</h1><p class="sub" data-i="h_sub">Use this address to sign up anywhere. Messages and verification codes show up below automatically.</p>
+      <div class="gen" id="gen" role="group" aria-labelledby="genLabel">
+        <span class="gen-label" id="genLabel" data-i="gen_label">Your temporary address</span>
+        <output id="addr" aria-label="Your temporary email address"></output>
+        <div class="gen-actions"><button class="btn w" id="bCopy"><svg class="i" data-ic="copy"></svg><span data-i="copy">Copy</span></button><button class="btn g" id="bGen"><svg class="i" data-ic="plus"></svg><span data-i="gen">Generate</span></button><button class="btn g" id="bDel"><svg class="i" data-ic="trash"></svg><span data-i="del">Delete</span></button></div>
+      </div>
+      <div class="expiry" id="expiryWrap"><span class="timer-ring" id="timerRing" aria-hidden="true"></span><p class="stat" id="exp" aria-live="off"></p></div>
+      <p class="stat" id="stat" role="status"></p>
+      <a class="hero-link" href="/" data-goto="how"><span data-i="hx_how">See how it works</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 360 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="28" y="24" width="288" height="206" rx="18" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.38)" stroke-width="1.5"/>
+        <path d="M28 66h288" stroke="rgba(255,255,255,.26)" stroke-width="1.5"/>
+        <circle cx="52" cy="45" r="5" fill="rgba(255,255,255,.5)"/><rect x="66" y="41" width="70" height="8" rx="4" fill="rgba(255,255,255,.3)"/>
+        <rect x="40" y="80" width="264" height="44" rx="10" fill="rgba(255,255,255,.13)"/>
+        <circle cx="64" cy="102" r="12" fill="rgba(255,255,255,.55)"/><rect x="88" y="94" width="130" height="8" rx="4" fill="rgba(255,255,255,.62)"/><rect x="88" y="108" width="86" height="7" rx="3.5" fill="rgba(255,255,255,.34)"/>
+        <circle cx="64" cy="152" r="12" fill="rgba(255,255,255,.3)"/><rect x="88" y="144" width="110" height="8" rx="4" fill="rgba(255,255,255,.3)"/><rect x="88" y="158" width="150" height="7" rx="3.5" fill="rgba(255,255,255,.18)"/>
+        <circle cx="64" cy="200" r="12" fill="rgba(255,255,255,.3)"/><rect x="88" y="192" width="96" height="8" rx="4" fill="rgba(255,255,255,.3)"/><rect x="88" y="206" width="120" height="7" rx="3.5" fill="rgba(255,255,255,.18)"/>
+        <rect x="204" y="190" width="128" height="88" rx="14" fill="#2049CF" stroke="#fff" stroke-width="3.2"/>
+        <path d="M212 200l56 38 56-38M212 270l40-34M324 270l-40-34" stroke="#fff" stroke-width="3.2"/>
+      </svg>
+    </div>
+  </div></div>
+  <div class="wrap">
+    <div class="mail">
+      <div class="list">
+        <div class="lh"><h2><span data-i="inbox">Inbox</span> <span class="cnt" id="cnt">0</span></h2><span class="lh-a"><button class="btn s" id="bSet" type="button"><svg class="i" data-ic="gear" aria-hidden="true"></svg></button><button class="btn s" id="bRef"><svg class="i" data-ic="refresh"></svg><span data-i="refresh">Refresh</span></button></span></div>
+        <div class="inbox-tools" role="search">
+          <div class="sfield"><svg class="i" data-ic="search" aria-hidden="true"></svg><button type="button" class="s-clear" id="sClear" hidden data-ai="x_clear">×</button><input id="inboxSearch" type="search" autocomplete="off" placeholder="Search messages" aria-label="Search inbox messages"></div>
+          <select id="inboxFilter" aria-label="Filter messages"><option value="all">All messages</option><option value="unread">Unread</option><option value="read">Read</option><option value="code">Contains code</option></select><p class="s-count" id="sCount" role="status" aria-live="polite"></p>
+        </div>
+        <aside class="tm-onboard" id="tmOnboard" role="region" aria-labelledby="onbT" hidden><div class="onb-top"><span class="onb-step" id="onbStep"></span><button type="button" class="onb-skip" id="onbDismiss"></button></div><b id="onbT"></b><p id="onbP"></p><p class="onb-cav" id="onbC" hidden></p><div class="onb-nav"><button type="button" class="btn s" id="onbBack"></button><button type="button" class="btn p" id="onbNext"></button></div><div class="onb-dots" id="onbDots" aria-hidden="true"></div><a href="#/guide" id="onbG"></a></aside>
+        <ul id="list" aria-label="Inbox messages"></ul>
+        <div class="empty" id="empty" role="status" aria-live="polite"><svg class="logo" viewBox="0 0 48 41"><rect x="3" y="3" width="42" height="35" rx="8"/><path d="M10 11l14 8 14-8M10 20l28 13M38 20L10 33"/></svg><b data-i="e_t">No messages yet</b><span data-i="e_b">Send something to your address. We check for new mail every few seconds.</span></div>
+      </div>
+      <article class="reader" id="reader">
+        <div class="ph" id="ph" data-i="select">Select a message to read it here.</div>
+        <div id="rd" style="display:none;flex-direction:column;flex:1;min-width:0">
+          <div class="rh">
+            <button class="ib back" id="bBack" data-ic="back" aria-label="Back"></button>
+            <div style="min-width:0;flex:1"><div id="rs" role="heading" aria-level="3"></div><p id="rf"></p></div>
+            <div class="ra"><button class="btn s" id="bOtp"><svg class="i" data-ic="key"></svg><span data-i="code">Copy code</span></button><button class="btn s" id="bRep" aria-label="Report"><svg class="i" data-ic="flag"></svg></button></div>
+          </div>
+          <div class="det" id="det"></div><div class="susp" id="susp" role="note" hidden></div>
+          <div class="rb" id="rb"></div>
+        </div>
+      </article>
+    </div>
+    <div class="sec" id="hsec" style="display:none"><h2 data-i="s_hist">Smart OTP history</h2><div class="hf" id="hf"></div><div id="hl2"></div></div>
+
+    <ul class="trust rv" id="trust" aria-label="TachiMail">
+      <li><svg class="i" data-ic="bolt"></svg><span data-i="tr1">Address created automatically</span></li>
+      <li><svg class="i" data-ic="inbox"></svg><span data-i="tr2">Temporary inbox, about one hour</span></li>
+      <li><svg class="i" data-ic="mail"></svg><span data-i="tr3">Read messages in one place</span></li>
+      <li><svg class="i" data-ic="free"></svg><span data-i="tr4">No account needed</span></li>
+    </ul>
+
+    <section class="sx" id="how" aria-labelledby="howT">
+      <div class="hs-head rv"><p class="hs-kicker" data-i="how_k">How it works</p><h2 id="howT" data-i="how_t">How it works</h2><p data-i="how_s">Five simple steps, no account needed.</p></div>
+      <div class="flowwrap">
+      <ol class="flow" id="howFlow">
+        <li><h3 data-i="s1t">Copy your address</h3><p data-i="s1d">Your inbox is created the moment the page opens. There is nothing to sign up for.</p><span class="flow-tag" data-i="s1g">No account · No password</span></li>
+        <li><h3 data-i="s2t">Use it to sign up</h3><p data-i="s2d">Paste it into any form that asks for an email, so your real address stays private.</p><span class="flow-tag" data-i="s2g">Keeps your real inbox clean</span></li>
+        <li><h3 data-i="s3t">Wait for the message</h3><p data-i="s3d">TachiMail checks for new mail every 8 seconds. Press Refresh to check right now.</p><span class="flow-tag" data-i="s3g">Checks automatically</span></li>
+        <li><h3 data-i="s4t">Read it, take the code</h3><p data-i="s4d">Verification codes and links are found for you. Tap Copy code to take the OTP, or open the link.</p><span class="flow-tag" data-i="s4g">Codes · Links · OTP Center</span></li>
+        <li><h3 data-i="s5t">Finish and clear up</h3><p data-i="s5d">Addresses expire on their own. Delete the inbox when you are done, or generate a new address any time.</p><span class="flow-tag" data-i="s5g">Expires on its own</span></li>
+      </ol>
+      <button type="button" class="ftrav" id="flowTrav" role="slider" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" data-ai="flow_a"><svg class="i" data-ic="mail" aria-hidden="true"></svg></button>
+      </div>
+      <p class="flow-hint" id="flowHint" data-i="flow_hint">Drag the envelope along the path, or use the arrow keys.</p>
+    </section>
+
+    <section class="sx" id="why" aria-labelledby="whyT">
+      <div class="hs-head rv"><p class="hs-kicker" data-i="why_k">Why TachiMail</p><h2 id="whyT" data-i="why_t">Made for the one-time sign-up.</h2><p data-i="why_s">A short-lived inbox that keeps your real address out of forms you will not come back to.</p></div>
+      <div class="why">
+        <div class="why-feature rv">
+          <div class="ic"><svg class="i" data-ic="key"></svg></div>
+          <h3 data-i="wf_t">Codes found for you</h3><p data-i="wf_d">TachiMail looks through each message for verification codes and links, so you can copy or open them in one tap instead of scrolling through the email.</p>
+          <div class="why-chips"><span data-i="wf_c1">Codes</span><span data-i="wf_c2">Verification links</span><span data-i="wf_c3">Expiry time</span><span data-i="wf_c4">Sending service</span></div>
+        </div>
+        <ul class="why-list rv" id="whyList"></ul>
+      </div>
+    </section>
+
+    <section class="home-reviews sx" id="homeReviews" aria-labelledby="homeReviewsTitle" aria-roledescription="carousel">
+      <div class="reviews-intro rv">
+        <div class="reviews-kicker"><span class="reviews-kicker-dot"></span><span data-i="rv_kicker">Reviews</span></div>
+        <h2 id="homeReviewsTitle" data-i="rv_home_title">What users say</h2>
+        <p class="rv-notice" data-i="rv_sample_notice">These are sample reviews that show the planned layout. They are not real customers. Real reviews will replace them once users share them and agree to publish.</p>
+        <button class="btn s" id="rvWrite" type="button" hidden data-i="rv_write">Write a review</button>
+        <div class="reviews-controls">
+          <button class="review-arrow" id="reviewPrev" type="button" aria-label="Previous reviews"><svg class="i" data-ic="arrowl" aria-hidden="true"></svg></button>
+          <div class="review-dots" id="reviewDots" role="group"></div>
+          <button class="review-arrow" id="reviewNext" type="button" aria-label="Next reviews"><svg class="i" data-ic="arrowr" aria-hidden="true"></svg></button>
+        </div>
+      </div>
+      <div class="reviews-stage rv" aria-live="off">
+        <div class="reviews-cards" id="reviewCards"></div>
+      </div>
+    </section>
+
+    <!-- Developer portfolio and project showcase are intentionally kept off the Home page. -->
+
+    <section class="sx devstory" id="developer"></section>
+
+    <section class="sx" id="privacy-highlights" aria-labelledby="pvT">
+      <div class="priv rv">
+        <div class="hs-head"><p class="hs-kicker" data-i="pv_k">Privacy and safety</p><h2 id="pvT" data-i="pv_t">Clear about what it does.</h2><p data-i="pv_s">A short summary. The full Privacy Policy has the details.</p>
+          <div class="priv-links"><a class="link-arrow" href="/privacy/" data-i="pv_l1">Read the Privacy Policy</a><a class="link-arrow" href="#/safe" data-i="home_safety_link">Read all safety tips</a></div></div>
+        <ul class="priv-points">
+          <li><b data-i="pv1t">Short-lived inbox</b><span data-i="pv1d">The session timer is about one hour unless the provider supplies another expiry. Timer end does not confirm provider-side deletion.</span></li>
+          <li><b data-i="pv2t">Remote images blocked</b><span data-i="pv2d">Images inside emails stay blocked until you choose to load them.</span></li>
+          <li><b data-i="pv3t">Sandboxed viewing</b><span data-i="pv3d">Message content opens in an isolated frame with a strict content policy.</span></li>
+          <li><b data-i="pv4t">Outside mail providers</b><span data-i="pv4d">Mail is handled by third-party providers, not by a TachiMail mailbox database. What they store depends on their own policies.</span></li>
+        </ul>
+        <div class="priv-note"><svg class="i" data-ic="shield"></svg><div><b data-i="home_safety_t">A quick safety reminder</b><span data-i="home_safety_d">Temporary inboxes may be accessible to others. Do not use this address for banking, important accounts, private documents or password recovery.</span></div></div>
+      </div>
+    </section>
+
+    <section class="sx" id="faq-preview" aria-labelledby="fpT">
+      <div class="faqp">
+        <div class="hs-head rv"><p class="hs-kicker" data-i="fp_k">FAQ</p><h2 id="fpT" data-i="fp_t">Quick answers</h2><p data-i="fp_s">The questions people ask most. Every topic is in the full FAQ.</p><a class="link-arrow" href="/faq/" data-i="fp_all">See all questions</a></div>
+        <div class="acc rv" id="faqPreview"></div>
+      </div>
+    </section>
+
+    <section class="fcta rv" id="final-cta" aria-labelledby="fcT">
+      <div><h2 id="fcT" data-i="fc_t">Ready when you are.</h2><p data-i="fc_d">Get a temporary address and keep your real inbox clear.</p></div>
+      <button class="btn w" id="bFinalCta" type="button" data-i="fc_b">Create temporary email</button>
+    </section>
+  </div>
+</section>
+<section class="page" id="p-features"><div class="ph1"><div class="wrap"><h1 data-i="n_feat">Services</h1><p class="lead" data-i="f_lead">Everything you need to keep your real inbox clean.</p></div></div>
+  <div class="wrap sec"><div class="grid" id="fgrid"><div class="card rv in" style=""><div class="ic"><svg class="i" data-ic="free" viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"></path></svg></div><h2 class="sh">Free, no sign-up</h2><p>No account, no subscription and no limit on how many messages you receive.</p></div><div class="card rv in" style=""><div class="ic"><svg class="i" data-ic="bolt" viewBox="0 0 24 24"><path d="M13 2L3 14h8l-1 8 10-12h-8z"></path></svg></div><h2 class="sh">Instant inbox</h2><p>Your address is created automatically and the inbox refreshes every few seconds.</p></div><div class="card rv in" style=""><div class="ic"><svg class="i" data-ic="key" viewBox="0 0 24 24"><g class="ic-key"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2L20 3M16 7l3 3"></path></g></svg></div><h2 class="sh">Smart OTP</h2><p>Codes and verification links are found in every email, so you can copy or open them with one tap.</p></div><div class="card rv in" style=""><div class="ic"><svg class="i" data-ic="shield" viewBox="0 0 24 24"><path class="ic-draw" pathLength="1" d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path class="ic-draw ic-tick" pathLength="1" d="M9 12l2 2 4-4"></path></svg></div><h2 class="sh">Safer message view</h2><p>Message content is shown in a sandbox, so scripts inside an email cannot run.</p></div><div class="card rv in" style=""><div class="ic"><svg class="i" data-ic="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></div><h2 class="sh">Bangla and English</h2><p>Switch the language from the top bar at any time.</p></div><div class="card rv in" style=""><div class="ic"><svg class="i" data-ic="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></div><h2 class="sh">Light and dark mode</h2><p>Pick the theme that is easier on your eyes. Your choice is remembered.</p></div></div></div></section>
+<section class="page" id="p-about"><div class="ph1"><div class="wrap"><h1>THE STORY OF TACHIN AHMED RION</h1><p class="lead">Beyond the Age — A Journey of Dreams, Struggles &amp; Creation. · একটি বয়স নয়, একটি যাত্রার গল্প।</p></div></div>
+  <div class="wrap body">
+<div class="wrap body story-page">
+  <div class="story-progress" aria-hidden="true"><span id="storyProgressBar"></span></div>
+  <nav class="story-chapter-nav" aria-label="Story chapters">
+    <a href="#story-ch01">Beginning</a><a href="#story-ch02">First Code</a><a href="#story-ch05">Leadership</a><a href="#story-ch06">Business</a><a href="#story-ch09">Projects</a><a href="#story-ch12">Future</a>
+  </nav>
+
+  <section class="story-opening rv">
+    <div class="story-opening-copy">
+      <p class="story-eyebrow"><span class="story-eyebrow-dot"></span> THE STORY OF TACHIN AHMED RION</p>
+      <h2>BEYOND<br><span>THE AGE.</span></h2>
+      <p class="story-subtitle">A Journey of Dreams, Struggles &amp; Creation.</p>
+      <p class="story-bangla">একটি বয়স নয়, একটি যাত্রার গল্প।</p>
+      <p class="story-intro">একটি ছোটবেলার কৌতূহল থেকে শুরু হওয়া যাত্রা—প্রযুক্তি, শেখা, নেতৃত্ব, উদ্যোগ এবং নতুন কিছু তৈরি করার গল্প।</p>
+      <a class="story-scroll" href="#story-ch01"><span class="story-scroll-line"></span> SCROLL TO EXPLORE</a>
+    </div>
+    <div class="story-opening-visual">
+      <div class="story-orbit story-orbit-a"></div><div class="story-orbit story-orbit-b"></div>
+      <div class="story-portrait-frame"><img class="story-portrait-img" alt="Tachin Ahmed Rion — Developer and Founder of TachiMail" src="/assets/img/fce16f3ce0.jpg"><span class="story-portrait-index">01 / THE JOURNEY</span></div>
+      <span class="story-visual-caption">DREAM. LEARN. BUILD. REPEAT.</span>
+    </div>
+  </section>
+
+  <section class="story-timeline-intro rv">
+    <p class="story-kicker">A JOURNEY IN CHAPTERS</p><h2>Every chapter<br><em>built the next.</em></h2>
+    <p>এই গল্পের প্রতিটি অধ্যায় একেকটি শেখা, সিদ্ধান্ত এবং নতুন অভিজ্ঞতার অংশ।</p>
+  </section>
+
+  <div class="story-chapters">
+    <article class="story-chapter rv" id="story-ch01"><span class="story-chapter-no">01</span><div><p class="story-kicker">THE BEGINNING</p><h3>Before the World Knew His Name</h3>
+      <p>প্রতিটি মানুষের জীবনে কিছু গল্প থাকে, যেগুলো বাইরে থেকে কখনোই বোঝা যায় না। তাচিন আহমেদ রিয়নের গল্পটাও তেমনই। ছোটবেলা থেকেই তাঁর চিন্তাভাবনা ছিল কিছুটা আলাদা। যখন অন্য শিশুরা সাধারণ খেলাধুলা আর দৈনন্দিন আনন্দে ব্যস্ত, তখন তাঁর মাথায় ঘুরত প্রযুক্তি, কম্পিউটার এবং নতুন কিছু তৈরি করার চিন্তা।</p>
+      <p>তাঁর বয়স যখন মাত্র ৬–৭ বছর, তখন থেকেই তাঁর মনে একটি বিশেষ স্বপ্ন জায়গা করে নেয়—তিনি একদিন হ্যাকার হবেন। প্রযুক্তি সম্পর্কে জানার, বোঝার এবং নিজের দক্ষতায় কিছু তৈরি করার আগ্রহ ধীরে ধীরে তাঁর জীবনের একটি গুরুত্বপূর্ণ অংশ হয়ে ওঠে।</p></div></article>
+
+    <article class="story-chapter rv" id="story-ch02"><span class="story-chapter-no">02</span><div><p class="story-kicker">THE FIRST CODE</p><h3>A Child with a Programmer’s Dream</h3>
+      <p>প্রযুক্তির প্রতি আগ্রহ থেকেই প্রোগ্রামিং শেখার যাত্রা শুরু। প্রায় দুই বছর ধরে চেষ্টা করে তিনি Python এবং Java শেখেন। ধীরে ধীরে ছোটখাটো প্রোগ্রামিংয়ের কাজও করতে শুরু করেন।</p>
+      <p>তাঁর কাছে কোডিং ছিল শুধু কয়েকটি নির্দেশনা লেখা নয়; বরং নিজের চিন্তাকে বাস্তবে রূপ দেওয়ার একটি মাধ্যম। একটি সমস্যা দেখা দিলে সেটির সমাধান খোঁজা, নতুন কিছু পরীক্ষা করা এবং নিজের শেখা জ্ঞান দিয়ে কিছু তৈরি করার অভ্যাস গড়ে উঠতে থাকে।</p>
+      <blockquote>He wasn’t just learning to code. He was learning how to create.</blockquote></div></article>
+
+    <article class="story-chapter rv" id="story-ch03"><span class="story-chapter-no">03</span><div><p class="story-kicker">THE FIRST TEAM</p><h3>From Individual Skills to Collective Dreams</h3>
+      <p>শুধু নিজের জন্য কাজ করার মধ্যে তিনি সীমাবদ্ধ থাকেননি। একসময় ক্লায়েন্ট সংগ্রহের চেষ্টা শুরু করেন। ধীরে ধীরে কয়েকজন মানুষের সঙ্গে কাজ করার সুযোগ তৈরি হয় এবং ৩–৪ জনের একটি ছোট টিম গঠন করেন।</p>
+      <p>এটি ছিল তাঁর নেতৃত্ব দেওয়ার প্রাথমিক অভিজ্ঞতাগুলোর একটি। কীভাবে কাজ ভাগ করে দিতে হয়, কীভাবে অন্যদের সঙ্গে যোগাযোগ রাখতে হয় এবং কীভাবে একটি কাজ সম্পন্ন করতে হয়—এসব বিষয়ে বাস্তব অভিজ্ঞতা অর্জন করতে থাকেন।</p></div></article>
+
+    <article class="story-chapter rv" id="story-ch04"><span class="story-chapter-no">04</span><div><p class="story-kicker">THE FREELANCING ERA</p><h3>Learning Everything, Building Possibilities</h3>
+      <p>ফ্রিল্যান্সিং জগতে প্রবেশের সিদ্ধান্ত নেওয়ার পর তাঁর শেখার পরিধি আরও বড় হয়ে যায়। Digital Marketing, Graphic Design, Web Design, Web Development, Programming এবং Online Business Management—বিভিন্ন বিষয়ে দক্ষতা অর্জনের চেষ্টা শুরু করেন।</p>
+      <p>উদ্দেশ্য ছিল অনলাইনে একটি পূর্ণাঙ্গ কাজের পরিবেশ তৈরি করার মতো দক্ষতা অর্জন করা। তিনি শুধু ডিজাইন করতে চাননি; ডিজাইন কীভাবে ওয়েবে বাস্তবায়িত হয়, একটি ওয়েবসাইট কীভাবে কাজ করে, কীভাবে ক্লায়েন্ট পাওয়া যায় এবং কীভাবে একটি ডিজিটাল সার্ভিস পরিচালনা করতে হয়, সেসবও জানতে চেয়েছিলেন।</p></div></article>
+
+    <article class="story-chapter rv" id="story-ch05"><span class="story-chapter-no">05</span><div><p class="story-kicker">AGE 12 · A NEW LEADERSHIP CHAPTER</p><h3>They Applied. Then They Discovered His Age.</h3>
+      <p>মাত্র ১২ বছর বয়সে তিনি আবারও একটি নতুন টিম গঠন করেন। টিম মেম্বার নিয়োগের জন্য প্রচারণা চালালে কয়েকজন আগ্রহী ব্যক্তি আবেদন করেন। পরে যখন তাঁরা জানতে পারেন, যিনি এই টিম পরিচালনা করছেন তাঁর বয়স মাত্র ১২ বছর, তখন বিষয়টি তাঁদের কাছে কিছুটা অবিশ্বাস্য মনে হয়।</p>
+      <p>বয়সের বিষয়টি জানার পরও তিনি নিজের পরিকল্পনা থেকে সরে আসেননি। ধীরে ধীরে প্রত্যেককে আলাদা দায়িত্ব বুঝিয়ে দেন। কে কোন কাজ করবেন, কীভাবে কাজ এগোবে এবং কীভাবে টিমের মধ্যে সমন্বয় থাকবে, সেসব গুছিয়ে নিতে শুরু করেন। প্রায় এক বছরের মধ্যে সেই টিম পরিচিতি লাভ করতে শুরু করে।</p></div></article>
+
+    <article class="story-chapter rv" id="story-ch06"><span class="story-chapter-no">06</span><div><p class="story-kicker">THE ENTREPRENEURIAL DREAM</p><h3>The Birth of VintøreX Shop.bd</h3>
+      <p>প্রযুক্তি ও ডিজিটাল সার্ভিসের পাশাপাশি নিজের একটি ই-কমার্স ব্যবসা গড়ে তোলার স্বপ্ন তৈরি হচ্ছিল। ২০২৪ সালের জুলাইয়ের কোটা আন্দোলনের সময় এই ব্যবসার ধারণাটি আসে। প্রাথমিক পরিকল্পনা ও যাত্রার পেছনে ছিল মাত্র ৫,০০০ টাকার একটি ছোট উদ্যোগ।</p>
+      <p><strong>VintøreX Shop.bd</strong>—শুরুতে পরিকল্পনা যতটা ছোট ছিল, স্বপ্নটা ছিল তার চেয়ে অনেক বড়। দৈনন্দিন প্রয়োজনীয় পণ্য, গ্যাজেট, অ্যাকসেসরিজ, পোশাক, ইলেকট্রনিক্স এবং লাইফস্টাইল পণ্য নিয়ে একটি ই-কমার্স পরিচয় তৈরি করাই ছিল লক্ষ্য। ব্র্যান্ডটির বক্তব্য: <em>Big Choices, Big Deals.</em></p>
+      <p>ডেভেলপারের দেওয়া তথ্য অনুযায়ী, VintøreX Shop.bd-এর মাধ্যমে ইতোমধ্যে ১০,০০০–১৫,০০০-এর বেশি পণ্য ক্রেতাদের কাছে পৌঁছেছে।</p></div></article>
+
+    <article class="story-chapter rv" id="story-ch07"><span class="story-chapter-no">07</span><div><p class="story-kicker">VINTOREX RESELL</p><h3>Turning Business into Opportunity for Others</h3>
+      <p>অনলাইনে ব্যবসা করতে আগ্রহী এমন অনেক তরুণ-তরুণীর নিজস্ব পুঁজি, পণ্য মজুত রাখার জায়গা কিংবা ব্যবসা শুরু করার অভিজ্ঞতা নেই—এই ভাবনা থেকেই তৈরি হয় <strong>Vintorex Resell</strong>।</p>
+      <p>এটি একটি রিসেলিং ও ড্রপশিপিংভিত্তিক উদ্যোগ হিসেবে পরিকল্পিত হয়। মূল ধারণা ছিল, নতুন উদ্যোক্তারা নিজস্ব পণ্য মজুত না রেখেও পণ্য বিক্রির কাজ শুরু করতে পারবেন। ডেভেলপারের দেওয়া তথ্য অনুযায়ী, এই উদ্যোগের মাধ্যমে প্রায় ৩,০০০-এর বেশি তরুণ-তরুণীকে রিসেলিংয়ের সুযোগের সঙ্গে যুক্ত করা হয়েছে।</p></div></article>
+
+    <article class="story-chapter rv" id="story-ch08"><span class="story-chapter-no">08</span><div><p class="story-kicker">VINTOXBD IT INSTITUTE</p><h3>Building Skills, Creating Success Stories</h3>
+      <p>প্রযুক্তির প্রতি ছোটবেলার আগ্রহই একসময় তাঁকে আরেকটি উদ্যোগের দিকে নিয়ে যায়—<strong>VintoxBd IT Institute</strong>। এটি তাঁর প্রযুক্তি শিক্ষা এবং ডিজিটাল সার্ভিসকেন্দ্রিক উদ্যোগ। এখানে ডিজিটাল মার্কেটিং, ওয়েব ডেভেলপমেন্ট, গ্রাফিক ডিজাইন এবং বিভিন্ন ডিজিটাল দক্ষতা নিয়ে কাজ করার পরিকল্পনা ও কার্যক্রম রয়েছে।</p>
+      <p>ডেভেলপারের দেওয়া তথ্য অনুযায়ী, প্রতিষ্ঠানটি বিভিন্ন বড় কোম্পানির সঙ্গে কাজের চুক্তি করেছে এবং ১০,০০০-এর বেশি শিক্ষার্থীর সার্টিফিকেশন ও ক্যারিয়ার উন্নয়নের কার্যক্রমে যুক্ত হয়েছে। যোগ্য শিক্ষার্থীদের জন্য চাকরি ও কাজের সুযোগ তৈরির বিষয়টিও এই উদ্যোগের একটি লক্ষ্য।</p></div></article>
+
+    <article class="story-chapter rv" id="story-ch09"><span class="story-chapter-no">09</span><div><p class="story-kicker">BEYOND ONE BUSINESS</p><h3>A Mind That Never Stopped Creating</h3>
+      <p>একটি ব্র্যান্ড তৈরি করার পর আরেকটি নতুন ধারণা, একটি প্রজেক্ট শেষ করার পর আরেকটি নতুন পরিকল্পনা—এই ধারাবাহিকতার মধ্যেই তাঁর অন্যান্য উদ্যোগ ও প্রযুক্তিনির্ভর প্রজেক্টের যাত্রা শুরু হয়।</p>
+      <div class="story-brand-grid">
+        <div class="story-brand"><span class="story-brand-icon" data-story-icon="shop"></span><b>VintøreX Shop.bd</b><small>নিজস্ব ই-কমার্স ব্র্যান্ড ও অনলাইন ব্যবসার উদ্যোগ।</small></div>
+        <div class="story-brand"><span class="story-brand-icon" data-story-icon="resell"></span><b>Vintorex Resell</b><small>রিসেলিং ও ড্রপশিপিংভিত্তিক উদ্যোগ, নতুন উদ্যোক্তাদের সুযোগ দেওয়ার লক্ষ্য নিয়ে।</small></div>
+        <div class="story-brand"><span class="story-brand-icon" data-story-icon="school"></span><b>VintoxBd IT Institute</b><small>প্রযুক্তি শিক্ষা, ডিজিটাল দক্ষতা ও ক্যারিয়ার উন্নয়নকেন্দ্রিক উদ্যোগ।</small></div>
+        <div class="story-brand"><span class="story-brand-icon" data-story-icon="spark"></span><b>Freelancer Tachin</b><small>নিজের পেশাগত পরিচয়, ডিজিটাল সার্ভিস এবং ব্যক্তিগত ব্র্যান্ড।</small></div>
+        <div class="story-brand"><span class="story-brand-icon" data-story-icon="mail"></span><b>TachiMail</b><small>একটি Temporary Email Platform, যেখানে ব্যবহারকারীরা অস্থায়ী ইমেইল ব্যবহারের সুবিধা পান।</small></div>
+        <div class="story-brand"><span class="story-brand-icon" data-story-icon="pen"></span><b>পঞ্চম পৃষ্ঠা</b><small>বাংলা, বাংলিশ এবং ইংরেজি ভাষায় সামাজিক যোগাযোগমাধ্যমের জন্য ক্যাপশন তৈরির অ্যাপ্লিকেশন।</small></div>
+        <div class="story-brand"><span class="story-brand-icon" data-story-icon="brain"></span><b>Tachin AI</b><small>বিভিন্ন AI-ভিত্তিক সুবিধা এক জায়গায় আনার নিজস্ব AI প্ল্যাটফর্মের স্বপ্ন।</small></div>
+        <div class="story-brand"><span class="story-brand-icon" data-story-icon="tools"></span><b>T-Solver</b><small>বাংলাদেশের শিক্ষার্থী ও ব্যবসায়ীদের জন্য প্রযুক্তিনির্ভর সমাধানের উদ্যোগ।</small></div>
+        <div class="story-brand"><span class="story-brand-icon" data-story-icon="heart"></span><b>Sopner Ongikar</b><small>ভবিষ্যতের জন্য আরেকটি স্বপ্ন ও উদ্যোগের ধারণা।</small></div>
+      </div>
+    </div></article>
+
+    <article class="story-chapter rv" id="story-ch10"><span class="story-chapter-no">10</span><div><p class="story-kicker">THE PRESSURE BEHIND THE PROGRESS</p><h3>Not Every Journey Is Visible</h3>
+      <p>বাইরে থেকে একজন মানুষের অর্জন দেখা যায়। কিন্তু সেই অর্জনের পেছনের প্রতিটি দিনের চাপ, পরিশ্রম এবং ব্যক্তিগত সংগ্রাম অন্যদের পক্ষে দেখা সম্ভব হয় না। তাচিনের জীবন নিয়েও মানুষের মধ্যে বিভিন্ন ধারণা রয়েছে। কেউ তাঁকে খামখেয়ালি মনে করেন, কেউ মনে করেন তিনি দায়িত্ব ঠিকভাবে সামলাতে পারেন না।</p>
+      <p>কিন্তু একজন মানুষের একসঙ্গে অনেকগুলো স্বপ্ন, পরিকল্পনা, কাজ এবং দায়িত্ব সামলানোর পেছনে কতটা মানসিক চাপ থাকতে পারে, সেটি সবসময় বাইরে থেকে বোঝা যায় না। তাঁর নিজের ভাষ্য অনুযায়ী, ছোটবেলা থেকেই তাঁকে অনেক কিছু একসঙ্গে সামলাতে হয়েছে। কিছু সময় এসেছে যখন নতুন করে শুরু করতে হয়েছে, আবার কিছু সময় এসেছে যখন নিজের পরিকল্পনা পরিবর্তন করতে হয়েছে।</p></div></article>
+
+    <article class="story-chapter rv" id="story-ch11"><span class="story-chapter-no">11</span><div><p class="story-kicker">THE PERSON BEHIND THE BRANDS</p><h3>More Than a Founder</h3>
+      <p>তাচিন আহমেদ রিয়ন শুধু কয়েকটি প্রতিষ্ঠানের সঙ্গে যুক্ত একটি নাম নন। তিনি একজন শিক্ষার্থী, একজন প্রযুক্তিপ্রেমী, একজন উদ্যোক্তা এবং একজন স্বপ্নবাজ মানুষ। তিনি প্রোগ্রামিং শিখেছেন, ডিজিটাল দক্ষতা অর্জনের চেষ্টা করেছেন, টিম পরিচালনা করেছেন, ব্যবসা গড়েছেন এবং বিভিন্ন প্রযুক্তিনির্ভর প্রজেক্ট নিয়ে কাজ করেছেন।</p>
+      <p>তাঁর গল্পের সবচেয়ে গুরুত্বপূর্ণ বিষয় বয়স কিংবা প্রতিষ্ঠানের সংখ্যা নয়। সবচেয়ে গুরুত্বপূর্ণ বিষয় হলো, একটি ধারণাকে বাস্তবে রূপ দেওয়ার চেষ্টা।</p></div></article>
+
+    <article class="story-chapter rv" id="story-ch12"><span class="story-chapter-no">12</span><div><p class="story-kicker">THE STORY CONTINUES</p><h3>This Is Not the End.</h3>
+      <p>একটি ছোটবেলার স্বপ্ন থেকে শুরু হওয়া যাত্রা আজ বিভিন্ন ব্র্যান্ড, ডিজিটাল উদ্যোগ এবং প্রযুক্তি প্রজেক্টের সঙ্গে যুক্ত হয়েছে। কিন্তু এখনো অনেক কিছু বাকি—আরও শেখার আছে, আরও তৈরি করার আছে, আরও অনেক মানুষের জন্য সুযোগ তৈরির আছে।</p>
+      <p>তাই এই গল্পকে কোনো চূড়ান্ত সাফল্যের গল্প হিসেবে দেখা উচিত নয়। এটি একটি চলমান যাত্রা।</p>
+      <blockquote>The journey is still being written.</blockquote></div></article>
+  </div>
+
+  <section class="story-milestones rv">
+    <p class="story-kicker">MILESTONES · AS SHARED BY THE DEVELOPER</p><h2>Small beginnings.<br><em>Long horizons.</em></h2>
+    <div class="story-stats">
+      <div><strong>6–7</strong><span>YEARS OLD</span><small>প্রযুক্তি নিয়ে স্বপ্নের শুরু</small></div>
+      <div><strong>12</strong><span>YEARS OLD</span><small>নতুন টিম নেতৃত্বের অধ্যায়</small></div>
+      <div><strong>৳5K</strong><span>INITIAL CAPITAL</span><small>VintøreX উদ্যোগের প্রাথমিক পুঁজি</small></div>
+      <div><strong>10–15K+</strong><span>PRODUCTS REPORTED</span><small>VintøreX Shop.bd-এর দেওয়া হিসাব</small></div>
+      <div><strong>3,000+</strong><span>RESELLERS REPORTED</span><small>Vintorex Resell-এর দেওয়া হিসাব</small></div>
+      <div><strong>10,000+</strong><span>STUDENT ACTIVITIES REPORTED</span><small>VintoxBd IT Institute-এর দেওয়া হিসাব</small></div>
+    </div>
+    <p class="story-disclaimer">উপরের ব্যবসা ও শিক্ষার্থী-সংক্রান্ত সংখ্যাগুলো ডেভেলপারের দেওয়া তথ্য; এগুলো স্বাধীনভাবে নিরীক্ষিত পরিসংখ্যান নয়।</p>
+  </section>
+
+  <section class="story-unseen rv">
+    <p class="story-kicker">THE UNSEEN SIDE</p><h2>NOT EVERY<br><em>STRUGGLE IS VISIBLE.</em></h2>
+    <p>বাইরে থেকে শুধু অর্জন দেখা যায়। কিন্তু সেই অর্জনের পেছনের সময়, চাপ, পরিশ্রম, অনিশ্চয়তা এবং বারবার নতুন করে শুরু করার গল্প খুব কম মানুষই দেখতে পায়।</p>
+  </section>
+
+  <section class="story-ending rv">
+    <p>Behind every brand, there is a story.</p><p>Behind every achievement, there is an effort.</p><p>And behind every dream, there is someone who refused to stop trying.</p>
+    <div class="story-ending-name"><span>তাচিন আহমেদ রিয়ন</span><b>Tachin Ahmed Rion</b></div>
+    <strong>DREAM. LEARN. BUILD. REPEAT.</strong><small>DEVELOPMENT BY TACHIN</small>
+  </section>
+</div>
+  <section class="tm-portfolio-section" id="tmDeveloperProjects" aria-labelledby="tmPortfolioTitle">
+    <div class="tm-portfolio-head">
+      <p class="tm-portfolio-kicker" id="tmPortfolioKicker">SELECTED WORK</p>
+      <h2 id="tmPortfolioTitle">Projects &amp; Digital Experiences</h2>
+      <p id="tmPortfolioDesc">A closer look at the products, brands and ideas built along the way.</p>
+    </div>
+    <ul class="tm-project-grid" id="tmProjectGrid" aria-label="Developer projects"></ul>
+  </section>
+</div></section>
+<section class="page" id="p-history"><div class="ph1"><div class="wrap"><h1 data-i="n_hist">Development</h1><p class="lead" data-i="hi_lead">How TachiMail has grown, version by version.</p></div></div>
+  <div class="wrap"><div class="tl" id="tl"></div></div></section>
+<section class="page" id="p-faq"><div class="ph1"><div class="wrap"><h1 data-i="n_faq">FAQ</h1><p class="lead" data-i="q_lead">Quick answers to common questions.</p></div></div>
+  <div class="wrap body" id="faq"><div class="faq-tools"><label class="faq-search-wrap"><svg class="i" data-ic="search" viewBox="0 0 24 24" aria-hidden="true"><circle class="ic-lens" cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg><input id="faqSearch" type="search" autocomplete="off" placeholder="Search questions or keywords…" aria-label="Search FAQ"></label><span class="faq-count" id="faqCount">17 questions</span></div><div class="faq-groups" id="faqGroups"><section class="faq-group"><div class="faq-group-head"><span class="faq-group-no">01</span><h2>Getting started</h2></div><div class="faq-list"><details class="faq-item rv in" style="transition-delay: 0ms;"><summary><span>What is TachiMail designed for?</span><i aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></i></summary><p>TachiMail is a disposable inbox for low-risk sign-ups, downloads, newsletters and one-time verification messages. It is not a private or permanent email account.</p></details><details class="faq-item rv in" style="transition-delay: 70ms;"><summary><span>Do I need to register or provide my personal email?</span><i aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></i></summary><p>No account or personal email is required to create a temporary inbox.</p></details><details class="faq-item rv in" style="transition-delay: 140ms;"><summary><span>How long does an inbox last?</span><i aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></i></summary><p>The page uses an approximately one-hour fallback timer unless the primary provider supplies a different expiry. The countdown marks the end of your TachiMail session; it does not confirm when the provider deletes the mailbox or messages.</p></details><details class="faq-item rv in" style="transition-delay: 210ms;"><summary><span>Can I choose my own email address?</span><i aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></i></summary><p>Not at the moment. Use Generate to create an available address.</p></details></div></section><section class="faq-group"><div class="faq-group-head"><span class="faq-group-no">02</span><h2>Inbox and delivery</h2></div><div class="faq-list"><details class="faq-item rv in" style="transition-delay: 0ms;"><summary><span>Why has my message not arrived yet?</span><i aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></i></summary><p>Check that you copied the address correctly, then refresh the inbox after a short wait. Delivery can be delayed, and some websites block disposable email domains.</p></details><details class="faq-item rv in" style="transition-delay: 70ms;"><summary><span>Why does a website reject my TachiMail address?</span><i aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></i></summary><p>Some services block temporary email domains. TachiMail cannot override another website’s sign-up rules; use an email account you control if the service requires one.</p></details><details class="faq-item rv" style="transition-delay: 140ms;"><summary><span>Can I keep or recover an expired inbox?</span><i aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></i></summary><p>Do not rely on recovery. Once the address expires or the provider removes it, its messages may no longer be available.</p></details><details class="faq-item rv" style="transition-delay: 210ms;"><summary><span>Can I generate another address?</span><i aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></i></summary><p>Yes. Generate creates a new inbox. Confirm the prompt first because the current inbox may be replaced and its messages may be lost.</p></details></div></section><section class="faq-group"><div class="faq-group-head"><span class="faq-group-no">03</span><h2>Privacy and safety</h2></div><div class="faq-list"><details class="faq-item rv" style="transition-delay: 0ms;"><summary><span>Is my temporary inbox private?</span><i aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></i></summary><p>Do not assume it is private. Anyone who learns the address may be able to access its inbox, depending on the mail provider. Never use it for confidential conversations or personal documents.</p></details><details class="faq-item rv" style="transition-delay: 70ms;"><summary><span>Can I use TachiMail for banking or password recovery?</span><i aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></i></summary><p>No. Use an email account you control for banking, important accounts, password resets, work, school or government services.</p></details><details class="faq-item rv" style="transition-delay: 140ms;"><summary><span>Does TachiMail store my emails?</span><i aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></i></summary><p>TachiMail displays messages supplied by the connected mail provider. The provider may process or retain data under its own terms. Browser-side session details may also remain until cleared or expired.</p></details><details class="faq-item rv" style="transition-delay: 210ms;"><summary><span>Why are remote images blocked in messages?</span><i aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></i></summary><p>Remote images can notify their host when a message is opened. They are blocked by default; only load them when you understand that privacy trade-off.</p></details><details class="faq-item rv" style="transition-delay: 0ms;"><summary><span>Is it safe to click links or open attachments?</span><i aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></i></summary><p>Treat unexpected messages as untrusted. Check the sender and destination carefully, do not download unknown files, and never enter passwords or share verification codes from an unexpected email.</p></details></div></section><section class="faq-group"><div class="faq-group-head"><span class="faq-group-no">04</span><h2>Providers and troubleshooting</h2></div><div class="faq-list"><details class="faq-item rv" style="transition-delay: 70ms;"><summary><span>Which mail services can handle my inbox?</span><i aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></i></summary><p>The app currently tries NenzMail first and may use mail.tm or GuerrillaMail as fallback services. Availability depends on those external services.</p></details><details class="faq-item rv" style="transition-delay: 140ms;"><summary><span>Why did my inbox suddenly stop working?</span><i aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></i></summary><p>The address may have expired, or an external provider may be temporarily unavailable. Try refreshing the page or generating a new inbox.</p></details><details class="faq-item rv" style="transition-delay: 210ms;"><summary><span>How do I clear TachiMail data from this browser?</span><i aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></i></summary><p>Use your browser’s site-data settings to clear data for this website. This clears browser-side information but cannot guarantee deletion of data already handled by an external mail provider.</p></details><details class="faq-item rv" style="transition-delay: 0ms;"><summary><span>How can I report abuse or a technical problem?</span><i aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></i></summary><p>Use the Report page for abuse-related concerns, or the Contact page for feedback and technical issues. Avoid including passwords, verification codes or private message contents.</p></details></div></section></div><p class="faq-empty" id="faqEmpty" hidden="">No matching questions found.</p></div></section>
+<section class="page" id="p-contact"><div class="ph1"><div class="wrap"><h1 data-i="n_contact">Contact</h1><p class="lead" data-i="c_lead">Contact the developer for feedback, partnership or support.</p></div></div>
+  <div class="wrap sec"><div class="grid">
+    <a class="card ct rv in" href="mailto:tachimail10@gmail.com" style=""><div class="ic"><svg class="i" data-ic="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path class="ic-flap" d="M3 7l9 6 9-6"></path></svg></div><h2 class="sh" data-i="ct_mail">Email</h2><p>tachimail10@gmail.com</p></a>
+    <a class="card ct rv in" href="tel:+8801877822578" style=""><div class="ic"><svg class="i" data-ic="phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg></div><h2 class="sh" data-i="ct_phone">Phone</h2><p dir="ltr">01877-822578</p></a>
+    <a class="card ct rv in" href="tel:+8801313632436" style=""><div class="ic"><svg class="i" data-ic="phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg></div><h2 class="sh" data-i="ct_phone">Phone</h2><p dir="ltr">01313632436</p></a>
+    <a class="card ct rv in" href="https://wa.me/8801790735166" target="_blank" rel="noopener" style=""><div class="ic"><svg class="i" data-ic="chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"></path></svg></div><h3>WhatsApp</h3><p>+880 1790-735166</p></a>
+    <a class="card ct rv in" href="https://www.facebook.com/share/1CMztk7nLA/" target="_blank" rel="noopener" style=""><div class="ic"><svg class="i" data-ic="fb" viewBox="0 0 24 24"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"></path></svg></div><h2 class="sh" data-i="ct_fbo">Facebook · Official page</h2><p>facebook.com</p></a>
+    <a class="card ct rv in" href="https://www.facebook.com/share/1UoHdBSaAX/" target="_blank" rel="noopener" style=""><div class="ic"><svg class="i" data-ic="fb" viewBox="0 0 24 24"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"></path></svg></div><h2 class="sh" data-i="ct_fbd">Facebook · Developer page</h2><p>facebook.com</p></a>
+    <a class="card ct rv in" href="https://www.instagram.com/tachimail/" target="_blank" rel="noopener" style=""><div class="ic"><svg class="i" data-ic="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".6"></circle></svg></div><h3>Instagram</h3><p>@tachimail</p></a>
+  </div><div class="blk" style="margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;color:var(--mut)"><span data-i="c_n">To report a spam or abusive message, use the Report page instead.</span> <a href="#/report" style="color:var(--brand-t);font-weight:600" data-i="n_report">Report</a></div></div></section>
+<section class="page" id="p-report"><div class="ph1"><div class="wrap"><h1 data-i="n_report">Report</h1><p class="lead" data-i="r_lead">Tell us about spam, abuse or a problem with the site.</p></div></div>
+  <div class="wrap body"><div class="blk"><form id="rform">
+    <label><span data-i="r_type">What are you reporting?</span><select id="rtype"></select></label>
+    <label><span data-i="r_who">Sender or address (optional)</span><input id="rwho" autocomplete="off" maxlength="254"></label>
+    <label><span data-i="r_det">What happened?</span><textarea id="rdet" required minlength="5" maxlength="3000"></textarea></label>
+    <label class="report-check"><input id="rIncludeAddress" type="checkbox"><span data-i="r_include_address">Include my current temporary address (optional)</span></label>
+    <div class="report-actions">
+      <button class="btn p" type="submit"><svg class="i" data-ic="mail"></svg><span data-i="r_send">Open email draft</span></button>
+      <button class="btn s" type="button" id="bCopyReport"><svg class="i" data-ic="copy"></svg><span data-i="r_copy">Copy report details</span></button>
+    </div>
+    <p id="rFeedback" class="report-feedback" role="status" aria-live="polite"></p>
+    <p class="report-note" data-i="r_note">No report is sent to TachiMail automatically. The first button only opens an email draft; you must press Send in your email app. If no email app opens or the draft is too long, use Copy report details and send it yourself. Your temporary address is excluded unless you tick the box above. Do not include passwords, OTPs or private message contents.</p></form></div></div></section>
+<section class="page" id="p-privacy"><div class="ph1"><div class="wrap"><h1 data-i="n_priv">Privacy Policy</h1><p class="lead" data-i="upd">Last updated: 7 November 2026</p></div></div><div class="wrap body" id="lg-privacy"><div class="privacy-shell"><aside class="privacy-nav"><div class="privacy-kicker">A CLEAR LOOK AT YOUR DATA</div><h2>On this page</h2><nav class="privacy-nav-links"><a href="#privacy-1" data-privacy-link="1"><span>01</span>The short version</a><a href="#privacy-2" data-privacy-link="2"><span>02</span>Information involved when you use the site</a><a href="#privacy-3" data-privacy-link="3"><span>03</span>How information is used</a><a href="#privacy-4" data-privacy-link="4"><span>04</span>Email content and message access</a><a href="#privacy-5" data-privacy-link="5"><span>05</span>Storage in your browser</a><a href="#privacy-6" data-privacy-link="6"><span>06</span>External mail providers and resources</a><a href="#privacy-7" data-privacy-link="7"><span>07</span>Where data is stored and security boundaries</a><a href="#privacy-8" data-privacy-link="8"><span>08</span>Expiry and automatic removal</a><a href="#privacy-9" data-privacy-link="9"><span>09</span>Deleting your data</a><a href="#privacy-10" data-privacy-link="10"><span>10</span>Cookies, tracking and remote images</a><a href="#privacy-11" data-privacy-link="11"><span>11</span>Your choices and safe use</a><a href="#privacy-12" data-privacy-link="12"><span>12</span>Optional features on your device</a><a href="#privacy-13" data-privacy-link="13"><span>13</span>Report form and email delivery</a><a href="#privacy-14" data-privacy-link="14"><span>14</span>Reviews (only if enabled on this site)</a><a href="#privacy-15" data-privacy-link="15"><span>15</span>Local data, the dashboard and clearing</a><a href="#privacy-16" data-privacy-link="16" class="active"><span>16</span>Policy changes and contact</a></nav><div class="privacy-progress"><span id="privacy-progress-fill" style="width: 0%;"></span></div></aside><div class="privacy-main"><header class="privacy-intro"><div class="privacy-kicker">TACHIMAIL · PRIVACY</div><h2>Your inbox is temporary. Your privacy should be clear.</h2><p>This page explains what TachiMail does in your browser, which external mail services handle your inbox, what may remain on your device, and what happens when an address expires. We aim to describe the current website behaviour—not promise controls that the service providers alone can perform.</p><div class="privacy-meta"><span>No TachiMail account</span><span>No in-house mail archive</span><span>Session timer: about one hour</span></div></header><article class="privacy-section" id="privacy-1" style="--delay:0ms"><div class="privacy-section-head"><span class="privacy-number">01</span><h3>The short version</h3></div><p>TachiMail is a browser-based temporary email interface. You do not create a TachiMail account. The website itself does not operate a central mailbox database for your messages. Temporary addresses and incoming mail are handled by external mail providers, so those providers’ systems and policies matter.</p></article><article class="privacy-section" id="privacy-2" style="--delay:45ms"><div class="privacy-section-head"><span class="privacy-number">02</span><h3>Information involved when you use the site</h3></div><p>The page processes the temporary email address, inbox/session details needed to connect to the selected mail provider, message data returned by that provider, and the verification codes or links detected from a message. Your browser also keeps interface preferences such as language, theme and code-visibility choice. The website does not ask you to submit your personal email address or create a profile.</p></article><article class="privacy-section" id="privacy-3" style="--delay:90ms"><div class="privacy-section-head"><span class="privacy-number">03</span><h3>How information is used</h3></div><p>The address and provider session information are used to open and refresh your temporary inbox. Message content is displayed so you can read it; code and link detection runs in your browser to help identify useful parts. The current implementation does not send message text to an AI service and does not include an analytics or advertising-tracker integration.</p></article><article class="privacy-section" id="privacy-4" style="--delay:135ms"><div class="privacy-section-head"><span class="privacy-number">04</span><h3>Email content and message access</h3></div><p>Incoming email content is fetched from the mail provider and rendered in the inbox. The app’s smart detection examines the message in the browser. Email content and detected codes are not written to the site’s LocalStorage preferences/session record. However, the external provider necessarily processes and may temporarily retain the message on its own infrastructure. Anyone who knows a public temporary address may be able to access its inbox; do not treat it as private or use it for confidential communication.</p></article><article class="privacy-section" id="privacy-5" style="--delay:180ms"><div class="privacy-section-head"><span class="privacy-number">05</span><h3>Storage in your browser</h3></div><p>TachiMail uses LocalStorage for the active session record and interface preferences. Depending on the provider, the session record can contain the temporary address, its expiry time and a provider session token. If “Remember recent addresses” is enabled, up to five recent session records—including the details needed to reopen those inboxes—may remain on this device until they expire or you clear the recent list. Preferences include language, theme, code visibility, alerts and reading settings. SessionStorage also keeps a small flag for the intro splash in the current tab. Message bodies and detected OTP codes are not written into these app storage records. Clearing this site’s browser data removes locally stored records and preferences, but does not send a deletion request to a mail provider.</p></article><article class="privacy-section" id="privacy-6" style="--delay:225ms"><div class="privacy-section-head"><span class="privacy-number">06</span><h3>External mail providers and resources</h3></div><p>The current code connects to NenzMail (api.nenzmail.com) as its primary provider and includes mail.tm and GuerrillaMail as fallback providers. Your browser communicates with these services directly; the selected provider receives the technical requests and the mailbox data needed to provide the inbox. Direct browser requests may also expose your IP address, browser/device details and request metadata to that provider. Their own privacy terms, retention practices and infrastructure apply to information they process. The site also loads fonts from Google Fonts, which may receive technical connection data such as your IP address.</p></article><article class="privacy-section" id="privacy-7" style="--delay:270ms"><div class="privacy-section-head"><span class="privacy-number">07</span><h3>Where data is stored and security boundaries</h3></div><p>TachiMail does not claim to host a separate central database of your inbox messages. Mailbox data is handled by the external provider you are connected to, and browser preferences/session details stay in your browser storage. The website uses a sandboxed message-viewing approach, but this does not make a public temporary inbox confidential or guarantee the security practices of third-party providers. No website can promise absolute security.</p></article><article class="privacy-section" id="privacy-8" style="--delay:315ms"><div class="privacy-section-head"><span class="privacy-number">08</span><h3>Expiry and automatic removal</h3></div><p>TachiMail displays a countdown for the active inbox. The primary provider may supply an expiry time or TTL; if it does not, the current app uses an approximately one-hour fallback timer. The mail.tm and GuerrillaMail fallback sessions are also assigned an approximately one-hour timer by the app. When the countdown reaches zero, TachiMail stops polling and clears the active session from its interface and local active-session record. This is a website-session action—not proof that the provider has deleted the mailbox, message copies, logs or backups. Provider-side retention may be different and is controlled by that provider.</p></article><article class="privacy-section" id="privacy-9" style="--delay:315ms"><div class="privacy-section-head"><span class="privacy-number">09</span><h3>Deleting your data</h3></div><p>The Delete button clears the current inbox from the TachiMail interface and removes its locally remembered entry. For NenzMail, the app attempts to send a server-side delete request; the interface reports whether that request succeeded, but TachiMail cannot verify removal of every provider log or backup. For mail.tm and GuerrillaMail, the current app clears the local session but does not send a provider-side mailbox deletion request. If “Remember recent addresses” is enabled, replacing an inbox keeps the old session in the recent list and does not send the early NenzMail delete request; it remains available only until its displayed expiry or until you delete it from the recent-address workflow. Clearing browser site data removes local session records and preferences but does not delete provider-side mail.</p></article><article class="privacy-section" id="privacy-10" style="--delay:315ms"><div class="privacy-section-head"><span class="privacy-number">10</span><h3>Cookies, tracking and remote images</h3></div><p>The current app code uses LocalStorage and SessionStorage for the purposes described above; it does not implement an analytics or advertising cookie/tracker system. Google Fonts is an external resource. Images embedded in incoming emails are blocked by default until you choose to load them. If you load remote images, the image host or sender-controlled service may receive a request that can reveal technical information and may indicate that the email was opened.</p></article><article class="privacy-section" id="privacy-11" style="--delay:315ms"><div class="privacy-section-head"><span class="privacy-number">11</span><h3>Your choices and safe use</h3></div><p>Use temporary email only for low-risk sign-ups or one-time verification where you accept that the inbox is public and short-lived. Do not use it for banking, healthcare, work accounts, password recovery, identity documents or anything you may need to access later. You can avoid loading remote email images, change interface preferences, replace the inbox, or clear browser site data. You can also choose not to use TachiMail.</p></article><article class="privacy-section" id="privacy-12" style="--delay:315ms"><div class="privacy-section-head"><span class="privacy-number">12</span><h3>Optional features on your device</h3></div><p>Some features are optional and work only in your browser. Preferences (alerts, text size, shortcuts, reading options) are kept in LocalStorage under one key. If you turn on “Remember recent addresses”, up to five addresses, their expiry times and the session details needed to reopen them are also kept in LocalStorage until they expire or you clear the list; while this is on, replacing an inbox does not delete the old one early, so it stays with the mail provider until it expires (use Delete to remove it sooner). Notifications are optional, are shown only while the site is open in a tab, and never include verification codes. Messages you save or print are created on your device and are not uploaded. The QR code contains only the address and is generated in your browser. If your browser offers an install option on the hosted site, it may keep some website files on your device. Installation and offline caching depend on the manifest and service-worker files actually being deployed; this is not a backup of your inbox or messages.</p></article><article class="privacy-section" id="privacy-13" style="--delay:315ms"><div class="privacy-section-head"><span class="privacy-number">13</span><h3>Report form and email delivery</h3></div><p>The Report page currently creates a draft using your device’s email app (mailto); it does not submit a report to a TachiMail backend or store the report on TachiMail servers. The draft includes the report type, the details you write and any optional sender/address field. Your active temporary address is excluded unless you tick the optional checkbox. The Copy report details button copies the same draft text to your device clipboard. If you choose to send the email, your email app and email provider handle its delivery. This version cannot confirm whether a report was sent or received. Do not include passwords, verification codes or confidential message content.</p></article><article class="privacy-section" id="privacy-14" style="--delay:315ms"><div class="privacy-section-head"><span class="privacy-number">14</span><h3>Reviews (only if enabled on this site)</h3></div><p>If review submission is enabled, the review form sends the text you write, the name you choose to show (optional), your star rating, your language and the time to our review service. Please do not write personal information. Reviews are checked by us and only published after approval; you consent to publication when you submit. We do not store your IP address; to limit spam a short-lived scrambled (hashed) value is kept for up to 24 hours and then removed automatically. To have a review removed, contact us using the details on the Contact page.</p></article><article class="privacy-section" id="privacy-15" style="--delay:315ms"><div class="privacy-section-head"><span class="privacy-number">15</span><h3>Local data, the dashboard and clearing</h3></div><p>The Privacy Dashboard page only reads what TachiMail has stored in your browser. "Clear local data" removes only TachiMail’s own items (session, preferences, language and theme, recently used inboxes, read markers and tour state, plus the intro flag "tm_splash" in this tab’s sessionStorage); it does not remove anything from the mail provider or from other websites. Read markers are kept per inbox address on this device only. Suspicious-email warnings, code detection and the OTP Center run on your device. Browser notifications work only while a TachiMail tab is open. The Feedback page and the diagnostics button create text on your device; nothing is sent unless you send it from your email app, and diagnostics never include message text, codes or your full address.</p></article><article class="privacy-section" id="privacy-16" style="--delay:315ms"><div class="privacy-section-head"><span class="privacy-number">16</span><h3>Policy changes and contact</h3></div><p>This policy may change when the website or its providers change. The update date shown at the top of this page is the date of the latest policy revision. If you have a privacy question, use the Contact page on TachiMail. Please do not include passwords, private email contents or other sensitive information in a support message.</p></article><div class="privacy-note">Important: TachiMail controls the website interface, not the independent mail-provider infrastructure. For provider-side retention, deletion requests or privacy terms, consult the provider you used.</div></div></div></div></section>
+<section class="page" id="p-terms"><div class="ph1"><div class="wrap"><h1 data-i="n_terms">Terms of Use</h1><p class="lead" data-i="upd">Last updated: 7 November 2026</p></div></div><div class="wrap body" id="lg-terms"><div class="blk rv in" style=""><h2 class="sh">Acceptance</h2><p>By using TachiMail you agree to these terms. If you do not agree, please do not use the service.</p></div><div class="blk rv in" style=""><h2 class="sh">Permitted use</h2><p>TachiMail is for receiving sign-up emails and one-time codes for personal use. You are responsible for how you use your address.</p></div><div class="blk rv in" style=""><h2 class="sh">Prohibited use</h2><p>Do not use TachiMail for fraud, harassment, spam, illegal activity, or to bypass rules of other services in a way that harms them or others.</p></div><div class="blk rv in" style=""><h2 class="sh">No guarantee</h2><p>The service is provided as is. Inboxes are temporary and messages can disappear at any time. Do not rely on TachiMail for anything you need to recover later.</p></div><div class="blk rv in" style=""><h2 class="sh">Reporting abuse</h2><p>If you see abuse, report it on the Report page. We may remove access to the site for misuse.</p></div><div class="blk rv in" style=""><h2 class="sh">Third-party providers</h2><p>Inbox creation and message delivery depend on external mail providers. Their availability, usage rules, privacy practices and retention periods are controlled by those providers. You must follow their terms as well as these TachiMail terms.</p></div><div class="blk rv" style="transition-delay: 140ms;"><h2 class="sh">Changes</h2><p>We may update these terms and this page will show the latest date. Continuing to use the site means you accept the update.</p></div></div></section>
+<section class="page" id="p-status"><div class="ph1"><div class="wrap"><h1 data-i="n_status">Status</h1><p class="lead" data-i="st_lead">A careful, limited check of the website and the mail services behind your inbox.</p></div></div>
+  <div class="wrap body"><div id="stl" aria-live="polite"></div><p class="upd" id="stMeta" role="status"></p><p style="margin:12px 0"><button class="btn p" id="bChk" type="button"><svg class="i" data-ic="refresh"></svg><span data-i="st_re">Run checks again</span></button></p><p class="upd" data-i="st_note">These are read-only checks. The page does not create test inboxes or send test emails. If you have an active inbox, its provider can be checked using that existing address. The mail.tm check only confirms its public domain list. A successful API response does not guarantee that a new inbox can be created or that a message will be delivered. Browser CORS/network blocks are shown as “Could not verify”, not “Offline”.</p></div></section>
+<section class="page" id="p-tools"><div class="ph1"><div class="wrap"><h1 data-i="n_tools">Our tools</h1><p class="lead" data-i="tl_lead">Projects built under Development by TACHIN.</p></div></div>
+  <div class="wrap sec"><div class="grid" id="toolg"></div></div></section>
+<section class="page" id="p-404"><div class="nf"><h1>404</h1><h2 data-i="nf_t">Page not found</h2><p data-i="nf_b">That page does not exist or has moved.</p><a class="btn p" href="/" data-i="nf_btn">Back to home</a></div></section>
+<!--TAIL-->
+<div id="nt"><svg class="i nt-ic" data-ic="mail" aria-hidden="true"></svg><small data-i="newmsg">New message</small><b id="ntS"></b><span id="ntF" style="color:var(--mut);font-size:.85rem"></span></div>
+<dialog id="setDlg" class="sheet" aria-labelledby="setH">
+  <div class="sh-in">
+    <div class="sh-h"><h2 id="setH" data-i="set_t">Settings</h2><button type="button" class="ib" data-close data-ai="set_close"><svg class="i" data-ic="x" aria-hidden="true"></svg></button></div>
+    <div class="sh-b">
+      <section class="sh-s" aria-labelledby="sAl">
+        <h3 id="sAl" class="ft-k2" data-i="set_alerts">New-mail alerts</h3>
+        <label class="row"><span class="rt"><b data-i="al_title">Show count in tab title</b></span><input type="checkbox" role="switch" id="pTitle"><span class="sw" aria-hidden="true"></span></label>
+        <label class="row"><span class="rt"><b data-i="al_sound">Play a soft sound</b></span><input type="checkbox" role="switch" id="pSound"><span class="sw" aria-hidden="true"></span></label>
+        <label class="row" id="rVib"><span class="rt"><b data-i="al_vib">Vibrate (phones)</b></span><input type="checkbox" role="switch" id="pVib"><span class="sw" aria-hidden="true"></span></label>
+        <label class="row"><span class="rt"><b data-i="al_sys">Show a system notification</b><small data-i="al_sys_d">Works while TachiMail is open in a tab. It cannot notify you after you close the tab.</small></span><input type="checkbox" role="switch" id="pSys"><span class="sw" aria-hidden="true"></span></label>
+        <p class="hint" id="sysHint" role="status"></p><p class="hint" data-i="x_al_note">Alerts work only while a TachiMail tab is open in your browser. TachiMail has no server that can notify you after you close it. By default the alert never shows your code.</p>
+        <fieldset class="rad" id="detF"><legend data-i="al_detail">Show in notification</legend>
+          <label><input type="radio" name="pDet" value="minimal"><span data-i="al_d1">Only “New message received”</span></label>
+          <label><input type="radio" name="pDet" value="sender"><span data-i="al_d2">Sender</span></label>
+          <label><input type="radio" name="pDet" value="sender-subject"><span data-i="al_d3">Sender and subject</span></label>
+        </fieldset>
+        <button type="button" class="btn s" id="bTest"><svg class="i" data-ic="bell" aria-hidden="true"></svg><span data-i="al_test">Send a test alert</span></button>
+        <p class="hint" id="testHint" role="status"></p>
+      </section>
+      <section class="sh-s" aria-labelledby="sCd">
+        <h3 id="sCd" class="ft-k2" data-i="set_codes">Codes</h3>
+        <label class="row"><span class="rt"><b data-i="cc_show">Show code chip when a code arrives</b></span><input type="checkbox" role="switch" id="pChip"><span class="sw" aria-hidden="true"></span></label>
+        <label class="row"><span class="rt"><b data-i="cc_mask">Hide codes (••••••)</b></span><input type="checkbox" role="switch" id="pMask"><span class="sw" aria-hidden="true"></span></label>
+      </section>
+      <section class="sh-s" aria-labelledby="sRd">
+        <h3 id="sRd" class="ft-k2" data-i="set_read">Reading</h3>
+        <fieldset class="rad seg"><legend data-i="rd_size">Text size</legend>
+          <label><input type="radio" name="pTs" value="s"><span data-i="rd_s">Small</span></label>
+          <label><input type="radio" name="pTs" value="m"><span data-i="rd_m">Medium</span></label>
+          <label><input type="radio" name="pTs" value="l"><span data-i="rd_l">Large</span></label>
+        </fieldset>
+        <fieldset class="rad seg"><legend data-i="rd_dens">Inbox density</legend>
+          <label><input type="radio" name="pDn" value="comfortable"><span data-i="rd_d1">Comfortable</span></label>
+          <label><input type="radio" name="pDn" value="compact"><span data-i="rd_d2">Compact</span></label>
+        </fieldset>
+        <p class="hint rdp" data-i="rd_prev">The quick brown fox jumps over the lazy dog.</p>
+        <p class="hint" data-i="rd_note">Some emails use their own fonts and may not resize.</p>
+      </section>
+      <section class="sh-s" aria-labelledby="sKb">
+        <h3 id="sKb" class="ft-k2" data-i="set_kb">Keyboard</h3>
+        <label class="row"><span class="rt"><b data-i="kb_on">Keyboard shortcuts</b></span><input type="checkbox" role="switch" id="pKb"><span class="sw" aria-hidden="true"></span></label>
+        <button type="button" class="btn s" id="bKbAll"><svg class="i" data-ic="key" aria-hidden="true"></svg><span data-i="kb_all">See all shortcuts</span></button>
+      </section>
+      <section class="sh-s" aria-labelledby="sDv">
+        <h3 id="sDv" class="ft-k2" data-i="set_dev">This device</h3>
+        <label class="row"><span class="rt"><b data-i="rc_on">Remember recent addresses</b><small data-i="rc_on_d">Up to 5 addresses stay on this device until they expire. While on, a replaced inbox is not deleted early. Turn off to erase the list.</small></span><input type="checkbox" role="switch" id="pRecent"><span class="sw" aria-hidden="true"></span></label>
+        <div class="row" id="rInst" hidden><span class="rt"><b data-i="ins_t">Install TachiMail</b><small data-i="ins_d">Opens like an app, one tap from your home screen.</small></span><button type="button" class="btn s" id="bInst" data-i="ins_b">Install</button></div>
+        <div class="btns"><button type="button" class="btn s" data-tour data-i="x_tour_btn">Show quick tour</button><a class="btn s" href="#/dashboard" data-close data-i="x_dash_btn">Privacy dashboard</a></div>
+        <div class="btns"><button type="button" class="btn s" id="bReset" data-i="set_reset">Reset preferences</button><button type="button" class="btn s" id="bWipe" data-i="set_wipe">Clear local TachiMail data</button></div>
+        <p class="hint" data-i="set_local">Preferences are stored on this device only.</p>
+      </section>
+    </div>
+  </div>
+</dialog>
+<dialog id="kbDlg" class="sheet mid" aria-labelledby="kbH">
+  <div class="sh-in">
+    <div class="sh-h"><h2 id="kbH" data-i="kb_t">Keyboard shortcuts</h2><button type="button" class="ib" data-close data-ai="set_close"><svg class="i" data-ic="x" aria-hidden="true"></svg></button></div>
+    <div class="sh-b kbl">
+      <h3 class="ft-k2" data-i="kb_g1">Address</h3>
+      <dl><dt><kbd>C</kbd></dt><dd data-i="kb_c">Copy address</dd><dt><kbd>N</kbd></dt><dd data-i="kb_n">New address</dd><dt><kbd>Q</kbd></dt><dd data-i="kb_q">Show QR code</dd></dl>
+      <h3 class="ft-k2" data-i="kb_g2">Inbox</h3>
+      <dl><dt><kbd>R</kbd></dt><dd data-i="kb_r">Refresh</dd><dt><kbd>/</kbd></dt><dd data-i="kb_s">Search</dd><dt><kbd>J</kbd> <kbd>K</kbd></dt><dd data-i="kb_jk">Next / previous message</dd><dt><kbd>O</kbd></dt><dd data-i="kb_o">Copy latest code</dd><dt><kbd>S</kbd></dt><dd data-i="kb_sv">Save menu (message open)</dd></dl>
+      <h3 class="ft-k2" data-i="kb_g3">Site</h3>
+      <dl><dt><kbd>T</kbd></dt><dd data-i="kb_t2">Theme</dd><dt><kbd>L</kbd></dt><dd data-i="kb_l">Language</dd><dt><kbd>,</kbd></dt><dd data-i="kb_set">Settings</dd><dt><kbd>?</kbd></dt><dd data-i="kb_help">This list</dd></dl>
+      <p class="hint" data-i="kb_off">Turn shortcuts off in Settings.</p>
+    </div>
+  </div>
+</dialog>
+<div id="chipHost"></div>
+<dialog id="qrDlg" class="sheet mid" aria-labelledby="qrH">
+  <div class="sh-in">
+    <div class="sh-h"><h2 id="qrH" data-i="qr_t">Use this address on your phone</h2><button type="button" class="ib" data-close data-ai="set_close"><svg class="i" data-ic="x" aria-hidden="true"></svg></button></div>
+    <div class="sh-b qrb">
+      <div class="qrtile" id="qrBox"></div>
+      <p class="qra" id="qrA" dir="ltr"></p>
+      <p class="qre" id="qrE"></p>
+      <div class="btns"><button type="button" class="btn p" id="qrCopy"><svg class="i" data-ic="copy" aria-hidden="true"></svg><span data-i="copy">Copy</span></button><button type="button" class="btn s" id="qrShare" hidden><svg class="i" data-ic="share" aria-hidden="true"></svg><span data-i="qr_share">Share</span></button></div>
+      <p class="hint" id="qrNote" data-i="qr_note">The QR code contains only the address. Messages can be read only in this browser.</p>
+    </div>
+  </div>
+</dialog>
+<div id="svMenu" class="tmpop" role="menu" hidden>
+  <button type="button" role="menuitem" data-sv="txt"><svg class="i" data-ic="download" aria-hidden="true"></svg><span data-i="sv_txt">Save as text</span></button>
+  <button type="button" role="menuitem" data-sv="html"><svg class="i" data-ic="download" aria-hidden="true"></svg><span data-i="sv_html">Save as web page</span></button>
+  <button type="button" role="menuitem" data-sv="print"><svg class="i" data-ic="print" aria-hidden="true"></svg><span data-i="sv_print">Print / PDF</span></button>
+  <p class="hint" data-i="sv_note">Saved on your device only.</p>
+</div>
+<dialog id="rvDlg" class="sheet mid" aria-labelledby="rvH">
+  <div class="sh-in">
+    <div class="sh-h"><h2 id="rvH" data-i="rv_form_t">Share your experience</h2><button type="button" class="ib" data-close data-ai="set_close"><svg class="i" data-ic="x" aria-hidden="true"></svg></button></div>
+    <form class="sh-b rvf" id="rvForm" novalidate>
+      <fieldset class="rvr"><legend data-i="rv_rate">Your rating</legend>
+        <div class="stars-in" id="rvStars"></div>
+      </fieldset>
+      <label class="fld"><span data-i="rv_name">Your name</span><input id="rvName" maxlength="40" autocomplete="off" data-aip="rv_name_ph"></label>
+      <label class="fld"><span data-i="rv_text">Your review</span><textarea id="rvText" rows="4" maxlength="400" required></textarea><small id="rvCnt" class="hint"></small></label>
+      <input id="rvHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+      <label class="chk"><input type="checkbox" id="rvOk"><span data-i="rv_consent">I agree that TachiMail may publish this review with the name shown above (or as “Anonymous”).</span></label>
+      <p class="hint" data-i="rv_note">Reviews are sent to the developer and published here after approval.</p>
+      <p class="hint err" id="rvErr" role="alert"></p>
+      <div class="btns"><button type="submit" class="btn p" id="rvSend" data-i="rv_send">Send review</button></div>
+    </form>
+    <div class="sh-b rvdone" id="rvDone" hidden><p data-i="rv_thanks">Thank you! Your review was received and will appear after it has been checked.</p><div class="btns"><button type="button" class="btn s" data-close data-i="set_close">Close</button></div></div>
+  </div>
+</dialog>
+<div id="toasts" aria-live="polite"></div>
+

@@ -1,0 +1,16 @@
+{
+  "name": "TachiMail",
+  "short_name": "TachiMail",
+  "description": "Temporary email, ready in a second.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#2049CF",
+  "theme_color": "#2049CF",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

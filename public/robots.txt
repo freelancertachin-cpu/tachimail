@@ -1,0 +1,8 @@
+# TachiMail: all public pages may be crawled.
+# There are no accounts, dashboards or private server routes on this site;
+# inboxes live only in the visitor's own browser.
+User-agent: *
+Allow: /
+Disallow: /_p/
+
+Sitemap: https://tachimail.web.app/sitemap.xml
