@@ -1,7 +1,8 @@
 import re,hashlib,os,json,shutil,html
-ROOT='/home/claude/tachimail/'
-SRC=ROOT+'deliver/index.html'
-OUT=ROOT+'seo/stage/'
+HERE=os.path.dirname(os.path.abspath(__file__))+'/'   # tools/seo-build/
+WORK=HERE+'_work/'                                    # intermediate files (git-ignored)
+SRC=HERE+'source-index.html'
+OUT=WORK+'stage/'
 SITE='https://tachimail.web.app'
 TODAY='2026-11-14'
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT+'assets/img')
@@ -113,17 +114,19 @@ def schema(k):
         if k=='contact': g.append(ORG)
     return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False,separators=(',',':'))+'</script>'
 
-def head(k,robots='index,follow,max-image-preview:large'):
+# Google Search Console ownership verification (HTML tag method). Homepage only, exact tag as issued by Google.
+GSC_TAG='<meta name="google-site-verification" content="iMP9TZl1Nal5AMrTqUNfxWt6sflnsA8tDg3ymVfu5Ks" />'
+def head(k,robots='index,follow,max-image-preview:large',verify=False):
     m=META.get(k); u=SITE+PATHS.get(k,'/')
     e=lambda x:html.escape(x,quote=True)
-    return (f'<title>{e(m["t"])}</title>\n<meta name="description" content="{e(m["d"])}">\n<meta name="robots" content="{robots}">\n<link rel="canonical" href="{u}">\n'
+    return (f'<title>{e(m["t"])}</title>\n<meta name="description" content="{e(m["d"])}">\n<meta name="robots" content="{robots}">\n'+(GSC_TAG+'\n' if verify else '')+f'<link rel="canonical" href="{u}">\n'
       f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="TachiMail">\n<meta property="og:title" content="{e(m["t"])}">\n<meta property="og:description" content="{e(m["d"])}">\n<meta property="og:url" content="{u}">\n<meta property="og:image" content="{SITE}/assets/og-image.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="TachiMail: free temporary email">\n<meta property="og:locale" content="en_US">\n<meta property="og:locale:alternate" content="bn_BD">\n'
       f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="{e(m["t"])}">\n<meta name="twitter:description" content="{e(m["d"])}">\n<meta name="twitter:image" content="{SITE}/assets/og-image.jpg">\n'
       +schema(k)+'\n<script>window.TM_META='+json.dumps({a:{'t':b['t'],'d':b['d']} for a,b in META.items()},ensure_ascii=False)+';</script>')
 rep('<title>TachiMail</title>','@@HEAD@@')
 BASE=s
-def page(k,robots='index,follow,max-image-preview:large',splash=False):
-    t=BASE.replace('@@HEAD@@',head(k if k in META else 'home',robots))
+def page(k,robots='index,follow,max-image-preview:large',splash=False,verify=False):
+    t=BASE.replace('@@HEAD@@',head(k if k in META else 'home',robots,verify))
     if not splash:   # direct landings on inner pages must not be covered by the intro animation
         a=t.index('<div id="splash"'); 
         depth=0;i=a
@@ -132,10 +135,10 @@ def page(k,robots='index,follow,max-image-preview:large',splash=False):
             if depth==0: b=a+m.end(); b=t.index('>',a+m.start())+1; break
         t=t[:a]+t[b:]
     return t
-open(ROOT+'seo/_base.html','w',encoding='utf8').write(BASE)
-import pickle;pickle.dump(dict(META=META,PATHS=PATHS),open(ROOT+'seo/_cfg.pkl','wb'))
+open(WORK+'_base.html','w',encoding='utf8').write(BASE)
+import pickle;pickle.dump(dict(META=META,PATHS=PATHS),open(WORK+'_cfg.pkl','wb'))
 for k,pth in PATHS.items():
-    t=page(k,splash=(k=='home'))
+    t=page(k,splash=(k=='home'),verify=(k=='home'))
     d=OUT+pth.strip('/'); os.makedirs(d,exist_ok=True)
     open(d+('/' if d!=OUT.rstrip('/') else '')+'index.html','w',encoding='utf8').write(t)
 # 404: real page, never indexed

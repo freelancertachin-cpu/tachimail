@@ -3,8 +3,10 @@
 #   all other page sections live in one lazily-fetched file (/_p/pages.<hash>.html), mounted by the browser
 #   CSS and JS are external, hash-named and immutable-cacheable
 import re,os,shutil,hashlib,json,glob,pickle
-ROOT='/home/claude/tachimail/seo/'
-ST=ROOT+'stage/'; OUT=ROOT+'public/'
+HERE=os.path.dirname(os.path.abspath(__file__))+'/'      # tools/seo-build/
+ROOT=HERE+'_work/'                                        # intermediate files from build.py / prerender.py
+ST=ROOT+'stage/'
+OUT=os.path.abspath(HERE+'../../public')+'/'              # <repo>/public (deployed by Firebase Hosting)
 SITE='https://tachimail.web.app'
 cfg=pickle.load(open(ROOT+'_cfg.pkl','rb')); PATHS=cfg['PATHS']
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT+'assets'); os.makedirs(OUT+'_p')
@@ -77,15 +79,15 @@ for k,p in routes.items():
     open(OUT+f,'w',encoding='utf8').write(t)
 
 # ---- static files, sitemap, service worker
-for r,_,fs in os.walk(ROOT+'static'):
+for r,_,fs in os.walk(HERE+'static'):
     for f in fs:
-        src_=os.path.join(r,f); dst=OUT+os.path.relpath(src_,ROOT+'static'); os.makedirs(os.path.dirname(dst),exist_ok=True); shutil.copy(src_,dst)
+        src_=os.path.join(r,f); dst=OUT+os.path.relpath(src_,HERE+'static'); os.makedirs(os.path.dirname(dst),exist_ok=True); shutil.copy(src_,dst)
 LASTMOD={'privacy':'2026-11-07','terms':'2026-11-07'}   # only where the page itself states its date
 u=''
 for k,p in PATHS.items():
     u+=f'  <url>\n    <loc>{SITE}{p}</loc>\n'+(f'    <lastmod>{LASTMOD[k]}</lastmod>\n' if k in LASTMOD else '')+'  </url>\n'
 open(OUT+'sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+u+'</urlset>\n')
-sw=open(ROOT+'static/sw.js',encoding='utf8').read()
+sw=open(HERE+'static/sw.js',encoding='utf8').read()
 ver=h(css+js+frag)
 sw=sw.replace("'tm-shell-v2'","'tm-shell-"+ver+"'").replace("const SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];",
   "const SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/assets/"+cssn+"', '/assets/"+jsn+"', '/_p/"+pagesn+"'];")

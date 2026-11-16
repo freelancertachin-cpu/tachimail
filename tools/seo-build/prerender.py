@@ -1,7 +1,7 @@
 # Fills the English text of every static data-i element and the JS-built inner pages into the HTML files,
 # so crawlers that do not run JavaScript still see real content. JS re-renders over it unchanged.
 import re,json,subprocess,time,os,sys
-ROOT='/home/claude/tachimail/seo/'
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'_work')+'/'   # intermediate files from build.py
 PUB=ROOT+'stage/'
 srv=subprocess.Popen(['python3','-m','http.server','8766','--directory',PUB],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
 JS=r'''
