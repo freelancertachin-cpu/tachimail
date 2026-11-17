@@ -40,8 +40,8 @@ Object.assign(L.en,{
  hx_eyebrow:'Temporary email',hx_title:'A temporary inbox. A little more control.',hx_how:'See how it works',gen_label:'Your temporary address',hd_cta:'Create email',
  tr1:'Address created automatically',tr2:'Temporary inbox, about one hour',tr3:'Read messages in one place',tr4:'No account needed',
  how_k:'How it works',
- why_k:'Why TachiMail',why_t:'Made for the one-time sign-up.',why_s:'A short-lived inbox that keeps your real address out of forms you will not come back to.',
- wf_t:'Codes found for you',wf_d:'TachiMail looks through each message for verification codes and links, so you can copy or open them in one tap instead of scrolling through the email.',wf_c1:'Codes',wf_c2:'Verification links',wf_c3:'Expiry time',wf_c4:'Sending service',
+ wf_a:'TachiMail poster: Codes Found for You. Find verification codes and links instantly. No more searching through emails.',why_k:'Why TachiMail',why_t:'Made for the one-time sign-up.',why_s:'A short-lived inbox that keeps your real address out of forms you will not come back to.',
+ 
  w1t:'Search your inbox',w1d:'Search by keyword, or show only the messages that contain a code.',
  rv_kicker:'Reviews',rv_home_title:'What users say',rv_sample_notice:'These are sample reviews that show the planned layout. They are not real customers. Real reviews will replace them once users share them and agree to publish.',rv_sample:'Sample review',rv_prev:'Previous reviews',rv_next:'Next reviews',rv_pages:'Review pages',rv_page:'Review page {n}',
  pv_k:'Privacy and safety',pv_t:'Clear about what it does.',pv_s:'A short summary. The full Privacy Policy has the details.',pv_l1:'Read the Privacy Policy',
@@ -58,8 +58,8 @@ Object.assign(L.bn,{
  hx_eyebrow:'অস্থায়ী ইমেইল',hx_title:'অস্থায়ী ইমেইল, আপনার ইনবক্সে আরও নিয়ন্ত্রণ।',hx_how:'কীভাবে কাজ করে দেখুন',gen_label:'আপনার অস্থায়ী ঠিকানা',hd_cta:'ইমেইল তৈরি করুন',
  tr1:'ঠিকানা নিজে থেকেই তৈরি হয়',tr2:'অস্থায়ী ইনবক্স, প্রায় এক ঘণ্টা',tr3:'মেসেজ এক জায়গাতেই পড়ুন',tr4:'অ্যাকাউন্ট লাগে না',
  how_k:'কীভাবে কাজ করে',
- why_k:'কেন TachiMail',why_t:'একবারের সাইন-আপের জন্য তৈরি।',why_s:'যে ফর্মে আর ফিরবেন না, সেখানে আসল ঠিকানা না দিয়ে একটি স্বল্পস্থায়ী ইনবক্স ব্যবহার করুন।',
- wf_t:'কোড খুঁজে দেয় নিজে থেকেই',wf_d:'প্রতিটি মেসেজে ভেরিফিকেশন কোড ও লিংক খুঁজে নেয়। তাই পুরো ইমেইল ঘেঁটে না দেখে এক ট্যাপে কপি বা খুলতে পারবেন।',wf_c1:'কোড',wf_c2:'ভেরিফিকেশন লিংক',wf_c3:'মেয়াদ',wf_c4:'পাঠানো সার্ভিস',
+ wf_a:'TachiMail পোস্টার: আপনার জন্য কোড খুঁজে দেয়। ভেরিফিকেশন কোড ও লিংক সঙ্গে সঙ্গে পান, ইমেইল ঘেঁটে খুঁজতে হবে না।',why_k:'কেন TachiMail',why_t:'একবারের সাইন-আপের জন্য তৈরি।',why_s:'যে ফর্মে আর ফিরবেন না, সেখানে আসল ঠিকানা না দিয়ে একটি স্বল্পস্থায়ী ইনবক্স ব্যবহার করুন।',
+ 
  w1t:'ইনবক্সে খুঁজুন',w1d:'শব্দ দিয়ে খুঁজুন, অথবা শুধু কোডসহ মেসেজগুলো দেখুন।',
  rv_kicker:'রিভিউ',rv_home_title:'ব্যবহারকারীরা কী বলছেন',rv_sample_notice:'এগুলো নমুনা রিভিউ, যা পরিকল্পিত ডিজাইন দেখানোর জন্য। এরা আসল গ্রাহক নন। ব্যবহারকারীরা রিভিউ দিয়ে প্রকাশের অনুমতি দিলে আসল রিভিউ এগুলোর জায়গা নেবে।',rv_sample:'নমুনা রিভিউ',rv_prev:'আগের রিভিউ',rv_next:'পরের রিভিউ',rv_pages:'রিভিউ পেজ',rv_page:'রিভিউ পেজ {n}',
  pv_k:'গোপনীয়তা ও নিরাপত্তা',pv_t:'কী করে, তা পরিষ্কারভাবে বলা আছে।',pv_s:'সংক্ষিপ্ত সারাংশ। বিস্তারিত গোপনীয়তা নীতিতে আছে।',pv_l1:'গোপনীয়তা নীতি পড়ুন',
@@ -2508,7 +2508,7 @@ const addT=(k,en,bn)=>{L.en[k]=en;L.bn[k]=bn};
  function prep(){
   const H=document.getElementById('p-home');if(!H)return;
   const add=(sel,cls)=>H.querySelectorAll(sel).forEach((e,i)=>{if(!e.classList.contains('rv'))e.classList.add('rv');if(cls)e.classList.add(cls)});
-  add('.hs-head');add('.why-feature','rv-l');add('.why-list li','rv-r');add('.priv-points li','rv-z');add('.priv-note','rv-b');
+  add('.hs-head');add('.why-poster','rv-l');add('.why-list li','rv-r');add('.priv-points li','rv-z');add('.priv-note','rv-b');
   add('#reviewCards > *','rv-z');add('#faqPreview > *','rv-b');add('.fcta','rv-z');add('.trust li','rv-z');
  }
  function prepAll(){prep()}
