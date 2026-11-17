@@ -396,13 +396,8 @@ html[lang=bn] .flow li:before{content:counter(f,bengali)}
 
 /* ---------- why TachiMail ---------- */
 .why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:stretch}
-.why-feature{position:relative;background:var(--hatch),var(--brand);color:#fff;border-radius:var(--r-l);padding:clamp(26px,4vw,44px);display:flex;flex-direction:column;gap:14px;justify-content:center}
-.why-feature .ic{width:48px;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center}
-.why-feature .ic svg.i{width:24px;height:24px}
-.why-feature h3{font-size:clamp(1.45rem,2.8vw,2rem);line-height:1.15;letter-spacing:-.025em}
-.why-feature p{opacity:.9;max-width:44ch}
-.why-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.why-chips span{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 14px;font-size:.86rem;font-weight:500}
+.why-poster{margin:0;align-self:center;justify-self:center;width:100%;max-width:560px}
+.why-poster img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
 .why-list{list-style:none;border-top:1px solid var(--line);align-self:center}
 .why-list li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
 .why-list .ic{width:44px;height:44px;border-radius:12px;background:var(--sel);color:var(--brand-t);display:grid;place-items:center}
@@ -466,7 +461,7 @@ html[lang=bn] .review-sample-tag{letter-spacing:0;text-transform:none}
 .fcta h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.025em;line-height:1.15;margin-bottom:6px}
 .fcta p{opacity:.88;max-width:46ch}
 .fcta .btn{min-height:48px;padding:12px 24px;font-size:1rem}
-.fcta :focus-visible,.why-feature :focus-visible,.nav-cta:focus-visible{outline-color:#fff}
+.fcta :focus-visible,.nav-cta:focus-visible{outline-color:#fff}
 
 /* ---------- footer ---------- */
 footer{margin-top:clamp(60px,8vw,96px)}
