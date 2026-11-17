@@ -2508,7 +2508,7 @@ const addT=(k,en,bn)=>{L.en[k]=en;L.bn[k]=bn};
  function prep(){
   const H=document.getElementById('p-home');if(!H)return;
   const add=(sel,cls)=>H.querySelectorAll(sel).forEach((e,i)=>{if(!e.classList.contains('rv'))e.classList.add('rv');if(cls)e.classList.add(cls)});
-  add('.hs-head');add('.why-poster','rv-l');add('.why-list li','rv-r');add('.priv-points li','rv-z');add('.priv-note','rv-b');
+  add('.hs-head');add('.why-poster');add('.why-list li');add('.priv-points li','rv-z');add('.priv-note','rv-b');
   add('#reviewCards > *','rv-z');add('#faqPreview > *','rv-b');add('.fcta','rv-z');add('.trust li','rv-z');
  }
  function prepAll(){prep()}

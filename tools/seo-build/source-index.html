@@ -412,14 +412,17 @@ html[lang=bn] .flow li:before{content:counter(f,bengali)}
 }
 
 /* ---------- why TachiMail ---------- */
-.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:stretch}
-.why-poster{margin:0;align-self:center;justify-self:center;width:100%;max-width:560px}
-.why-poster img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.why-poster{margin:0;align-self:center;justify-self:center;width:100%;max-width:560px;border-radius:clamp(14px,2.2vw,24px);overflow:hidden;line-height:0;box-shadow:0 18px 40px -26px rgba(32,73,207,.55),0 2px 8px rgba(14,21,48,.06);transition:opacity .6s,transform .6s,box-shadow .35s var(--ease,ease),translate .35s var(--ease,ease)}
+.why-poster img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:inherit}
+@media(hover:hover){.why-poster:hover{translate:0 -4px;box-shadow:0 26px 52px -24px rgba(32,73,207,.7),0 0 0 1px rgba(32,73,207,.14),0 2px 8px rgba(14,21,48,.06)}}
 .why-list{list-style:none;border-top:1px solid var(--line);align-self:center}
 .why-list li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
 .why-list .ic{width:44px;height:44px;border-radius:12px;background:var(--sel);color:var(--brand-t);display:grid;place-items:center}
 .why-list h3{font-size:1.05rem;font-weight:600;margin-bottom:2px}
 .why-list p{color:var(--mut);font-size:.95rem}
+.why-list li .ic{transition:background-color .25s,color .25s,transform .25s var(--ease,ease)}.why-list h3{transition:color .25s}
+@media(hover:hover){.why-list li:hover .ic{background:var(--brand);color:#fff;transform:scale(1.06)}.why-list li:hover h3{color:var(--brand-t)}}
 @media(max-width:900px){.why{grid-template-columns:1fr}}
 
 /* ---------- reviews (restyled) ---------- */
@@ -856,7 +859,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .priv-points li{transition:transform .25s,border-color .25s}.priv-points li:hover{transform:translateY(-3px)}
 .back-top-in{animation:none}
 @media(max-width:700px){.rv.rv-l,.rv.rv-r{transform:translateY(24px)}}
-@media(prefers-reduced-motion:reduce){.rv,.rv.rv-l,.rv.rv-r,.rv.rv-z,.rv.rv-b,.flow.rv li{opacity:1!important;transform:none!important}.hs-head.rv .hs-kicker:before{transform:none}#tmScroll{display:none}}
+@media(prefers-reduced-motion:reduce){.why-poster,.why-poster:hover{translate:none!important;transition:none!important}.why-list li .ic,.why-list li:hover .ic{transform:none!important;transition:none!important}.rv,.rv.rv-l,.rv.rv-r,.rv.rv-z,.rv.rv-b,.flow.rv li{opacity:1!important;transform:none!important}.hs-head.rv .hs-kicker:before{transform:none}#tmScroll{display:none}}
 /* fix: the save-menu popup class ".menu" also matched the hamburger button (.ib.menu) and showed it on desktop */
 .ib.menu{position:static;min-width:0;width:40px;padding:0;border:0;background:transparent;box-shadow:none;display:none;color:inherit}
 @media(max-width:940px){.ib.menu{display:grid}}
@@ -4281,7 +4284,7 @@ const addT=(k,en,bn)=>{L.en[k]=en;L.bn[k]=bn};
  function prep(){
   const H=document.getElementById('p-home');if(!H)return;
   const add=(sel,cls)=>H.querySelectorAll(sel).forEach((e,i)=>{if(!e.classList.contains('rv'))e.classList.add('rv');if(cls)e.classList.add(cls)});
-  add('.hs-head');add('.why-poster','rv-l');add('.why-list li','rv-r');add('.priv-points li','rv-z');add('.priv-note','rv-b');
+  add('.hs-head');add('.why-poster');add('.why-list li');add('.priv-points li','rv-z');add('.priv-note','rv-b');
   add('#reviewCards > *','rv-z');add('#faqPreview > *','rv-b');add('.fcta','rv-z');add('.trust li','rv-z');
  }
  function prepAll(){prep()}
