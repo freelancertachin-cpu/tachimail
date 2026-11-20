@@ -25,6 +25,7 @@ def media(m):
 s=re.sub(r'data:([a-z]+/[a-z0-9.+-]+);base64,([A-Za-z0-9+/=]{3000,})',media,s)
 
 # ---------- B. absolute asset paths (pages now live in sub-folders) ----------
+rep('href="favicon.ico"','href="/favicon.ico"')
 rep('href="icon-192.png"','href="/icon-192.png"')
 rep('href="manifest.webmanifest"','href="/manifest.webmanifest"')
 rep('href="apple-touch-icon.png"','href="/apple-touch-icon.png"')
@@ -103,7 +104,7 @@ META={
 NAMES={'about':'About','features':'Services','faq':'FAQ','contact':'Contact','privacy':'Privacy Policy','terms':'Terms of Use'}
 ORG={"@type":"Organization","@id":SITE+"/#organization","name":"TachiMail","url":SITE+"/","logo":{"@type":"ImageObject","url":SITE+"/icon-512.png","width":512,"height":512},
  "email":"tachimail10@gmail.com","sameAs":["https://www.instagram.com/tachimail/","https://www.facebook.com/share/1CMztk7nLA/"]}
-WEBSITE={"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":"TachiMail","description":META['home']['d'],"inLanguage":["en","bn"],"publisher":{"@id":SITE+"/#organization"}}
+WEBSITE={"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":"TachiMail","alternateName":["Tachi Mail"],"description":META['home']['d'],"inLanguage":["en","bn"],"publisher":{"@id":SITE+"/#organization"}}
 def schema(k):
     g=[]
     if k=='home': g=[ORG,WEBSITE,{"@type":"WebPage","@id":SITE+"/#webpage","url":SITE+"/","name":META[k]['t'],"description":META[k]['d'],"isPartOf":{"@id":SITE+"/#website"},"about":{"@id":SITE+"/#organization"},"inLanguage":"en"}]
@@ -111,7 +112,6 @@ def schema(k):
         typ={'about':'AboutPage','contact':'ContactPage'}.get(k,'WebPage'); u=SITE+PATHS[k]
         g=[{"@type":typ,"@id":u+"#webpage","url":u,"name":META[k]['t'],"description":META[k]['d'],"isPartOf":{"@id":SITE+"/#website"},"inLanguage":"en","breadcrumb":{"@id":u+"#breadcrumb"}},
            {"@type":"BreadcrumbList","@id":u+"#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":SITE+"/"},{"@type":"ListItem","position":2,"name":NAMES[k],"item":u}]}]
-        if k=='contact': g.append(ORG)
     return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False,separators=(',',':'))+'</script>'
 
 # Google Search Console ownership verification (HTML tag method). Homepage only, exact tag as issued by Google.
