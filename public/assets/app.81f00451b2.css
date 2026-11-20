@@ -1292,6 +1292,67 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 /* merge: slide-in reveals must never create sideways scroll */
 #p-home{overflow-x:clip}
 
+/* ===== Developer section v2: one clean, left-aligned editorial layout ===== */
+.devstory{text-align:left}
+.devstory .ds-sec{margin-top:clamp(44px,6vw,80px)}
+.devstory .ds-sec:first-child{margin-top:0}
+.devstory .ds-intro{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.devstory .ds-card{max-width:300px;width:100%;margin:0}
+.devstory .ds-photo-wrap{max-width:none;width:100%;margin:0 0 14px;border-radius:20px;overflow:hidden}
+.devstory .ds-photo{max-width:none;width:100%;border-radius:0;aspect-ratio:4/5}
+.devstory .ds-card-cap{display:grid;gap:2px}
+.devstory .ds-card-cap small{font-size:.82rem;color:var(--mut)}
+.devstory .ds-intro-t{max-width:600px;text-align:left}
+.devstory .ds-label{margin:0 0 10px}
+.devstory .ds-h2{margin:0 0 12px;text-align:left}
+.devstory .ds-tag{margin:0;max-width:44ch;font-size:1.08rem;color:var(--ink);opacity:.85}
+.devstory .ds-lead{margin:18px 0 0;max-width:58ch;font-size:1.02rem}
+.devstory .ds-focus{margin:18px 0 0;font-size:.88rem;line-height:1.6;color:var(--mut)}
+.devstory .ds-focus span{display:block;margin-bottom:2px;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-t)}
+.devstory .ds-intro .xact{margin-top:22px!important}
+/* journey */
+.devstory .ds-journey{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,80px);align-items:start}
+.devstory .ds-jl .ds-p{max-width:40ch;margin:0}
+.devstory .ds-tl{max-width:none;margin:2px 0 0;list-style:none}
+/* why / behind */
+.devstory .ds-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,80px);align-items:start}
+.devstory .ds-duo .ds-p{max-width:46ch}
+.devstory .ds-duo .ds-p:last-child{margin-bottom:0}
+/* photos */
+.devstory .ds-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,28px);margin-top:clamp(28px,4vw,44px)}
+.devstory .ds-photos .ds-figwrap{max-width:none;justify-self:stretch;border-radius:16px}
+.devstory .ds-photos .ds-fig,.devstory .ds-photos .ds-fig img{border-radius:16px}
+.devstory .ds-photos .ds-fig{overflow:hidden}
+.devstory .ds-photos .ds-fig img{aspect-ratio:4/3;transition:transform .7s var(--ease,ease)}
+.devstory .ds-photos .ds-fig figcaption{padding:10px 2px 0}
+@media(hover:hover){.devstory .ds-photos .ds-fig:hover img{transform:scale(1.025)}}
+/* status */
+.devstory .ds-stg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px);margin-top:20px;align-items:start}
+.devstory .ds-stk{margin:0 0 6px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.devstory .ds-stk:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.devstory .ds-stk.built{color:var(--ds-ok)}.devstory .ds-stk.dev{color:var(--brand-t)}.devstory .ds-stk.plan{color:var(--mut)}
+.devstory .ds-stk.plan:before{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.devstory .ds-stc .ds-st{display:block;margin:0;padding:0;list-style:none}
+.devstory .ds-stc .ds-st li{display:block;padding:12px 0;border:0;border-top:1px solid var(--line);font-size:.92rem;line-height:1.55;color:var(--ink);transition:padding-left .25s var(--ease,ease)}
+.devstory .ds-stc .ds-st li:last-child{border-bottom:1px solid var(--line)}
+@media(hover:hover){.devstory .ds-stc .ds-st li:hover{padding-left:6px}}
+/* closing */
+.devstory .ds-close{max-width:none;margin:clamp(44px,6vw,80px) 0 0;padding-top:28px;border-top:1px solid var(--line);text-align:left}
+.devstory .ds-close .ds-p{max-width:54ch;margin:0 0 14px!important;font-size:1.05rem;color:var(--ink)!important}
+.devstory .ds-close .ds-name{margin:0 0 2px}
+@media(max-width:900px){
+ .devstory .ds-journey,.devstory .ds-duo{grid-template-columns:1fr;gap:26px}
+ .devstory .ds-jl .ds-p{max-width:58ch}
+}
+@media(max-width:700px){
+ .devstory .ds-intro{grid-template-columns:1fr;gap:24px}
+ .devstory .ds-card{max-width:260px}
+ .devstory .ds-photos,.devstory .ds-stg{grid-template-columns:1fr}
+ .devstory .ds-stg{gap:28px}
+ .devstory .ds-photos .ds-fig img{aspect-ratio:16/10}
+}
+@media(prefers-reduced-motion:reduce){.devstory .ds-photos .ds-fig img,.devstory .ds-stc .ds-st li{transition:none}.devstory .ds-photos .ds-fig:hover img{transform:none}.devstory .ds-stc .ds-st li:hover{padding-left:0}}
+
 /* no-JS / blocked-JS state: keep scroll-reveal content visible and the intro out of the way */
 html:not(.tm-js) .rv,html:not(.tm-js) .stg>*{opacity:1!important;transform:none!important}
 html:not(.tm-js) #splash{display:none!important}

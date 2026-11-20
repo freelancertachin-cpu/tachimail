@@ -1,7 +1,7 @@
 /* TachiMail service worker: app shell only.
    Never intercepts provider/API or any cross-origin request. Never stores mail, addresses or tokens. */
-const CACHE = 'tm-shell-80a13a94be';
-const SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/assets/app.41098c6b29.css', '/assets/app.cd274aac01.js', '/_p/pages.8e5556b07c.html'];
+const CACHE = 'tm-shell-365d7e8d64';
+const SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/assets/app.81f00451b2.css', '/assets/app.0f78616e41.js', '/_p/pages.8e5556b07c.html'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); });
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('tm-shell-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

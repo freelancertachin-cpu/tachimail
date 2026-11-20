@@ -2567,14 +2567,15 @@ const TM_DEV={
   built:B('Built','তৈরি হয়েছে'),dev:B('In development','তৈরি হচ্ছে'),plan:B('Planned','পরিকল্পনায়'),
   closeLine:B('Built with curiosity, patience, and a vision for what’s next.','কৌতূহল, ধৈর্য আর আগামীর স্বপ্ন নিয়ে বানানো।'),
   closeMsg:B('This is still a work in progress—and so am I. I’m learning, building, and moving forward one step at a time.','এটা এখনো তৈরির পথে—আমিও তাই। আমি শিখছি, বানাচ্ছি এবং একটু একটু করে এগিয়ে যাচ্ছি।'),
+  focus:B('Works across','কাজের ক্ষেত্র'),
   more:B('Full profile','পূর্ণ প্রোফাইল')
  },
- intro:B('I’m Tachin Ahmed, known online as Freelancer Tachin. I enjoy turning ideas into digital experiences—whether it’s a brand, a learning platform, or a product built with code. TachiMail is one of those ideas: a project shaped by curiosity, experimentation, and the desire to build something useful.','আমি তাচিন আহমেদ, অনলাইনে পরিচিত Freelancer Tachin নামে। আইডিয়াকে ডিজিটাল অভিজ্ঞতায় রূপ দিতে আমার ভালো লাগে—সেটা ব্র্যান্ড হোক, লার্নিং প্ল্যাটফর্ম হোক বা কোডে বানানো কোনো প্রোডাক্ট। TachiMail তেমনই একটি আইডিয়া: কৌতূহল, পরীক্ষা-নিরীক্ষা আর কাজে লাগে এমন কিছু বানানোর ইচ্ছা থেকে গড়ে ওঠা একটি প্রজেক্ট।'),
+ intro:B('I’m Tachin Ahmed, known online as Freelancer Tachin. I like turning ideas into digital products, whether a brand, a learning platform or software. TachiMail is one of those ideas: a project that grew from curiosity and experimentation, and from the wish to build something genuinely useful.','আমি তাচিন আহমেদ, অনলাইনে পরিচিত Freelancer Tachin নামে। আইডিয়াকে ডিজিটাল প্রোডাক্টে রূপ দিতে আমার ভালো লাগে, সেটা ব্র্যান্ড হোক, লার্নিং প্ল্যাটফর্ম হোক বা সফটওয়্যার। TachiMail তেমনই একটি আইডিয়া: কৌতূহল আর পরীক্ষা-নিরীক্ষা থেকে, আর সত্যিই কাজে লাগে এমন কিছু বানানোর ইচ্ছা থেকে গড়ে ওঠা একটি প্রজেক্ট।'),
  chips:[B('Digital marketing','ডিজিটাল মার্কেটিং'),B('Branding','ব্র্যান্ডিং'),B('Education','শিক্ষা'),B('Software experiments','সফটওয়্যার পরীক্ষা-নিরীক্ষা')],
- why:[B('I believe the best way to learn is to build, test, make mistakes, and improve. Every project teaches me something new—not only about technology, but also about people, design, and the responsibility that comes with creating a product.','আমি বিশ্বাস করি শেখার সেরা উপায় হলো বানানো, পরীক্ষা করা, ভুল করা আর শুধরে নেওয়া। প্রতিটি প্রজেক্ট আমাকে নতুন কিছু শেখায়—শুধু প্রযুক্তি নয়, মানুষ, ডিজাইন আর প্রোডাক্ট বানানোর দায়িত্ব সম্পর্কেও।'),
+ why:[B('I learn best by building: testing, making mistakes and improving. Every project teaches me something new, about technology and also about people, design and the responsibility of making a product.','আমি বিশ্বাস করি শেখার সেরা উপায় হলো বানানো, পরীক্ষা করা, ভুল করা আর শুধরে নেওয়া। প্রতিটি প্রজেক্ট আমাকে নতুন কিছু শেখায়—শুধু প্রযুক্তি নয়, মানুষ, ডিজাইন আর প্রোডাক্ট বানানোর দায়িত্ব সম্পর্কেও।'),
   B('I use AI coding tools as assistants, while the product and design decisions are mine to make.','আমি AI কোডিং টুল সহকারী হিসেবে ব্যবহার করি; প্রোডাক্ট ও ডিজাইনের সিদ্ধান্ত নিই আমি নিজে।')],
- behind:B('Behind every release there is ordinary, unglamorous work: planning what to build, designing the interface, writing the code, testing it, finding what breaks, fixing it, and trying again. Most of that work never shows on the screen.','প্রতিটি আপডেটের পেছনে থাকে সাধারণ, চমকহীন কাজ: কী বানাব তার পরিকল্পনা, ইন্টারফেস ডিজাইন, কোড লেখা, টেস্ট করা, কী ভাঙছে খুঁজে বের করা, ঠিক করা, আবার চেষ্টা করা। এই কাজের বেশিরভাগই পর্দায় দেখা যায় না।'),
- making:B('TachiMail started as an idea and a simple web implementation. As the project grew, so did the questions: how can it become more useful, more reliable, more secure, and easier to use? The journey is still in progress, and every improvement is another step toward the vision.','TachiMail শুরু হয়েছিল একটি আইডিয়া আর একটি সাধারণ ওয়েব ইমপ্লিমেন্টেশন থেকে। প্রজেক্ট বড় হওয়ার সাথে প্রশ্নও বেড়েছে: কীভাবে এটি আরও কাজের, আরও নির্ভরযোগ্য, আরও নিরাপদ আর ব্যবহার করা আরও সহজ হবে? যাত্রা এখনো চলছে, আর প্রতিটি উন্নতি স্বপ্নের দিকে আরেকটি ধাপ।'),
+ behind:B('Behind every release is ordinary, unglamorous work: planning what to build, designing the interface, writing code, testing it, finding what breaks, fixing it and trying again. Most of it never shows on the screen.','প্রতিটি আপডেটের পেছনে থাকে সাধারণ, চমকহীন কাজ: কী বানাব তার পরিকল্পনা, ইন্টারফেস ডিজাইন, কোড লেখা, টেস্ট করা, কী ভাঙছে খুঁজে বের করা, ঠিক করা, আবার চেষ্টা করা। এই কাজের বেশিরভাগই পর্দায় দেখা যায় না।'),
+ making:B('TachiMail began as an idea and a simple web page. As it grew, so did the questions: how can it be more useful, more reliable, more secure and easier to use? The work is still in progress.','TachiMail শুরু হয়েছিল একটি আইডিয়া আর একটি সাধারণ ওয়েব পেজ থেকে। বড় হতে হতে প্রশ্নও বেড়েছে: কীভাবে এটি আরও কাজের, নির্ভরযোগ্য, নিরাপদ আর সহজ হবে? কাজটি এখনো চলছে।'),
  timeline:[
   {k:B('The Idea','আইডিয়া'),t:B('TachiMail started as an idea: a simple, honest temporary inbox that people can actually use.','TachiMail শুরু হয়েছিল একটি আইডিয়া থেকে: সহজ, সৎ একটি অস্থায়ী ইনবক্স, যা মানুষ সত্যিই ব্যবহার করতে পারে।')},
   {k:B('First Build','প্রথম বিল্ড'),t:B('A first working version as a simple web page: create an address, receive a message, read it.','একটি সাধারণ ওয়েব পেজে প্রথম কাজ-করা সংস্করণ: ঠিকানা বানানো, মেসেজ পাওয়া, পড়া।')},
@@ -2662,20 +2663,20 @@ function render(){
  const sig=D.images.signature&&D.images.signature.src?'<img class="ds-sign" data-src="'+esc(D.images.signature.src)+'" alt="'+esc(g(D.images.signature.alt))+'" width="240" height="80" loading="lazy" decoding="async">':'<div class="ds-sign-ph" role="img" aria-label="'+esc(g(D.images.signature.alt))+'">'+esc(g(U.sigPh))+'</div>';
  sec.innerHTML=
  '<div class="ds-sec ds-intro">'+
-  '<div class="ds-card rv rv-z"><div class="ds-card-in" id="dsCard">'+portrait+'<div class="ds-card-cap"><b>'+esc(D.name)+'</b><span>'+esc(g(D.role))+'</span></div></div></div>'+
-  '<div class="rv"><p class="ds-label">'+esc(g(U.label))+'</p><h2 class="ds-h2" id="dsT">'+esc(g(U.title))+'</h2><p class="ds-tag">'+esc(g(U.tagline))+'</p>'+
-  '<p class="ds-p" style="margin-top:20px">'+esc(g(D.intro))+'</p>'+
-  '<div class="ds-chips"><span>'+esc(D.alias)+'</span><span>'+esc(g(D.location))+'</span>'+D.chips.map(c=>'<span>'+esc(g(c))+'</span>').join('')+'</div>'+
-  '<div class="xact" style="margin-top:20px"><a class="btn p" href="/about/">'+esc(g(U.more))+'</a></div></div></div>'+
- '<div class="ds-sec" aria-labelledby="dsJ"><div class="rv"><h3 class="ds-h3" id="dsJ">'+esc(g(U.journey))+'</h3></div><ol class="ds-tl" id="dsTl" style="list-style:none;margin-left:0">'+
+  '<div class="ds-card rv"><div class="ds-card-in" id="dsCard">'+portrait+'<div class="ds-card-cap"><b>'+esc(D.name)+'</b><span>'+esc(g(D.role))+'</span><small>'+esc(g(D.location))+'</small></div></div></div>'+
+  '<div class="ds-intro-t"><p class="ds-label rv">'+esc(g(U.label))+'</p><h2 class="ds-h2 rv" id="dsT">'+esc(g(U.title))+'</h2><p class="ds-tag rv">'+esc(g(U.tagline))+'</p>'+
+  '<p class="ds-p ds-lead rv">'+esc(g(D.intro))+'</p>'+
+  '<p class="ds-focus rv"><span>'+esc(g(U.focus))+'</span>'+D.chips.map(c=>esc(g(c))).join(' · ')+'</p>'+
+  '<div class="xact rv"><a class="btn p" href="/about/">'+esc(g(U.more))+'</a></div></div></div>'+
+ '<div class="ds-sec ds-journey" aria-labelledby="dsJ"><div class="ds-jl rv"><h3 class="ds-h3" id="dsJ">'+esc(g(U.journey))+'</h3><p class="ds-p">'+esc(g(D.making))+'</p></div><ol class="ds-tl" id="dsTl" style="list-style:none">'+
   D.timeline.map(m=>'<li class="ds-ms rv"><h4>'+esc(g(m.k))+'</h4><p>'+esc(g(m.t))+'</p></li>').join('')+'</ol></div>'+
- '<div class="ds-sec" aria-labelledby="dsW"><div class="rv"><h3 class="ds-h3" id="dsW">'+esc(g(U.why))+'</h3>'+D.why.map(p=>'<p class="ds-p">'+esc(g(p))+'</p>').join('')+'</div>'+
-  '</div>'+
- '<div class="ds-sec ds-row" aria-labelledby="dsB"><div class="ds-row-t rv"><h3 class="ds-h3" id="dsB">'+esc(g(U.behind))+'</h3><p class="ds-p">'+esc(g(D.behind))+'</p></div>'+imgBlock('working','',g(U.workCap))+'</div>'+
- '<div class="ds-sec ds-row rev" aria-labelledby="dsM"><div class="ds-row-t rv"><h3 class="ds-h3" id="dsM">'+esc(g(U.making))+'</h3><p class="ds-p">'+esc(g(D.making))+'</p></div>'+imgBlock('coding','',g(U.codeCap))+'</div>'+
- '<div class="ds-sec" aria-labelledby="dsStatus"><div class="rv"><h3 class="ds-h3" id="dsStatus">'+esc(g(U.status))+'</h3></div><ul class="ds-st">'+D.status.map(s=>'<li class="rv"><span class="ds-badge '+esc(s.s)+'">'+esc(g(U[s.s]))+'</span><span>'+esc(g(s.t))+'</span></li>').join('')+'</ul></div>'+
+ '<div class="ds-sec ds-duo"><div class="rv" role="group" aria-labelledby="dsW"><h3 class="ds-h3" id="dsW">'+esc(g(U.why))+'</h3>'+D.why.map(p=>'<p class="ds-p">'+esc(g(p))+'</p>').join('')+'</div>'+
+  '<div class="rv" role="group" aria-labelledby="dsB"><h3 class="ds-h3" id="dsB">'+esc(g(U.behind))+'</h3><p class="ds-p">'+esc(g(D.behind))+'</p></div></div>'+
+ '<div class="ds-sec ds-photos">'+imgBlock('working','',g(U.workCap))+imgBlock('coding','',g(U.codeCap))+'</div>'+
+ '<div class="ds-sec" aria-labelledby="dsStatus"><div class="rv"><h3 class="ds-h3" id="dsStatus">'+esc(g(U.status))+'</h3></div><div class="ds-stg">'+
+  ['built','dev','plan'].map(k=>{const it=D.status.filter(x=>x.s===k);return it.length?'<div class="rv ds-stc"><h4 class="ds-stk '+k+'">'+esc(g(U[k]))+'</h4><ul class="ds-st">'+it.map(x=>'<li>'+esc(g(x.t))+'</li>').join('')+'</ul></div>':''}).join('')+'</div></div>'+
  (D.diary.length?'<div class="ds-sec" aria-labelledby="dsD"><div class="rv"><h3 class="ds-h3" id="dsD">'+esc(g(U.diary))+'</h3></div><details class="ds-diary"><summary>'+esc(g(U.diaryOpen))+'</summary>'+D.diary.map(e=>'<div class="ds-entry"><h4>'+esc(e.title||'')+'</h4>'+(e.date?'<small>'+esc(e.date)+'</small>':'')+'<p class="ds-p" style="margin:6px 0 0">'+esc(e.text||'')+'</p>'+(e.image?'<img data-src="'+esc(e.image)+'" alt="" loading="lazy" decoding="async">':'')+'</div>').join('')+'</details></div>':'')+
- '<div class="ds-sec ds-close rv"><p class="ds-p" style="margin-inline:auto;color:var(--ds-ink)">'+esc(g(U.closeMsg))+'</p>'+sig+'<p class="ds-name">— '+esc(D.name)+'</p><p class="ds-line">'+esc(g(U.closeLine))+'</p></div>';
+ '<div class="ds-sec ds-close rv"><p class="ds-p">'+esc(g(U.closeMsg))+'</p>'+(D.images.signature&&D.images.signature.src?sig:'')+'<p class="ds-name">— '+esc(D.name)+'</p><p class="ds-line">'+esc(g(U.closeLine))+'</p></div>';
  lazy();observeIO();scheduleTimelineUpdate();
  try{observe()}catch(e){}
 }
