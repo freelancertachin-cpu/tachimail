@@ -29,6 +29,8 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
+        // Only the two supported UI languages are packaged.
+        resourceConfigurations += listOf("en", "bn")
 
         // Empty = no TachiMail push backend exists. The app never fakes push when this is blank.
         val pushBackend = (project.findProperty("tachimail.pushBackendUrl") as String?) ?: ""
@@ -94,10 +96,6 @@ android {
         resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "META-INF/LICENSE*")
     }
 
-    androidResources {
-        // Only the two supported UI languages are packaged.
-        localeFilters += listOf("en", "bn")
-    }
 }
 
 kotlin {
