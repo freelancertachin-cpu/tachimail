@@ -138,6 +138,7 @@ dependencies {
 
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.messaging)
+    implementation(libs.play.services.base)
 
     implementation(libs.retrofit)
     implementation(libs.retrofit.serialization)

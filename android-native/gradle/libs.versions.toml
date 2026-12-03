@@ -32,6 +32,7 @@ androidxTestCore = "1.6.1"
 androidxJunit = "1.2.1"
 composeUiTest = "1.7.4"
 desugar = "2.1.2"
+playServicesBase = "18.5.0"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
@@ -64,6 +65,7 @@ datastore-preferences = { module = "androidx.datastore:datastore-preferences", v
 workmanager = { module = "androidx.work:work-runtime-ktx", version.ref = "workmanager" }
 
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+play-services-base = { module = "com.google.android.gms:play-services-base", version.ref = "playServicesBase" }
 firebase-messaging = { module = "com.google.firebase:firebase-messaging-ktx" }
 
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }

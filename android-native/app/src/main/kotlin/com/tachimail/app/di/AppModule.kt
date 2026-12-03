@@ -23,3 +23,9 @@ object AppModule {
     @Provides @Singleton
     fun clock(): Clock = Clock.System
 }
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class BindingsModule {
+    @dagger.Binds abstract fun connectivity(impl: com.tachimail.app.data.repo.NetworkMonitor): com.tachimail.app.data.repo.Connectivity
+}
