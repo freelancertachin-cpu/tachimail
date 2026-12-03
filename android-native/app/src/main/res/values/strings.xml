@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">TachiMail</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_inbox">Inbox</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common -->
+    <string name="common_back">Back</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_close">Close</string>
+    <string name="common_copy">Copy</string>
+    <string name="common_share">Share</string>
+    <string name="common_retry">Try again</string>
+    <string name="common_ok">OK</string>
+    <string name="common_clear">Clear</string>
+    <string name="common_more">More options</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline">Disposable email, done right.</string>
+
+    <!-- Home -->
+    <string name="home_title">Your temporary inbox</string>
+    <string name="home_empty_title">No active address</string>
+    <string name="home_empty_body">Create a temporary address to receive codes and verification links without using your real email.</string>
+    <string name="home_new_address">New address</string>
+    <string name="home_create_address">Create address</string>
+    <string name="home_copy_address">Copy address</string>
+    <string name="home_copied">Address copied</string>
+    <string name="home_share_address">Share address</string>
+    <string name="home_expires_in">Expires in %1$s</string>
+    <string name="home_expiring_soon">Expires soon</string>
+    <string name="home_expired_title">This address has expired</string>
+    <string name="home_expired_body">Create a new address to keep receiving mail.</string>
+    <string name="home_unavailable_title">This inbox is no longer available</string>
+    <string name="home_unavailable_body">The provider no longer has this inbox, even though its time has not run out. Create a new address.</string>
+    <string name="home_open_inbox">Open inbox</string>
+    <string name="home_provider_fallback">Created with %1$s (backup service)</string>
+    <plurals name="home_new_messages">
+        <item quantity="one">%1$d message</item>
+        <item quantity="other">%1$d messages</item>
+    </plurals>
+    <string name="home_no_messages">No messages yet. New mail appears here automatically.</string>
+    <string name="home_assumed_expiry">Expiry time is an estimate for this provider.</string>
+
+    <!-- Create -->
+    <string name="create_title">Creating your address</string>
+    <string name="create_creating">Contacting mail services…</string>
+    <string name="create_failed_title">Could not create an address</string>
+    <string name="create_failed_body">All three mail services failed. Check your connection and try again.</string>
+
+    <!-- Errors -->
+    <string name="err_offline">You appear to be offline.</string>
+    <string name="err_rate_limited">The mail service is busy. Retrying shortly.</string>
+    <string name="err_provider_down">The mail service is having problems. Retrying shortly.</string>
+    <string name="err_network">Network problem. Retrying shortly.</string>
+    <string name="err_malformed">The mail service sent an unexpected response.</string>
+    <string name="err_not_found">The inbox could not be found.</string>
+    <string name="err_unknown">Something went wrong.</string>
+
+    <!-- Inbox -->
+    <string name="inbox_title">Inbox</string>
+    <string name="inbox_no_address">Create an address first to see its inbox.</string>
+    <string name="inbox_empty_title">Waiting for mail</string>
+    <string name="inbox_empty_body">Messages sent to your address will show up here. This screen refreshes automatically.</string>
+    <string name="inbox_last_updated">Updated %1$s</string>
+    <string name="inbox_refresh">Refresh</string>
+    <string name="inbox_search">Search messages</string>
+    <string name="inbox_search_hint">Search sender or subject</string>
+    <string name="inbox_unread">Unread</string>
+    <string name="inbox_no_subject">(no subject)</string>
+    <string name="inbox_unknown_sender">Unknown sender</string>
+    <string name="inbox_filter_all">All</string>
+    <string name="inbox_filter_unread">Unread</string>
+    <string name="inbox_filter_codes">With code</string>
+    <string name="inbox_no_results">No messages match your search.</string>
+    <string name="inbox_code_badge">Code %1$s</string>
+    <string name="inbox_just_now">just now</string>
+
+    <!-- Reader -->
+    <string name="reader_title">Message</string>
+    <string name="reader_from">From %1$s</string>
+    <string name="reader_code_title">Verification code</string>
+    <string name="reader_code_level_strong">High confidence</string>
+    <string name="reader_code_level_likely">Likely</string>
+    <string name="reader_code_level_possible">Possible</string>
+    <string name="reader_copy_code">Copy code</string>
+    <string name="reader_code_copied">Code copied</string>
+    <string name="reader_code_hide">Hide</string>
+    <string name="reader_code_show">Show</string>
+    <string name="reader_other_codes">Other possible codes</string>
+    <string name="reader_link_title">Suggested link</string>
+    <string name="reader_open_link">Open link</string>
+    <string name="reader_images_blocked">Remote images are blocked to protect your privacy.</string>
+    <string name="reader_load_images">Load images</string>
+    <string name="reader_view_text">View as text</string>
+    <string name="reader_view_html">View formatted</string>
+    <string name="reader_loading">Loading message…</string>
+    <string name="reader_load_failed">Could not load this message.</string>
+    <string name="reader_empty_body">This message has no readable content.</string>
+    <string name="reader_untrusted_note">Email content is untrusted. Scripts and trackers are blocked.</string>
+    <string name="link_confirm_title">Open this link?</string>
+    <string name="link_confirm_body">You are about to leave TachiMail and open:\n\n%1$s</string>
+    <string name="link_confirm_host">Site: %1$s</string>
+    <string name="link_open">Open</string>
+    <string name="link_blocked">This kind of link cannot be opened.</string>
+    <string name="link_warn_ip">The address uses a raw IP address.</string>
+    <string name="link_warn_puny">The site name uses disguised (punycode) characters.</string>
+    <string name="link_warn_sub">The site name has an unusually long chain of subdomains.</string>
+    <string name="link_warn_http">The connection is not encrypted (http).</string>
+    <string name="link_warn_user">The link contains embedded login details.</string>
+    <string name="link_warn_mismatch">The link text names a different site than where it goes.</string>
+    <string name="link_type_verification">Verification</string>
+    <string name="link_type_password_reset">Password reset</string>
+    <string name="link_type_login">Sign-in</string>
+
+    <!-- History -->
+    <string name="history_title">Recent addresses</string>
+    <string name="history_empty_title">No history yet</string>
+    <string name="history_empty_body">Addresses you create appear here for a short time.</string>
+    <string name="history_disabled_title">History is turned off</string>
+    <string name="history_disabled_body">Turn on "Keep recent addresses" in Settings to remember them.</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_clear_confirm">Remove all recent addresses and read status from this device?</string>
+    <string name="history_active">Active</string>
+    <string name="history_expired">Expired</string>
+    <string name="history_provider">via %1$s</string>
+    <string name="history_created">Created %1$s</string>
+    <string name="history_reopen">Open inbox</string>
+
+    <!-- Notification settings -->
+    <string name="notif_title">Notifications</string>
+    <string name="notif_status_title">Background push</string>
+    <string name="notif_status_not_configured">Not available in this build. Push needs a Firebase project and a TachiMail backend, which do not exist yet.</string>
+    <string name="notif_status_no_gms">Google Play services were not found on this device, so push cannot work here.</string>
+    <string name="notif_status_no_backend">Firebase is configured, but no TachiMail push backend is set up, so no push messages will arrive.</string>
+    <string name="notif_status_ready">Push is configured.</string>
+    <string name="notif_permission_title">Notification permission</string>
+    <string name="notif_permission_granted">Allowed</string>
+    <string name="notif_permission_denied">Not allowed</string>
+    <string name="notif_permission_grant">Allow notifications</string>
+    <string name="notif_open_system_settings">Open system settings</string>
+    <string name="notif_local_title">While the app is open</string>
+    <string name="notif_local_body">New mail alerts work while TachiMail is running. Without a push backend they stop when Android closes the app.</string>
+    <string name="notif_new_mail_alert">Alert when new mail arrives</string>
+    <string name="notif_expiry_alert">Warn me 5 minutes before expiry</string>
+    <string name="notif_detail_title">Notification detail</string>
+    <string name="notif_detail_minimal">Generic text only (most private)</string>
+    <string name="notif_detail_sender">Show sender</string>
+    <string name="notif_detail_subject">Show sender and subject</string>
+    <string name="notif_detail_note">Detail is built on your device. It is never sent through a server.</string>
+    <string name="notif_channel_name">New mail</string>
+    <string name="notif_channel_desc">Alerts when mail arrives in your temporary inbox.</string>
+    <string name="notif_channel_expiry_name">Address expiry</string>
+    <string name="notif_channel_expiry_desc">Warnings shortly before your address expires.</string>
+    <string name="notif_new_mail_title">New mail</string>
+    <string name="notif_new_mail_text">A message arrived in your temporary inbox.</string>
+    <plurals name="notif_new_mail_count">
+        <item quantity="one">%1$d new message</item>
+        <item quantity="other">%1$d new messages</item>
+    </plurals>
+    <string name="notif_expiry_title">Address expiring soon</string>
+    <string name="notif_expiry_text">Your temporary address expires in about 5 minutes.</string>
+    <string name="notif_limits_title">What to expect</string>
+    <string name="notif_limits_body">Real-time background push needs a server that watches the inbox for you. None of the three mail services is known to offer push to apps. Until that server exists, TachiMail can only alert you while the app is running.</string>
+
+    <!-- General settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_language">Language</string>
+    <string name="lang_system">System default</string>
+    <string name="lang_en">English</string>
+    <string name="lang_bn" translatable="false">বাংলা</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_privacy_section">Privacy</string>
+    <string name="settings_mask_codes">Hide codes until tapped</string>
+    <string name="settings_mask_codes_desc">Shows dots instead of the code until you reveal it.</string>
+    <string name="settings_keep_history">Keep recent addresses</string>
+    <string name="settings_keep_history_desc">Remembers up to 5 addresses and which messages you read, on this device only.</string>
+    <string name="settings_secure_reader">Block screenshots in reader</string>
+    <string name="settings_secure_reader_desc">Hides message content from screenshots and the recent-apps view.</string>
+    <string name="settings_clear_clipboard">Clear copied codes automatically</string>
+    <string name="settings_clear_clipboard_desc">Removes a copied code from the clipboard after 60 seconds.</string>
+    <string name="settings_more">More</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_about">About TachiMail</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_data">Your data</string>
+    <string name="settings_clear_data">Clear all local data</string>
+    <string name="settings_clear_data_desc">Removes your address, tokens, history and read status from this device.</string>
+    <string name="settings_clear_data_confirm">This ends your current inbox on this device and deletes all stored history. It cannot be undone.</string>
+    <string name="settings_cleared">Local data cleared</string>
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_body">TachiMail gives you a disposable address for sign-ups and verification codes, so your real inbox stays clean. This is the native Android app; it works with the same mail services as the TachiMail website.</string>
+    <string name="about_providers_title">Mail services</string>
+    <string name="about_providers_body">NenzMail is used first. If it is unavailable, mail.tm and then GuerrillaMail are tried. These are independent third-party services.</string>
+    <string name="about_open_website">Open tachimail.web.app</string>
+    <string name="about_licenses_title">Open-source components</string>
+    <string name="about_licenses_body">Inter typeface (SIL Open Font License), Jsoup, OkHttp, Retrofit, Jetpack Compose, Material 3, Room, Hilt and kotlinx libraries.</string>
+
+    <!-- Privacy -->
+    <string name="privacy_title">Privacy</string>
+    <string name="privacy_overview_title">Overview</string>
+    <string name="privacy_overview_body">TachiMail has no accounts and, in this version, no server of its own. Your device talks directly to the mail service that hosts your temporary address.</string>
+    <string name="privacy_not_collected_title">What we do not collect</string>
+    <string name="privacy_not_collected_body">No analytics, advertising, crash-reporting or tracking libraries are included. Message text is analysed on your device to find codes and links and is never sent anywhere else.</string>
+    <string name="privacy_providers_title">Mail services</string>
+    <string name="privacy_providers_body">Your address and its messages are provided by NenzMail, or by mail.tm or GuerrillaMail if NenzMail is unavailable. That service receives your device\'s IP address and the requests needed to run the inbox, and its own terms apply. Treat temporary mail as not private, and do not use it for sensitive accounts.</string>
+    <string name="privacy_device_title">Stored on this device</string>
+    <string name="privacy_device_body">Your current address and its expiry, an encrypted session token (for mail.tm and GuerrillaMail), your settings, and — if enabled — up to five recent addresses and which messages you opened. Message bodies, detected codes and links are kept in memory only. Nothing is backed up.</string>
+    <string name="privacy_notifications_title">Notifications</string>
+    <string name="privacy_notifications_body">Alerts are created on your device. Push through a server is not active in this version. If it is added later, push messages will never contain email content and this page will be updated first.</string>
+    <string name="privacy_choices_title">Your choices</string>
+    <string name="privacy_choices_body">You can turn history off or clear all local data in Settings at any time. Uninstalling the app removes everything it stored.</string>
+
+    <!-- Accessibility -->
+    <string name="cd_expiry_ring">Time remaining: %1$s</string>
+    <string name="cd_unread_dot">Unread</string>
+    <string name="cd_search">Search</string>
+    <string name="cd_navigate_back">Navigate back</string>
+</resources>

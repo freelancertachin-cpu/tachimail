@@ -1,0 +1,13 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+*.jks
+*.keystore
+*.p12
+# Firebase client config is created by the owner for their own Firebase project (see docs/PUSH_BACKEND_REQUIREMENTS.md)
+app/google-services.json

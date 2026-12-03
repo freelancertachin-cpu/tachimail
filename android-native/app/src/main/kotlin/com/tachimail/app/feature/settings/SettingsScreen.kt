@@ -1,0 +1,89 @@
+package com.tachimail.app.feature.settings
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.tachimail.app.R
+import com.tachimail.app.core.designsystem.ChoiceGroup
+import com.tachimail.app.core.designsystem.NavRow
+import com.tachimail.app.core.designsystem.SectionHeader
+import com.tachimail.app.core.designsystem.Space
+import com.tachimail.app.core.designsystem.SwitchRow
+import com.tachimail.app.core.designsystem.TmCard
+import com.tachimail.app.core.designsystem.TmTopBar
+import com.tachimail.app.data.prefs.LanguageTag
+import com.tachimail.app.data.prefs.ThemeMode
+
+@Composable
+fun SettingsScreen(
+    onOpenNotifications: () -> Unit,
+    onOpenAbout: () -> Unit,
+    onOpenPrivacy: () -> Unit,
+    vm: SettingsViewModel = hiltViewModel(),
+) {
+    val s by vm.settings.collectAsState()
+    Scaffold(
+        topBar = { TmTopBar(stringResource(R.string.settings_title)) },
+        contentWindowInsets = WindowInsets.systemBars,
+    ) { pad ->
+        Column(
+            Modifier
+                .windowInsetsPadding(WindowInsets.systemBars.only(androidx.compose.foundation.layout.WindowInsetsSides.Horizontal))
+                .padding(pad)
+                .verticalScroll(rememberScrollState())
+        ) {
+            SectionHeader(stringResource(R.string.settings_appearance))
+            TmCard {
+                SectionHeader(stringResource(R.string.settings_language))
+                ChoiceGroup(
+                    options = listOf(
+                        LanguageTag.SYSTEM to stringResource(R.string.lang_system),
+                        LanguageTag.EN to stringResource(R.string.lang_en),
+                        LanguageTag.BN to stringResource(R.string.lang_bn),
+                    ),
+                    selected = s.language, onSelect = vm::setLanguage,
+                )
+                SectionHeader(stringResource(R.string.settings_theme))
+                ChoiceGroup(
+                    options = listOf(
+                        ThemeMode.SYSTEM to stringResource(R.string.theme_system),
+                        ThemeMode.LIGHT to stringResource(R.string.theme_light),
+                        ThemeMode.DARK to stringResource(R.string.theme_dark),
+                    ),
+                    selected = s.themeMode, onSelect = vm::setTheme,
+                )
+                Spacer(Modifier.height(Space.s))
+            }
+
+            SectionHeader(stringResource(R.string.settings_privacy_section))
+            TmCard {
+                SwitchRow(stringResource(R.string.settings_mask_codes), stringResource(R.string.settings_mask_codes_desc), s.maskCodes, vm::setMaskCodes)
+                SwitchRow(stringResource(R.string.settings_keep_history), stringResource(R.string.settings_keep_history_desc), s.keepHistory, vm::setKeepHistory)
+                SwitchRow(stringResource(R.string.settings_secure_reader), stringResource(R.string.settings_secure_reader_desc), s.secureReader, vm::setSecureReader)
+                SwitchRow(stringResource(R.string.settings_clear_clipboard), stringResource(R.string.settings_clear_clipboard_desc), s.clearClipboard, vm::setClearClipboard)
+            }
+
+            SectionHeader(stringResource(R.string.settings_more))
+            TmCard {
+                NavRow(stringResource(R.string.settings_notifications), onOpenNotifications)
+                NavRow(stringResource(R.string.settings_privacy), onOpenPrivacy)
+                NavRow(stringResource(R.string.settings_about), onOpenAbout)
+            }
+            Spacer(Modifier.height(Space.xxl).navigationBarsPadding())
+        }
+    }
+}

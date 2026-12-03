@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation -->
+    <string name="nav_home">হোম</string>
+    <string name="nav_inbox">ইনবক্স</string>
+    <string name="nav_history">ইতিহাস</string>
+    <string name="nav_settings">সেটিংস</string>
+
+    <!-- Common -->
+    <string name="common_back">পেছনে</string>
+    <string name="common_cancel">বাতিল</string>
+    <string name="common_close">বন্ধ করুন</string>
+    <string name="common_copy">কপি</string>
+    <string name="common_share">শেয়ার</string>
+    <string name="common_retry">আবার চেষ্টা করুন</string>
+    <string name="common_ok">ঠিক আছে</string>
+    <string name="common_clear">মুছুন</string>
+    <string name="common_more">আরও অপশন</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline">অস্থায়ী ইমেইল, সহজ ও নিরাপদ।</string>
+
+    <!-- Home -->
+    <string name="home_title">আপনার অস্থায়ী ইনবক্স</string>
+    <string name="home_empty_title">কোনো সক্রিয় ঠিকানা নেই</string>
+    <string name="home_empty_body">আসল ইমেইল ব্যবহার না করেই কোড ও ভেরিফিকেশন লিংক পেতে একটি অস্থায়ী ঠিকানা তৈরি করুন।</string>
+    <string name="home_new_address">নতুন ঠিকানা</string>
+    <string name="home_create_address">ঠিকানা তৈরি করুন</string>
+    <string name="home_copy_address">ঠিকানা কপি করুন</string>
+    <string name="home_copied">ঠিকানা কপি হয়েছে</string>
+    <string name="home_share_address">ঠিকানা শেয়ার করুন</string>
+    <string name="home_expires_in">মেয়াদ বাকি %1$s</string>
+    <string name="home_expiring_soon">শিগগিরই মেয়াদ শেষ হবে</string>
+    <string name="home_expired_title">এই ঠিকানার মেয়াদ শেষ</string>
+    <string name="home_expired_body">মেইল পেতে থাকতে নতুন ঠিকানা তৈরি করুন।</string>
+    <string name="home_unavailable_title">এই ইনবক্স আর পাওয়া যাচ্ছে না</string>
+    <string name="home_unavailable_body">মেয়াদ শেষ না হলেও সার্ভিসটি এই ইনবক্স আর খুঁজে পাচ্ছে না। নতুন ঠিকানা তৈরি করুন।</string>
+    <string name="home_open_inbox">ইনবক্স খুলুন</string>
+    <string name="home_provider_fallback">%1$s দিয়ে তৈরি (বিকল্প সার্ভিস)</string>
+    <plurals name="home_new_messages">
+        <item quantity="one">%1$dটি মেসেজ</item>
+        <item quantity="other">%1$dটি মেসেজ</item>
+    </plurals>
+    <string name="home_no_messages">এখনো কোনো মেসেজ নেই। নতুন মেইল এখানে নিজে থেকেই আসবে।</string>
+    <string name="home_assumed_expiry">এই সার্ভিসের জন্য মেয়াদ একটি আনুমানিক সময়।</string>
+
+    <!-- Create -->
+    <string name="create_title">ঠিকানা তৈরি হচ্ছে</string>
+    <string name="create_creating">মেইল সার্ভিসের সঙ্গে যোগাযোগ হচ্ছে…</string>
+    <string name="create_failed_title">ঠিকানা তৈরি করা যায়নি</string>
+    <string name="create_failed_body">তিনটি মেইল সার্ভিসই সাড়া দেয়নি। সংযোগ দেখে আবার চেষ্টা করুন।</string>
+
+    <!-- Errors -->
+    <string name="err_offline">আপনি সম্ভবত অফলাইনে আছেন।</string>
+    <string name="err_rate_limited">মেইল সার্ভিস এখন ব্যস্ত। একটু পরে আবার চেষ্টা হবে।</string>
+    <string name="err_provider_down">মেইল সার্ভিসে সমস্যা হচ্ছে। একটু পরে আবার চেষ্টা হবে।</string>
+    <string name="err_network">নেটওয়ার্কে সমস্যা। একটু পরে আবার চেষ্টা হবে।</string>
+    <string name="err_malformed">মেইল সার্ভিস অপ্রত্যাশিত উত্তর পাঠিয়েছে।</string>
+    <string name="err_not_found">ইনবক্সটি খুঁজে পাওয়া যায়নি।</string>
+    <string name="err_unknown">কিছু একটা ভুল হয়েছে।</string>
+
+    <!-- Inbox -->
+    <string name="inbox_title">ইনবক্স</string>
+    <string name="inbox_no_address">ইনবক্স দেখতে আগে একটি ঠিকানা তৈরি করুন।</string>
+    <string name="inbox_empty_title">মেইলের অপেক্ষায়</string>
+    <string name="inbox_empty_body">আপনার ঠিকানায় পাঠানো মেসেজ এখানে দেখা যাবে। এই পাতা নিজে থেকেই রিফ্রেশ হয়।</string>
+    <string name="inbox_last_updated">হালনাগাদ: %1$s</string>
+    <string name="inbox_refresh">রিফ্রেশ</string>
+    <string name="inbox_search">মেসেজ খুঁজুন</string>
+    <string name="inbox_search_hint">প্রেরক বা বিষয় দিয়ে খুঁজুন</string>
+    <string name="inbox_unread">অপঠিত</string>
+    <string name="inbox_no_subject">(বিষয় নেই)</string>
+    <string name="inbox_unknown_sender">অজানা প্রেরক</string>
+    <string name="inbox_filter_all">সব</string>
+    <string name="inbox_filter_unread">অপঠিত</string>
+    <string name="inbox_filter_codes">কোডসহ</string>
+    <string name="inbox_no_results">আপনার খোঁজের সঙ্গে মেলে এমন মেসেজ নেই।</string>
+    <string name="inbox_code_badge">কোড %1$s</string>
+    <string name="inbox_just_now">এইমাত্র</string>
+
+    <!-- Reader -->
+    <string name="reader_title">মেসেজ</string>
+    <string name="reader_from">প্রেরক: %1$s</string>
+    <string name="reader_code_title">ভেরিফিকেশন কোড</string>
+    <string name="reader_code_level_strong">উচ্চ নির্ভরযোগ্যতা</string>
+    <string name="reader_code_level_likely">সম্ভাব্য</string>
+    <string name="reader_code_level_possible">হতে পারে</string>
+    <string name="reader_copy_code">কোড কপি করুন</string>
+    <string name="reader_code_copied">কোড কপি হয়েছে</string>
+    <string name="reader_code_hide">লুকান</string>
+    <string name="reader_code_show">দেখান</string>
+    <string name="reader_other_codes">অন্যান্য সম্ভাব্য কোড</string>
+    <string name="reader_link_title">প্রস্তাবিত লিংক</string>
+    <string name="reader_open_link">লিংক খুলুন</string>
+    <string name="reader_images_blocked">আপনার গোপনীয়তা রক্ষায় বাইরের ছবি ব্লক করা আছে।</string>
+    <string name="reader_load_images">ছবি লোড করুন</string>
+    <string name="reader_view_text">লেখা হিসেবে দেখুন</string>
+    <string name="reader_view_html">ফরম্যাটসহ দেখুন</string>
+    <string name="reader_loading">মেসেজ লোড হচ্ছে…</string>
+    <string name="reader_load_failed">এই মেসেজ লোড করা যায়নি।</string>
+    <string name="reader_empty_body">এই মেসেজে পড়ার মতো কিছু নেই।</string>
+    <string name="reader_untrusted_note">ইমেইলের বিষয়বস্তু অবিশ্বস্ত ধরা হয়। স্ক্রিপ্ট ও ট্র্যাকার ব্লক করা আছে।</string>
+    <string name="link_confirm_title">লিংকটি খুলবেন?</string>
+    <string name="link_confirm_body">আপনি TachiMail ছেড়ে এই ঠিকানায় যেতে চলেছেন:\n\n%1$s</string>
+    <string name="link_confirm_host">সাইট: %1$s</string>
+    <string name="link_open">খুলুন</string>
+    <string name="link_blocked">এই ধরনের লিংক খোলা যায় না।</string>
+    <string name="link_warn_ip">ঠিকানাটি সরাসরি আইপি অ্যাড্রেস ব্যবহার করছে।</string>
+    <string name="link_warn_puny">সাইটের নামে ছদ্মবেশী (পিউনিকোড) অক্ষর আছে।</string>
+    <string name="link_warn_sub">সাইটের নামে অস্বাভাবিক বেশি সাবডোমেইন আছে।</string>
+    <string name="link_warn_http">সংযোগটি এনক্রিপ্টেড নয় (http)।</string>
+    <string name="link_warn_user">লিংকের ভেতরে লগইনের তথ্য জোড়া আছে।</string>
+    <string name="link_warn_mismatch">লিংকের লেখায় যে সাইটের নাম, আসলে সেখানে যাচ্ছে না।</string>
+    <string name="link_type_verification">ভেরিফিকেশন</string>
+    <string name="link_type_password_reset">পাসওয়ার্ড রিসেট</string>
+    <string name="link_type_login">সাইন-ইন</string>
+
+    <!-- History -->
+    <string name="history_title">সাম্প্রতিক ঠিকানা</string>
+    <string name="history_empty_title">এখনো কোনো ইতিহাস নেই</string>
+    <string name="history_empty_body">আপনার তৈরি করা ঠিকানা কিছুক্ষণের জন্য এখানে থাকবে।</string>
+    <string name="history_disabled_title">ইতিহাস বন্ধ আছে</string>
+    <string name="history_disabled_body">ঠিকানা মনে রাখতে সেটিংসে "সাম্প্রতিক ঠিকানা রাখুন" চালু করুন।</string>
+    <string name="history_clear">ইতিহাস মুছুন</string>
+    <string name="history_clear_confirm">এই ডিভাইস থেকে সব সাম্প্রতিক ঠিকানা ও পঠিত অবস্থা মুছে ফেলবেন?</string>
+    <string name="history_active">সক্রিয়</string>
+    <string name="history_expired">মেয়াদ শেষ</string>
+    <string name="history_provider">%1$s-এর মাধ্যমে</string>
+    <string name="history_created">তৈরি: %1$s</string>
+    <string name="history_reopen">ইনবক্স খুলুন</string>
+
+    <!-- Notification settings -->
+    <string name="notif_title">নোটিফিকেশন</string>
+    <string name="notif_status_title">ব্যাকগ্রাউন্ড পুশ</string>
+    <string name="notif_status_not_configured">এই সংস্করণে পাওয়া যায় না। পুশের জন্য Firebase প্রজেক্ট ও TachiMail ব্যাকএন্ড দরকার, যা এখনো নেই।</string>
+    <string name="notif_status_no_gms">এই ডিভাইসে Google Play services পাওয়া যায়নি, তাই এখানে পুশ কাজ করবে না।</string>
+    <string name="notif_status_no_backend">Firebase সেট করা আছে, কিন্তু TachiMail-এর কোনো পুশ ব্যাকএন্ড নেই, তাই পুশ মেসেজ আসবে না।</string>
+    <string name="notif_status_ready">পুশ সেট করা আছে।</string>
+    <string name="notif_permission_title">নোটিফিকেশনের অনুমতি</string>
+    <string name="notif_permission_granted">অনুমোদিত</string>
+    <string name="notif_permission_denied">অনুমোদিত নয়</string>
+    <string name="notif_permission_grant">নোটিফিকেশন অনুমতি দিন</string>
+    <string name="notif_open_system_settings">সিস্টেম সেটিংস খুলুন</string>
+    <string name="notif_local_title">অ্যাপ চালু থাকলে</string>
+    <string name="notif_local_body">TachiMail চালু থাকা অবস্থায় নতুন মেইলের সতর্কতা কাজ করে। পুশ ব্যাকএন্ড ছাড়া অ্যান্ড্রয়েড অ্যাপ বন্ধ করে দিলে তা থেমে যায়।</string>
+    <string name="notif_new_mail_alert">নতুন মেইল এলে জানান</string>
+    <string name="notif_expiry_alert">মেয়াদ শেষের ৫ মিনিট আগে সতর্ক করুন</string>
+    <string name="notif_detail_title">নোটিফিকেশনের বিস্তারিত</string>
+    <string name="notif_detail_minimal">শুধু সাধারণ লেখা (সবচেয়ে গোপনীয়)</string>
+    <string name="notif_detail_sender">প্রেরক দেখান</string>
+    <string name="notif_detail_subject">প্রেরক ও বিষয় দেখান</string>
+    <string name="notif_detail_note">বিস্তারিত আপনার ডিভাইসেই তৈরি হয়। কোনো সার্ভারের মাধ্যমে পাঠানো হয় না।</string>
+    <string name="notif_channel_name">নতুন মেইল</string>
+    <string name="notif_channel_desc">আপনার অস্থায়ী ইনবক্সে মেইল এলে সতর্কতা।</string>
+    <string name="notif_channel_expiry_name">ঠিকানার মেয়াদ</string>
+    <string name="notif_channel_expiry_desc">ঠিকানার মেয়াদ শেষ হওয়ার একটু আগে সতর্কতা।</string>
+    <string name="notif_new_mail_title">নতুন মেইল</string>
+    <string name="notif_new_mail_text">আপনার অস্থায়ী ইনবক্সে একটি মেসেজ এসেছে।</string>
+    <plurals name="notif_new_mail_count">
+        <item quantity="one">%1$dটি নতুন মেসেজ</item>
+        <item quantity="other">%1$dটি নতুন মেসেজ</item>
+    </plurals>
+    <string name="notif_expiry_title">ঠিকানার মেয়াদ শিগগিরই শেষ</string>
+    <string name="notif_expiry_text">আপনার অস্থায়ী ঠিকানার মেয়াদ প্রায় ৫ মিনিটে শেষ হবে।</string>
+    <string name="notif_limits_title">কী আশা করবেন</string>
+    <string name="notif_limits_body">রিয়েল-টাইম ব্যাকগ্রাউন্ড পুশের জন্য এমন একটি সার্ভার দরকার, যা আপনার হয়ে ইনবক্স দেখে। তিনটি মেইল সার্ভিসের কোনোটিই অ্যাপে পুশ পাঠায় বলে জানা নেই। সেই সার্ভার তৈরি না হওয়া পর্যন্ত TachiMail শুধু অ্যাপ চালু থাকলেই আপনাকে জানাতে পারে।</string>
+
+    <!-- General settings -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_appearance">চেহারা</string>
+    <string name="settings_language">ভাষা</string>
+    <string name="lang_system">সিস্টেম ডিফল্ট</string>
+    <string name="lang_en">English</string>
+    <string name="settings_theme">থিম</string>
+    <string name="theme_system">সিস্টেম ডিফল্ট</string>
+    <string name="theme_light">লাইট</string>
+    <string name="theme_dark">ডার্ক</string>
+    <string name="settings_privacy_section">গোপনীয়তা</string>
+    <string name="settings_mask_codes">ট্যাপ না করা পর্যন্ত কোড লুকান</string>
+    <string name="settings_mask_codes_desc">আপনি না দেখানো পর্যন্ত কোডের জায়গায় বিন্দু দেখাবে।</string>
+    <string name="settings_keep_history">সাম্প্রতিক ঠিকানা রাখুন</string>
+    <string name="settings_keep_history_desc">শুধু এই ডিভাইসে সর্বোচ্চ ৫টি ঠিকানা ও কোন মেসেজ পড়েছেন তা মনে রাখে।</string>
+    <string name="settings_secure_reader">রিডারে স্ক্রিনশট বন্ধ</string>
+    <string name="settings_secure_reader_desc">স্ক্রিনশট ও সাম্প্রতিক অ্যাপের তালিকায় মেসেজের বিষয়বস্তু লুকিয়ে রাখে।</string>
+    <string name="settings_clear_clipboard">কপি করা কোড নিজে থেকে মুছুন</string>
+    <string name="settings_clear_clipboard_desc">কপি করা কোড ৬০ সেকেন্ড পর ক্লিপবোর্ড থেকে সরিয়ে দেয়।</string>
+    <string name="settings_more">আরও</string>
+    <string name="settings_notifications">নোটিফিকেশন</string>
+    <string name="settings_about">TachiMail সম্পর্কে</string>
+    <string name="settings_privacy">গোপনীয়তা নীতি</string>
+    <string name="settings_data">আপনার ডেটা</string>
+    <string name="settings_clear_data">সব স্থানীয় ডেটা মুছুন</string>
+    <string name="settings_clear_data_desc">এই ডিভাইস থেকে আপনার ঠিকানা, টোকেন, ইতিহাস ও পঠিত অবস্থা মুছে দেয়।</string>
+    <string name="settings_clear_data_confirm">এতে এই ডিভাইসে আপনার বর্তমান ইনবক্স শেষ হবে এবং সব জমা ইতিহাস মুছে যাবে। এটি ফেরানো যায় না।</string>
+    <string name="settings_cleared">স্থানীয় ডেটা মুছে ফেলা হয়েছে</string>
+
+    <!-- About -->
+    <string name="about_title">পরিচিতি</string>
+    <string name="about_version">সংস্করণ %1$s</string>
+    <string name="about_body">সাইন-আপ ও ভেরিফিকেশন কোডের জন্য TachiMail আপনাকে একটি অস্থায়ী ঠিকানা দেয়, ফলে আপনার আসল ইনবক্স পরিষ্কার থাকে। এটি নেটিভ অ্যান্ড্রয়েড অ্যাপ; TachiMail ওয়েবসাইটের মতো একই মেইল সার্ভিসের সঙ্গে কাজ করে।</string>
+    <string name="about_providers_title">মেইল সার্ভিস</string>
+    <string name="about_providers_body">প্রথমে NenzMail ব্যবহার হয়। সেটি না পেলে mail.tm, তারপর GuerrillaMail চেষ্টা করা হয়। এগুলো স্বাধীন তৃতীয় পক্ষের সার্ভিস।</string>
+    <string name="about_open_website">tachimail.web.app খুলুন</string>
+    <string name="about_licenses_title">ওপেন-সোর্স উপাদান</string>
+    <string name="about_licenses_body">Inter টাইপফেস (SIL Open Font License), Jsoup, OkHttp, Retrofit, Jetpack Compose, Material 3, Room, Hilt ও kotlinx লাইব্রেরি।</string>
+
+    <!-- Privacy -->
+    <string name="privacy_title">গোপনীয়তা নীতি</string>
+    <string name="privacy_overview_title">সারসংক্ষেপ</string>
+    <string name="privacy_overview_body">TachiMail-এ কোনো অ্যাকাউন্ট নেই এবং এই সংস্করণে নিজস্ব কোনো সার্ভারও নেই। আপনার ডিভাইস সরাসরি সেই মেইল সার্ভিসের সঙ্গে কথা বলে, যেটি আপনার অস্থায়ী ঠিকানা চালায়।</string>
+    <string name="privacy_not_collected_title">আমরা যা সংগ্রহ করি না</string>
+    <string name="privacy_not_collected_body">অ্যানালিটিক্স, বিজ্ঞাপন, ক্র্যাশ-রিপোর্টিং বা ট্র্যাকিংয়ের কোনো লাইব্রেরি এতে নেই। কোড ও লিংক খুঁজতে মেসেজের লেখা আপনার ডিভাইসেই বিশ্লেষণ করা হয় এবং অন্য কোথাও পাঠানো হয় না।</string>
+    <string name="privacy_providers_title">মেইল সার্ভিস</string>
+    <string name="privacy_providers_body">আপনার ঠিকানা ও মেসেজ দেয় NenzMail; সেটি না পেলে mail.tm বা GuerrillaMail। ইনবক্স চালাতে সেই সার্ভিস আপনার ডিভাইসের আইপি অ্যাড্রেস ও প্রয়োজনীয় অনুরোধ পায়, এবং তাদের নিজস্ব শর্ত প্রযোজ্য। অস্থায়ী মেইলকে গোপন ধরবেন না এবং সংবেদনশীল অ্যাকাউন্টে ব্যবহার করবেন না।</string>
+    <string name="privacy_device_title">এই ডিভাইসে যা জমা থাকে</string>
+    <string name="privacy_device_body">আপনার বর্তমান ঠিকানা ও তার মেয়াদ, এনক্রিপ্ট করা সেশন টোকেন (mail.tm ও GuerrillaMail-এর জন্য), আপনার সেটিংস, এবং চালু থাকলে সর্বোচ্চ পাঁচটি সাম্প্রতিক ঠিকানা ও কোন মেসেজ খুলেছেন তার তথ্য। মেসেজের লেখা, শনাক্ত করা কোড ও লিংক শুধু মেমরিতে থাকে। কিছুই ব্যাকআপ হয় না।</string>
+    <string name="privacy_notifications_title">নোটিফিকেশন</string>
+    <string name="privacy_notifications_body">সতর্কতা আপনার ডিভাইসেই তৈরি হয়। এই সংস্করণে সার্ভারের মাধ্যমে পুশ চালু নেই। পরে যোগ করা হলে পুশ মেসেজে কখনো ইমেইলের বিষয়বস্তু থাকবে না, এবং তার আগে এই পাতা হালনাগাদ করা হবে।</string>
+    <string name="privacy_choices_title">আপনার করণীয়</string>
+    <string name="privacy_choices_body">সেটিংসে যেকোনো সময় ইতিহাস বন্ধ বা সব স্থানীয় ডেটা মুছতে পারেন। অ্যাপ আনইনস্টল করলে এর জমা করা সবকিছু মুছে যায়।</string>
+
+    <!-- Accessibility -->
+    <string name="cd_expiry_ring">বাকি সময়: %1$s</string>
+    <string name="cd_unread_dot">অপঠিত</string>
+    <string name="cd_search">খুঁজুন</string>
+    <string name="cd_navigate_back">পেছনে যান</string>
+</resources>
