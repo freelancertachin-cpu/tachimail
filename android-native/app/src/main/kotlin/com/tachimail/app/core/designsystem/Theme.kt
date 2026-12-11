@@ -66,7 +66,7 @@ fun resolveDarkTheme(mode: ThemeMode): Boolean = when (mode) {
 @Composable
 fun TachiMailTheme(mode: ThemeMode, content: @Composable () -> Unit) {
     val dark = resolveDarkTheme(mode)
-    val bengali = LocalConfiguration.current.locales.let { it.size() > 0 && it[0].language == "bn" }
+    val bengali = androidx.core.os.ConfigurationCompat.getLocales(LocalConfiguration.current).get(0)?.language == "bn"
     CompositionLocalProvider(LocalTmColors provides if (dark) DarkTm else LightTm) {
         MaterialTheme(
             colorScheme = if (dark) DarkScheme else LightScheme,

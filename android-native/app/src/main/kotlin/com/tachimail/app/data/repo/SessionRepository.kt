@@ -69,7 +69,7 @@ class SessionRepository @Inject constructor(
         if (createJob?.isActive == true) return
         createJob = scope.launch {
             val previous = _state.value
-            _state.value = previous.copy(phase = Phase.CREATING, error = null)
+            _state.value = previous.copy(creating = true, error = null)
             try {
                 val out = chain.createInbox()
                 lock.withLock {
@@ -80,14 +80,20 @@ class SessionRepository @Inject constructor(
                     activateLocked(out.inbox, out.usedFallback)
                 }
             } catch (e: CancellationException) {
-                _state.value = previous
+                _state.value = previous.copy(creating = false)
                 throw e
             } catch (e: AllProvidersFailedException) {
-                _state.value = previous.copy(phase = Phase.CREATE_FAILED, error = summarize(e))
+                failCreate(previous, summarize(e))
             } catch (e: Exception) {
-                _state.value = previous.copy(phase = Phase.CREATE_FAILED, error = ErrorKind.UNKNOWN)
+                failCreate(previous, ErrorKind.UNKNOWN)
             }
         }
+    }
+
+    /** Keep a still-active inbox usable and just report the error; otherwise show the failed state. */
+    private fun failCreate(previous: SessionState, kind: ErrorKind) {
+        _state.value = if (previous.phase == Phase.ACTIVE) previous.copy(creating = false, error = kind)
+        else SessionState(Phase.CREATE_FAILED, previous.inbox, previous.usedFallback, kind)
     }
 
     fun cancelCreate() { createJob?.cancel() }
@@ -117,8 +123,11 @@ class SessionRepository @Inject constructor(
 
     /** Dismisses an expired/unavailable/failed state back to the empty state. */
     fun dismiss() {
-        if (_state.value.phase in setOf(Phase.EXPIRED, Phase.UNAVAILABLE, Phase.CREATE_FAILED)) {
+        val cur = _state.value
+        if (cur.phase in setOf(Phase.EXPIRED, Phase.UNAVAILABLE, Phase.CREATE_FAILED)) {
             _state.value = SessionState(Phase.IDLE)
+        } else if (cur.error != null) {
+            _state.value = cur.copy(error = null)
         }
     }
 
