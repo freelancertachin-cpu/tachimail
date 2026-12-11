@@ -224,4 +224,13 @@
     <string name="cd_unread_dot">অপঠিত</string>
     <string name="cd_search">খুঁজুন</string>
     <string name="cd_navigate_back">পেছনে যান</string>
+
+    <!-- Snackbar / misc -->
+    <plurals name="snack_new_mail">
+        <item quantity="one">%1$dটি নতুন মেসেজ</item>
+        <item quantity="other">%1$dটি নতুন মেসেজ</item>
+    </plurals>
+    <string name="snack_open">খুলুন</string>
+    <string name="history_current">বর্তমান</string>
+    <string name="home_unread_count">%1$dটি অপঠিত</string>
 </resources>

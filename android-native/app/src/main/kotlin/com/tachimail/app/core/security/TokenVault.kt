@@ -4,7 +4,6 @@ import android.content.Context
 import android.os.Build
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
-import android.security.keystore.StrongBoxUnavailableException
 import java.security.KeyStore
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
@@ -33,7 +32,7 @@ class KeystoreAead(private val alias: String = "tachimail_token_key") : Aead {
                 .build()
             return KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore").apply { init(spec) }.generateKey()
         }
-        return try { generate(true) } catch (e: StrongBoxUnavailableException) { generate(false) } catch (e: Exception) { generate(false) }
+        return try { generate(true) } catch (e: Exception) { generate(false) }
     }
 
     override fun encrypt(plain: ByteArray, aad: ByteArray): ByteArray {

@@ -13,7 +13,10 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class SettingsViewModel @Inject constructor(private val repo: SettingsRepository) : ViewModel() {
+class SettingsViewModel @Inject constructor(
+    private val repo: SettingsRepository,
+    private val session: com.tachimail.app.data.repo.SessionRepository,
+) : ViewModel() {
     val settings: StateFlow<AppSettings> = repo.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppSettings())
 
     fun setTheme(v: ThemeMode) = viewModelScope.launch { repo.setThemeMode(v) }
@@ -22,4 +25,5 @@ class SettingsViewModel @Inject constructor(private val repo: SettingsRepository
     fun setKeepHistory(v: Boolean) = viewModelScope.launch { repo.setKeepHistory(v) }
     fun setSecureReader(v: Boolean) = viewModelScope.launch { repo.setSecureReader(v) }
     fun setClearClipboard(v: Boolean) = viewModelScope.launch { repo.setClearClipboard(v) }
+    fun clearAllData() = viewModelScope.launch { session.clearAll() }
 }

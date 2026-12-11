@@ -227,4 +227,13 @@
     <string name="cd_unread_dot">Unread</string>
     <string name="cd_search">Search</string>
     <string name="cd_navigate_back">Navigate back</string>
+
+    <!-- Snackbar / misc -->
+    <plurals name="snack_new_mail">
+        <item quantity="one">%1$d new message</item>
+        <item quantity="other">%1$d new messages</item>
+    </plurals>
+    <string name="snack_open">Open</string>
+    <string name="history_current">Current</string>
+    <string name="home_unread_count">%1$d unread</string>
 </resources>

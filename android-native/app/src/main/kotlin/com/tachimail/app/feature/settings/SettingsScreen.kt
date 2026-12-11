@@ -35,6 +35,9 @@ fun SettingsScreen(
     vm: SettingsViewModel = hiltViewModel(),
 ) {
     val s by vm.settings.collectAsState()
+    var confirmClear by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val clearedMsg = stringResource(R.string.settings_cleared)
     Scaffold(
         topBar = { TmTopBar(stringResource(R.string.settings_title)) },
         contentWindowInsets = WindowInsets.systemBars,
@@ -81,7 +84,15 @@ fun SettingsScreen(
                 NavRow(stringResource(R.string.settings_privacy), onOpenPrivacy)
                 NavRow(stringResource(R.string.settings_about), onOpenAbout)
             }
+            SectionHeader(stringResource(R.string.settings_data))
+            TmCard { NavRow(stringResource(R.string.settings_clear_data), { confirmClear = true }, stringResource(R.string.settings_clear_data_desc)) }
             Spacer(Modifier.height(Space.xxl).navigationBarsPadding())
         }
     }
+    if (confirmClear) com.tachimail.app.core.designsystem.ConfirmDialog(
+        title = stringResource(R.string.settings_clear_data), body = stringResource(R.string.settings_clear_data_confirm),
+        confirmLabel = stringResource(R.string.common_clear),
+        onConfirm = { vm.clearAllData(); confirmClear = false; android.widget.Toast.makeText(ctx, clearedMsg, android.widget.Toast.LENGTH_SHORT).show() },
+        onDismiss = { confirmClear = false },
+    )
 }

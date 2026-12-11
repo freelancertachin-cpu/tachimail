@@ -14,6 +14,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.launch
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.tachimail.app.core.designsystem.TachiMailTheme
 import com.tachimail.app.core.designsystem.resolveDarkTheme
@@ -30,6 +34,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         // Hold the system splash only until settings are read (never on the network).
         splash.setKeepOnScreenCondition { vm.settings.value == null }
+
+        // Foreground-only polling: runs while the activity is STARTED, stops the moment it is not.
+        lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { vm.poll() } }
 
         setContent {
             val settings by vm.settings.collectAsState()
