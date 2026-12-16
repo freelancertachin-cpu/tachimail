@@ -43,6 +43,7 @@ jobs:
 
       - name: Unit test summary
         if: always()
+        if: always()
         run: |
           python3 - <<'PY'
           import glob, xml.etree.ElementTree as ET
