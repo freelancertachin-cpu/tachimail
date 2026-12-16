@@ -19,7 +19,7 @@ object Platform {
     fun copy(context: Context, label: String, text: String, sensitive: Boolean = false, clearAfterMs: Long = 0L) {
         val cm = context.getSystemService(ClipboardManager::class.java) ?: return
         val clip = ClipData.newPlainText(label, text)
-        if (sensitive) {
+        if (sensitive && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             clip.description.extras = PersistableBundle().apply {
                 if (Build.VERSION.SDK_INT >= 33) putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
                 else putBoolean("android.content.extra.IS_SENSITIVE", true)
