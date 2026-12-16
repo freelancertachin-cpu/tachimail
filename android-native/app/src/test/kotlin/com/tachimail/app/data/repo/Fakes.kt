@@ -82,7 +82,7 @@ fun failing(kind: ErrorKind): () -> Nothing = { throw MailException(kind) }
 
 /** Real DataStore on a temp file (plain JVM). */
 fun testDataStore(scope: CoroutineScope): DataStore<Preferences> =
-    PreferenceDataStoreFactory.create(scope = scope) { File.createTempFile("tm", ".preferences_pb").also { it.delete(); it.deleteOnExit() } }
+    PreferenceDataStoreFactory.create(scope = scope) { File.createTempFile("tmtest", ".preferences_pb").also { it.delete(); it.deleteOnExit() } }
 
 class Env(scope: CoroutineScope, clock: Clock, providers: List<MailProvider>) {
     val ds = testDataStore(scope)
