@@ -13,7 +13,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
-import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -42,7 +41,7 @@ class SessionRepositoryTest {
         val c = clock()
         val e = env(ScriptedProvider(ProviderId.NENZ).apply { createScript += nenz(clock = c) })
         e.session.restore()
-        e.session.createNew(); advanceUntilIdle()
+        e.session.createNew(); runCurrent()
         val s = e.session.state.value
         assertThat(s.phase).isEqualTo(Phase.ACTIVE)
         assertThat(s.inbox!!.address).isEqualTo("n1@nenz.t")
@@ -57,7 +56,7 @@ class SessionRepositoryTest {
         val n = ScriptedProvider(ProviderId.NENZ).apply { createScript += failing(ErrorKind.PROVIDER_DOWN) }
         val m = ScriptedProvider(ProviderId.MAILTM).apply { createScript += tm(clock = c) }
         val e = env(n, m)
-        e.session.restore(); e.session.createNew(); advanceUntilIdle()
+        e.session.restore(); e.session.createNew(); runCurrent()
         val s = e.session.state.value
         assertThat(s.usedFallback).isTrue()
         assertThat(s.inbox!!.provider).isEqualTo(ProviderId.MAILTM)
@@ -67,7 +66,7 @@ class SessionRepositoryTest {
 
     @Test fun failedCreateWithoutPreviousShowsFailedState() = runTest {
         val e = env(ScriptedProvider(ProviderId.NENZ).apply { createScript += failing(ErrorKind.NETWORK) })
-        e.session.restore(); e.session.createNew(); advanceUntilIdle()
+        e.session.restore(); e.session.createNew(); runCurrent()
         assertThat(e.session.state.value.phase).isEqualTo(Phase.CREATE_FAILED)
         assertThat(e.session.state.value.error).isEqualTo(ErrorKind.NETWORK)
         e.session.dismiss()
@@ -78,8 +77,8 @@ class SessionRepositoryTest {
         val c = clock()
         val n = ScriptedProvider(ProviderId.NENZ).apply { createScript += nenz(clock = c); createScript += failing(ErrorKind.RATE_LIMITED) }
         val e = env(n)
-        e.session.restore(); e.session.createNew(); advanceUntilIdle()
-        e.session.createNew(); advanceUntilIdle()
+        e.session.restore(); e.session.createNew(); runCurrent()
+        e.session.createNew(); runCurrent()
         val s = e.session.state.value
         assertThat(s.phase).isEqualTo(Phase.ACTIVE)
         assertThat(s.inbox!!.address).isEqualTo("n1@nenz.t")
@@ -92,7 +91,7 @@ class SessionRepositoryTest {
         val c = clock()
         val e = env(ScriptedProvider(ProviderId.NENZ).apply { createScript += failing(ErrorKind.NETWORK) },
             ScriptedProvider(ProviderId.MAILTM).apply { createScript += tm(clock = c) })
-        e.session.restore(); e.session.createNew(); advanceUntilIdle()
+        e.session.restore(); e.session.createNew(); runCurrent()
         val inbox = e.session.state.value.inbox!!
         e.read.mark(ReadStateEntity("k", Keys.inboxKey("MAILTM", inbox.address), 1))
         advanceTimeBy(3_599_000); runCurrent()
@@ -139,7 +138,7 @@ class SessionRepositoryTest {
         val n = ScriptedProvider(ProviderId.NENZ).apply { createScript += { InboxHandle(ProviderId.NENZ, "a${i++}@n.t", null, c.now() + 3_600_000, false) } }
         val e = env(n)
         e.session.restore()
-        repeat(7) { e.session.createNew(); advanceUntilIdle(); advanceTimeBy(10) }
+        repeat(7) { e.session.createNew(); runCurrent(); advanceTimeBy(10) }
         assertThat(e.history.rows.value).hasSize(5)
     }
 
@@ -150,8 +149,8 @@ class SessionRepositoryTest {
         val e = env(n)
         e.settings.setKeepHistory(false)
         e.session.restore()
-        e.session.createNew(); advanceUntilIdle()
-        e.session.createNew(); advanceUntilIdle()
+        e.session.createNew(); runCurrent()
+        e.session.createNew(); runCurrent()
         assertThat(e.history.rows.value).isEmpty()
         assertThat(n.deleted).containsExactly("a0@n.t")
         assertThat(e.session.state.value.inbox!!.address).isEqualTo("a1@n.t")
@@ -163,8 +162,8 @@ class SessionRepositoryTest {
         val m = ScriptedProvider(ProviderId.MAILTM).apply { createScript += { InboxHandle(ProviderId.MAILTM, "b${i++}@tm.t", "T$i", c.now() + 3_600_000, true) } }
         val e = env(ScriptedProvider(ProviderId.NENZ).apply { createScript += failing(ErrorKind.NETWORK) }, m)
         e.session.restore()
-        e.session.createNew(); advanceUntilIdle(); advanceTimeBy(10)
-        e.session.createNew(); advanceUntilIdle()
+        e.session.createNew(); runCurrent(); advanceTimeBy(10)
+        e.session.createNew(); runCurrent()
         assertThat(e.session.state.value.inbox!!.address).isEqualTo("b1@tm.t")
         assertThat(e.session.activate("b0@tm.t", "MAILTM")).isTrue()
         assertThat(e.session.state.value.inbox!!.address).isEqualTo("b0@tm.t")
@@ -182,7 +181,7 @@ class SessionRepositoryTest {
         val c = clock()
         val e = env(ScriptedProvider(ProviderId.NENZ).apply { createScript += failing(ErrorKind.NETWORK) },
             ScriptedProvider(ProviderId.MAILTM).apply { createScript += tm(clock = c) })
-        e.session.restore(); e.session.createNew(); advanceUntilIdle()
+        e.session.restore(); e.session.createNew(); runCurrent()
         e.session.markUnavailable()
         assertThat(e.session.state.value.phase).isEqualTo(Phase.UNAVAILABLE)
         assertThat(e.vault.get(TokenVault.keyFor("MAILTM", "m1@tm.t"))).isNull()
@@ -194,7 +193,7 @@ class SessionRepositoryTest {
         val e = env(ScriptedProvider(ProviderId.NENZ).apply { createScript += failing(ErrorKind.NETWORK) },
             ScriptedProvider(ProviderId.MAILTM).apply { createScript += tm(clock = c) })
         e.settings.setMaskCodes(true)
-        e.session.restore(); e.session.createNew(); advanceUntilIdle()
+        e.session.restore(); e.session.createNew(); runCurrent()
         e.session.clearAll()
         assertThat(e.session.state.value.phase).isEqualTo(Phase.IDLE)
         assertThat(e.history.rows.value).isEmpty()
@@ -207,7 +206,7 @@ class SessionRepositoryTest {
         val n = ScriptedProvider(ProviderId.NENZ).apply { createScript += { throw kotlinx.coroutines.CancellationException("x") } }
         val e = env(n)
         e.session.restore()
-        e.session.createNew(); advanceUntilIdle()
+        e.session.createNew(); runCurrent()
         assertThat(e.session.state.value.creating).isFalse()
         assertThat(e.session.state.value.phase).isEqualTo(Phase.IDLE)
     }
