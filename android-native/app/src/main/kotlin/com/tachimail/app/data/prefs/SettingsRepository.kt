@@ -27,6 +27,7 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
     suspend fun setClearClipboard(v: Boolean) = edit { it[K.clip] = v }
     suspend fun setAlertNewMail(v: Boolean) = edit { it[K.alertMail] = v }
     suspend fun setAlertExpiry(v: Boolean) = edit { it[K.alertExpiry] = v }
+    suspend fun setBackgroundCheck(v: Boolean) = edit { it[K.bgCheck] = v }
     suspend fun setNotificationDetail(v: NotificationDetail) = edit { it[K.detail] = v.name }
 
     private suspend fun edit(block: (androidx.datastore.preferences.core.MutablePreferences) -> Unit) {
@@ -43,6 +44,7 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
         val alertMail = booleanPreferencesKey("alert_new_mail")
         val alertExpiry = booleanPreferencesKey("alert_expiry")
         val detail = stringPreferencesKey("notification_detail")
+        val bgCheck = booleanPreferencesKey("background_check")
     }
 }
 
@@ -60,6 +62,7 @@ internal fun Preferences.toSettings(): AppSettings {
         clearClipboard = this[SettingsRepository.K.clip] ?: d.clearClipboard,
         alertNewMail = this[SettingsRepository.K.alertMail] ?: d.alertNewMail,
         alertExpiry = this[SettingsRepository.K.alertExpiry] ?: d.alertExpiry,
+        backgroundCheck = this[SettingsRepository.K.bgCheck] ?: d.backgroundCheck,
         notificationDetail = this[SettingsRepository.K.detail].toEnumOr(d.notificationDetail),
     )
 }

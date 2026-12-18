@@ -29,6 +29,9 @@ import dagger.hilt.android.AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     private val vm: MainViewModel by viewModels()
 
+    override fun onStart() { super.onStart(); com.tachimail.app.push.AppVisibility.visible = true }
+    override fun onStop() { com.tachimail.app.push.AppVisibility.visible = false; super.onStop() }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)

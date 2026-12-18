@@ -21,5 +21,7 @@ data class AppSettings(
     val clearClipboard: Boolean = true,
     val alertNewMail: Boolean = true,
     val alertExpiry: Boolean = false,
+    /** Opt-in periodic check (about every 15+ min, not real-time). Off by default: it makes network requests while the app is closed. */
+    val backgroundCheck: Boolean = false,
     val notificationDetail: NotificationDetail = NotificationDetail.MINIMAL,
 )

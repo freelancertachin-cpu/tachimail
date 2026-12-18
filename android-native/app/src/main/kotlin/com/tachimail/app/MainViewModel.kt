@@ -9,7 +9,7 @@ import com.tachimail.app.data.repo.NewMailEvent
 import com.tachimail.app.data.repo.SessionRepository
 import com.tachimail.app.domain.session.Phase
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -24,6 +24,7 @@ class MainViewModel @Inject constructor(
     private val session: SessionRepository,
     private val inbox: InboxRepository,
     private val insights: com.tachimail.app.data.repo.CodeInsights,
+    private val seenRecorder: com.tachimail.app.push.ForegroundSeenRecorder,
 ) : ViewModel() {
     private val settingsFlow: StateFlow<AppSettings?> = settingsRepository.settings
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
@@ -33,13 +34,15 @@ class MainViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val unread: StateFlow<Int> = inbox.observeUnread().stateIn(viewModelScope, SharingStarted.Eagerly, 0)
-    val newMail: SharedFlow<NewMailEvent> = inbox.newMail
+    /** In-app alert only when the user left "alert when new mail arrives" on. */
+    val newMail: kotlinx.coroutines.flow.Flow<NewMailEvent> = inbox.newMail.filter { settingsFlow.value?.alertNewMail != false }
 
     init { viewModelScope.launch { session.restore() } }
 
     /** Collected while the app is visible (see MainActivity). */
     suspend fun poll() = kotlinx.coroutines.coroutineScope {
         launch { insights.run() }
+        launch { seenRecorder.run() }
         inbox.pollWhileActive()
     }
 }

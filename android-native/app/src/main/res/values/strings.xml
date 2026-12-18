@@ -137,14 +137,14 @@
     <string name="notif_status_not_configured">Not available in this build. Push needs a Firebase project and a TachiMail backend, which do not exist yet.</string>
     <string name="notif_status_no_gms">Google Play services were not found on this device, so push cannot work here.</string>
     <string name="notif_status_no_backend">Firebase is configured, but no TachiMail push backend is set up, so no push messages will arrive.</string>
-    <string name="notif_status_ready">Push is configured.</string>
+    <string name="notif_status_ready">This build can receive wake-ups. They only arrive if a TachiMail server is set up to send them, which is not included here.</string>
     <string name="notif_permission_title">Notification permission</string>
     <string name="notif_permission_granted">Allowed</string>
     <string name="notif_permission_denied">Not allowed</string>
     <string name="notif_permission_grant">Allow notifications</string>
     <string name="notif_open_system_settings">Open system settings</string>
     <string name="notif_local_title">While the app is open</string>
-    <string name="notif_local_body">New mail alerts work while TachiMail is running. Without a push backend they stop when Android closes the app.</string>
+    <string name="notif_local_body">New-mail alerts appear while TachiMail is open. You can also turn on a periodic check below. It is not real-time: Android decides when it runs, typically every 15 minutes or later, and it needs the app to be allowed to run in the background.</string>
     <string name="notif_new_mail_alert">Alert when new mail arrives</string>
     <string name="notif_expiry_alert">Warn me 5 minutes before expiry</string>
     <string name="notif_detail_title">Notification detail</string>
@@ -165,7 +165,7 @@
     <string name="notif_expiry_title">Address expiring soon</string>
     <string name="notif_expiry_text">Your temporary address expires in about 5 minutes.</string>
     <string name="notif_limits_title">What to expect</string>
-    <string name="notif_limits_body">Real-time background push needs a server that watches the inbox for you. None of the three mail services is known to offer push to apps. Until that server exists, TachiMail can only alert you while the app is running.</string>
+    <string name="notif_limits_body">Instant push needs a server that watches your inbox and sends a wake-up through Google's FCM. None of the three mail services is known to offer push to apps, and no TachiMail server exists yet. So today you get alerts while the app is open, plus the optional periodic check. Notifications never contain the message body or a code.</string>
 
     <!-- General settings -->
     <string name="settings_title">Settings</string>
@@ -239,4 +239,10 @@
     <string name="link_copy">Copy link</string>
     <string name="link_copied">Link copied</string>
     <string name="reader_code_expiry">Mentioned in the email: %1$s</string>
+    <string name="notif_text_sender">From %1$s</string>
+    <string name="notif_text_sender_subject">%1$s: %2$s</string>
+    <string name="notif_bg_check">Check in the background</string>
+    <string name="notif_bg_check_desc">Looks for new mail about every 15 minutes or later while the app is closed. Not real-time. Uses a little data and battery.</string>
+    <string name="notif_bg_needs_permission">Notifications are not allowed, so background alerts cannot be shown. Allow notifications above.</string>
+    <string name="notif_expiry_alert_desc">One reminder shortly before the address expires. Android may deliver it a few minutes late.</string>
 </resources>

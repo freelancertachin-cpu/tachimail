@@ -20,6 +20,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -31,13 +32,17 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.tachimail.app.R
 import com.tachimail.app.core.designsystem.BannerKind
+import com.tachimail.app.core.designsystem.ChoiceGroup
+import com.tachimail.app.core.designsystem.SwitchRow
+import com.tachimail.app.data.prefs.NotificationDetail
 import com.tachimail.app.core.designsystem.Space
 import com.tachimail.app.core.designsystem.StatusBanner
 import com.tachimail.app.core.designsystem.TmTopBar
 import com.tachimail.app.push.PushStatus
 
 @Composable
-fun NotificationSettingsScreen(onBack: () -> Unit) {
+fun NotificationSettingsScreen(onBack: () -> Unit, vm: NotificationSettingsViewModel = androidx.hilt.navigation.compose.hiltViewModel()) {
+    val st by vm.settings.collectAsState()
     val ctx = LocalContext.current
     // Re-evaluated on every resume (the user may change system settings and come back).
     var tick by remember { mutableIntStateOf(0) }
@@ -71,6 +76,32 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
                     runCatching { ctx.startActivity(i) }
                 }) { Text(stringResource(R.string.notif_open_system_settings)) }
             }
+
+            Spacer(Modifier.height(Space.xl))
+            Text(stringResource(R.string.notif_local_title), style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(Space.xs))
+            Text(stringResource(R.string.notif_local_body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            SwitchRow(stringResource(R.string.notif_new_mail_alert), null, st.alertNewMail, vm::setAlertNewMail)
+            SwitchRow(
+                stringResource(R.string.notif_bg_check), stringResource(R.string.notif_bg_check_desc),
+                st.backgroundCheck && st.alertNewMail, vm::setBackgroundCheck, enabled = st.alertNewMail,
+            )
+            if (st.backgroundCheck && st.alertNewMail && !allowed) {
+                StatusBanner(stringResource(R.string.notif_bg_needs_permission), BannerKind.WARNING)
+            }
+            SwitchRow(stringResource(R.string.notif_expiry_alert), stringResource(R.string.notif_expiry_alert_desc), st.alertExpiry, vm::setAlertExpiry)
+            Spacer(Modifier.height(Space.m))
+            Text(stringResource(R.string.notif_detail_title), style = MaterialTheme.typography.titleSmall)
+            Spacer(Modifier.height(Space.xs))
+            ChoiceGroup(
+                listOf(
+                    NotificationDetail.MINIMAL to stringResource(R.string.notif_detail_minimal),
+                    NotificationDetail.SENDER to stringResource(R.string.notif_detail_sender),
+                    NotificationDetail.SUBJECT to stringResource(R.string.notif_detail_subject),
+                ),
+                st.notificationDetail, vm::setDetail,
+            )
+            Text(stringResource(R.string.notif_detail_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
             Spacer(Modifier.height(Space.xl))
             Text(stringResource(R.string.notif_status_title), style = MaterialTheme.typography.titleMedium)
