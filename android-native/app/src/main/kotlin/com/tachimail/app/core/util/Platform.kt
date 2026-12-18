@@ -44,3 +44,10 @@ object Platform {
     fun relative(ms: Long, now: Long): CharSequence =
         DateUtils.getRelativeTimeSpanString(ms, now, DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE)
 }
+
+/** The hosting Activity (Compose gives a wrapped Context). */
+tailrec fun Context.findActivity(): android.app.Activity? = when (this) {
+    is android.app.Activity -> this
+    is android.content.ContextWrapper -> baseContext.findActivity()
+    else -> null
+}

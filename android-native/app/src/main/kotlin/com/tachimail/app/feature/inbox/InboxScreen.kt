@@ -25,6 +25,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -53,14 +54,17 @@ import com.tachimail.app.core.designsystem.message
 import com.tachimail.app.core.designsystem.rememberNow
 import com.tachimail.app.core.util.Platform
 import com.tachimail.app.data.repo.InboxMessage
+import com.tachimail.app.data.repo.Insight
 import com.tachimail.app.domain.session.Phase
 
-private enum class Filter { ALL, UNREAD }
+private enum class Filter { ALL, UNREAD, CODE }
 
 @Composable
-fun InboxScreen(onOpenMessage: ((String) -> Unit)?, vm: InboxViewModel = hiltViewModel()) {
+fun InboxScreen(onOpenMessage: (String) -> Unit, vm: InboxViewModel = hiltViewModel()) {
     val session by vm.sessionState.collectAsState()
     val inbox by vm.inboxState.collectAsState()
+    val insights by vm.insights.collectAsState()
+    val settings by vm.settings.collectAsState()
     val now by rememberNow(5_000)
     var searching by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -95,10 +99,11 @@ fun InboxScreen(onOpenMessage: ((String) -> Unit)?, vm: InboxViewModel = hiltVie
             Row(Modifier.padding(horizontal = Space.l), horizontalArrangement = Arrangement.spacedBy(Space.s)) {
                 FilterChip(filter == Filter.ALL, { filter = Filter.ALL }, { Text(stringResource(R.string.inbox_filter_all)) })
                 FilterChip(filter == Filter.UNREAD, { filter = Filter.UNREAD }, { Text(stringResource(R.string.inbox_filter_unread)) })
+                FilterChip(filter == Filter.CODE, { filter = Filter.CODE }, { Text(stringResource(R.string.inbox_filter_codes)) })
             }
             val q = query.trim().lowercase()
             val shown = inbox.messages.filter { m ->
-                (filter == Filter.ALL || !m.read) &&
+                (filter == Filter.ALL || (filter == Filter.UNREAD && !m.read) || (filter == Filter.CODE && insights[m.id]?.hasCode == true)) &&
                     (q.isEmpty() || m.summary.subject.lowercase().contains(q) || m.summary.fromAddress.lowercase().contains(q) || m.summary.fromName.lowercase().contains(q))
             }
             inbox.lastUpdatedMs?.let {
@@ -111,7 +116,7 @@ fun InboxScreen(onOpenMessage: ((String) -> Unit)?, vm: InboxViewModel = hiltVie
                 shown.isEmpty() -> EmptyState(stringResource(R.string.inbox_title), stringResource(R.string.inbox_no_results))
                 else -> LazyColumn(Modifier.fillMaxWidth()) {
                     items(shown, key = { it.id }) { m ->
-                        MessageRow(m, now, onClick = onOpenMessage?.let { open -> { open(m.id) } })
+                        MessageRow(m, now, insights[m.id], settings.maskCodes, onClick = { onOpenMessage(m.id) })
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     }
                 }
@@ -121,12 +126,12 @@ fun InboxScreen(onOpenMessage: ((String) -> Unit)?, vm: InboxViewModel = hiltVie
 }
 
 @Composable
-private fun MessageRow(m: InboxMessage, now: Long, onClick: (() -> Unit)?) {
+private fun MessageRow(m: InboxMessage, now: Long, insight: Insight?, maskCodes: Boolean, onClick: () -> Unit) {
     val unreadLabel = stringResource(R.string.cd_unread_dot)
     val sender = m.summary.fromName.ifBlank { m.summary.fromAddress }.ifBlank { stringResource(R.string.inbox_unknown_sender) }
     val subject = m.summary.subject.ifBlank { stringResource(R.string.inbox_no_subject) }
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 64.dp).then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).padding(horizontal = Space.l, vertical = Space.m),
+        Modifier.fillMaxWidth().heightIn(min = 64.dp).clickable(onClick = onClick).padding(horizontal = Space.l, vertical = Space.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.width(18.dp)) { if (!m.read) UnreadDot(Modifier.semantics { contentDescription = unreadLabel }) }
@@ -134,6 +139,16 @@ private fun MessageRow(m: InboxMessage, now: Long, onClick: (() -> Unit)?) {
             Text(sender, style = MaterialTheme.typography.titleSmall, fontWeight = if (m.read) FontWeight.Normal else FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(subject, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 color = if (m.read) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
+            if (insight?.hasCode == true) {
+                Spacer(Modifier.size(Space.xs))
+                Surface(shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.primaryContainer) {
+                    Text(
+                        stringResource(R.string.inbox_code_badge, if (maskCodes || insight.code == null) "••••••" else insight.code),
+                        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.padding(horizontal = Space.s, vertical = 2.dp),
+                    )
+                }
+            }
         }
         Spacer(Modifier.width(Space.m))
         Text(Platform.relative(m.receivedAtMs, now).toString(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

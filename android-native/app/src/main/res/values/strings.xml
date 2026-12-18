@@ -236,4 +236,7 @@
     <string name="snack_open">Open</string>
     <string name="history_current">Current</string>
     <string name="home_unread_count">%1$d unread</string>
+    <string name="link_copy">Copy link</string>
+    <string name="link_copied">Link copied</string>
+    <string name="reader_code_expiry">Mentioned in the email: %1$s</string>
 </resources>

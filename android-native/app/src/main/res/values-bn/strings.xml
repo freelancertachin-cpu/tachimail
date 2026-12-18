@@ -233,4 +233,7 @@
     <string name="snack_open">খুলুন</string>
     <string name="history_current">বর্তমান</string>
     <string name="home_unread_count">%1$dটি অপঠিত</string>
+    <string name="link_copy">লিংক কপি করুন</string>
+    <string name="link_copied">লিংক কপি হয়েছে</string>
+    <string name="reader_code_expiry">ইমেইলে উল্লেখ: %1$s</string>
 </resources>

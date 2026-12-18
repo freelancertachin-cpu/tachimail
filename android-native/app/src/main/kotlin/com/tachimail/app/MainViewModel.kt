@@ -23,6 +23,7 @@ class MainViewModel @Inject constructor(
     settingsRepository: SettingsRepository,
     private val session: SessionRepository,
     private val inbox: InboxRepository,
+    private val insights: com.tachimail.app.data.repo.CodeInsights,
 ) : ViewModel() {
     private val settingsFlow: StateFlow<AppSettings?> = settingsRepository.settings
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
@@ -37,5 +38,8 @@ class MainViewModel @Inject constructor(
     init { viewModelScope.launch { session.restore() } }
 
     /** Collected while the app is visible (see MainActivity). */
-    suspend fun poll() = inbox.pollWhileActive()
+    suspend fun poll() = kotlinx.coroutines.coroutineScope {
+        launch { insights.run() }
+        inbox.pollWhileActive()
+    }
 }

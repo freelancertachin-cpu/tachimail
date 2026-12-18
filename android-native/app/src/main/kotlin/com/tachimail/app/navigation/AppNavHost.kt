@@ -42,6 +42,7 @@ import com.tachimail.app.feature.home.HomeScreen
 import com.tachimail.app.feature.inbox.InboxScreen
 import com.tachimail.app.feature.notifications.NotificationSettingsScreen
 import com.tachimail.app.feature.privacy.PrivacyScreen
+import com.tachimail.app.feature.reader.ReaderScreen
 import com.tachimail.app.feature.settings.SettingsScreen
 import kotlin.reflect.KClass
 
@@ -96,7 +97,8 @@ fun AppNavHost(modifier: Modifier = Modifier, mainVm: MainViewModel = hiltViewMo
     ) { pad ->
         NavHost(navController = nav, startDestination = HomeRoute, modifier = Modifier.padding(pad)) {
             composable<HomeRoute> { HomeScreen(onOpenInbox = { nav.navigateTab(InboxRoute) }) }
-            composable<InboxRoute> { InboxScreen(onOpenMessage = null) }
+            composable<InboxRoute> { InboxScreen(onOpenMessage = { id -> nav.navigate(ReaderRoute(id)) }) }
+            composable<ReaderRoute> { ReaderScreen(onBack = { nav.popBackStack() }) }
             composable<HistoryRoute> { HistoryScreen(onOpenInbox = { nav.navigateTab(InboxRoute) }) }
             composable<SettingsRoute> {
                 SettingsScreen(

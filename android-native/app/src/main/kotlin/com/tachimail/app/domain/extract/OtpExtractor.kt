@@ -421,6 +421,9 @@ object OtpExtractor {
         return ServiceInfo(name.ifEmpty { dl }, dl)
     }
 
+    /** Evaluates a single link with the same rules as the inbox scan (warnings drive the confirmation dialog). */
+    fun inspect(url: String, anchorText: String = ""): LinkResult? = try { evalLink(url, anchorText, "") } catch (e: Exception) { null }
+
     /** Never throws; returns a `failed` analysis on any internal error. */
     fun analyze(msg: MailInput): Analysis = try {
         val html = msg.html.orEmpty()

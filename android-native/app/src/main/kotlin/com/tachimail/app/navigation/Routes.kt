@@ -9,3 +9,4 @@ import kotlinx.serialization.Serializable
 @Serializable data object NotificationSettingsRoute
 @Serializable data object AboutRoute
 @Serializable data object PrivacyRoute
+@Serializable data class ReaderRoute(val messageId: String)
