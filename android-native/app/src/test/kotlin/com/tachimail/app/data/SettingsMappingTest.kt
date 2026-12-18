@@ -17,6 +17,7 @@ class SettingsMappingTest {
         val d = AppSettings()
         assertThat(d.keepHistory).isTrue()          // owner: keep recent addresses and read history
         assertThat(d.themeMode).isEqualTo(ThemeMode.SYSTEM)
+        assertThat(d.backgroundCheck).isFalse()     // periodic background network use is opt-in
         assertThat(d.notificationDetail).isEqualTo(NotificationDetail.MINIMAL) // most private
     }
     @Test fun corruptValuesFallBackToDefaults() {
