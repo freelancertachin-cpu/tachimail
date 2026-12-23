@@ -3,17 +3,16 @@ package com.tachimail.app
 import android.content.Context
 import android.content.res.Configuration
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
-import androidx.test.core.app.ApplicationProvider
+import com.google.common.truth.Truth.assertThat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.tachimail.app.core.designsystem.TachiMailTheme
 import com.tachimail.app.data.prefs.ThemeMode
@@ -26,16 +25,22 @@ import java.util.Locale
 /** Renders the real link-confirmation dialog on a device image in EN/BN x light/dark and checks the key content is shown. */
 @RunWith(AndroidJUnit4::class)
 class LinkDialogLayoutTest {
-    @get:Rule val rule = createComposeRule()
+    @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
 
-    private fun localized(lang: String): Context {
-        val base = ApplicationProvider.getApplicationContext<Context>()
-        val cfg = Configuration(base.resources.configuration).apply { setLocale(Locale(lang)) }
-        return base.createConfigurationContext(cfg)
+    /** Switches the ACTIVITY's resources to [lang] so Compose's stringResource really renders that language. */
+    private fun switchLanguage(lang: String): Context {
+        rule.activityRule.scenario.onActivity { a ->
+            val r = a.resources
+            val cfg = Configuration(r.configuration).apply { setLocale(Locale(lang)) }
+            @Suppress("DEPRECATION") r.updateConfiguration(cfg, r.displayMetrics)
+        }
+        var ctx: Context? = null
+        rule.activityRule.scenario.onActivity { ctx = it }
+        return ctx!!
     }
 
-    @Composable private fun Host(ctx: Context, dark: Boolean, content: @Composable () -> Unit) {
-        CompositionLocalProvider(LocalContext provides ctx) { TachiMailTheme(if (dark) ThemeMode.DARK else ThemeMode.LIGHT, content) }
+    @Composable private fun Host(dark: Boolean, content: @Composable () -> Unit) {
+        TachiMailTheme(if (dark) ThemeMode.DARK else ThemeMode.LIGHT, content)
     }
 
     private fun check(lang: String, dark: Boolean) {
@@ -48,8 +53,9 @@ class LinkDialogLayoutTest {
     }
 
     private fun checkInner(lang: String, dark: Boolean) {
-        val ctx = localized(lang)
-        rule.setContent { Host(ctx, dark) { LinkConfirmDialog("http://192.168.0.1/verify?t=1", "Verify", onDismiss = {}) } }
+        val ctx = switchLanguage(lang)
+        if (lang == "bn") assertThat(ctx.getString(R.string.link_open)).isNotEqualTo("Open") // really Bengali, not an English fallback
+        rule.setContent { Host(dark) { LinkConfirmDialog("http://192.168.0.1/verify?t=1", "Verify", onDismiss = {}) } }
         rule.waitForIdle()
         rule.onNodeWithText(ctx.getString(R.string.link_confirm_title)).assertIsDisplayed()
         rule.onAllNodesWithText("192.168.0.1", substring = true).onFirst().assertIsDisplayed() // host row and full URL
@@ -67,8 +73,8 @@ class LinkDialogLayoutTest {
     @Test fun bengaliDark() = check("bn", true)
 
     @Test fun javascriptLinkIsRefusedNotOpenable() {
-        val ctx = localized("en")
-        rule.setContent { Host(ctx, false) { LinkConfirmDialog("javascript:alert(1)", "", onDismiss = {}) } }
+        val ctx = switchLanguage("en")
+        rule.setContent { Host(false) { LinkConfirmDialog("javascript:alert(1)", "", onDismiss = {}) } }
         rule.waitForIdle()
         rule.onNodeWithText(ctx.getString(R.string.link_blocked)).assertIsDisplayed()
         rule.onAllNodes(hasText(ctx.getString(R.string.link_open))).assertCountEquals(0)
