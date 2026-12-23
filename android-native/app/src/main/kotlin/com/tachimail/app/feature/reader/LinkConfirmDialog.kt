@@ -68,6 +68,8 @@ fun LinkConfirmDialog(url: String, anchorText: String = "", onDismiss: () -> Uni
                     Spacer(Modifier.height(Space.s))
                 }
                 Text(info.url, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
+                // Copy lives in the body, not the button row: with long Bengali labels three buttons overflow the dialog's button row (seen on the emulator).
+                TextButton(onClick = { Platform.copy(ctx, "link", info.url); onCopied(); onDismiss() }) { Text(stringResource(R.string.link_copy)) }
                 if (info.warnings.isNotEmpty()) {
                     Spacer(Modifier.height(Space.m))
                     Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
@@ -89,11 +91,6 @@ fun LinkConfirmDialog(url: String, anchorText: String = "", onDismiss: () -> Uni
                 onDismiss()
             }) { Text(stringResource(R.string.link_open)) }
         },
-        dismissButton = {
-            Row {
-                TextButton(onClick = { Platform.copy(ctx, "link", info.url); onCopied(); onDismiss() }) { Text(stringResource(R.string.link_copy)) }
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
-            }
-        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) } },
     )
 }
