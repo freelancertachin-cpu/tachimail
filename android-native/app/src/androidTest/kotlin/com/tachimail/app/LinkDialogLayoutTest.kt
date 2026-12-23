@@ -9,6 +9,8 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -40,7 +42,7 @@ class LinkDialogLayoutTest {
         rule.setContent { Host(ctx, dark) { LinkConfirmDialog("http://192.168.0.1/verify?t=1", "Verify", onDismiss = {}) } }
         rule.waitForIdle()
         rule.onNodeWithText(ctx.getString(R.string.link_confirm_title)).assertIsDisplayed()
-        rule.onNodeWithText("192.168.0.1", substring = true).assertIsDisplayed()
+        rule.onAllNodesWithText("192.168.0.1", substring = true).onFirst().assertIsDisplayed() // host row and full URL
         rule.onNodeWithText(ctx.getString(R.string.link_open)).assertIsDisplayed()
         rule.onNodeWithText(ctx.getString(R.string.link_copy)).assertIsDisplayed()
         rule.onNodeWithText(ctx.getString(R.string.common_cancel)).assertIsDisplayed()

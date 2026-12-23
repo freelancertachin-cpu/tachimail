@@ -32,14 +32,18 @@ class SafeMailViewDeviceTest {
         return null
     }
 
+    /** WebView methods must be called on the main thread. */
+    private fun loaded(set: (WebView) -> Unit): Boolean = rule.runOnUiThread {
+        val v = findWebView(rule.activity.window.decorView)
+        if (v != null) set(v)
+        v != null && v.contentHeight > 0
+    }
+
     @Test fun webViewIsHardenedAndDoesNotRunScripts() {
         var links = 0
         rule.setContent { SafeMailView(hostile, allowImages = false, onLink = { links++ }, modifier = Modifier) }
         var wv: WebView? = null
-        rule.waitUntil(15_000) {
-            rule.runOnUiThread { wv = findWebView(rule.activity.window.decorView) }
-            wv != null && wv!!.contentHeight > 0
-        }
+        rule.waitUntil(15_000) { loaded { wv = it } }
         rule.runOnUiThread {
             val s = wv!!.settings
             assertThat(s.javaScriptEnabled).isFalse()
@@ -56,7 +60,7 @@ class SafeMailViewDeviceTest {
     @Test fun allowingImagesOnlyUnblocksNetworkLoadsForThatView() {
         rule.setContent { SafeMailView(hostile, allowImages = true, onLink = {}, modifier = Modifier) }
         var wv: WebView? = null
-        rule.waitUntil(15_000) { rule.runOnUiThread { wv = findWebView(rule.activity.window.decorView) }; wv != null && wv!!.contentHeight > 0 }
+        rule.waitUntil(15_000) { loaded { wv = it } }
         rule.runOnUiThread {
             assertThat(wv!!.settings.blockNetworkLoads).isFalse()
             assertThat(wv!!.settings.javaScriptEnabled).isFalse() // still no scripts
