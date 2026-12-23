@@ -36,7 +36,7 @@ fun SafeMailView(documentHtml: String, allowImages: Boolean, onLink: (String) ->
         factory = { ctx ->
             WebView(ctx).apply {
                 setBackgroundColor(AColor.TRANSPARENT)
-                importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+                if (android.os.Build.VERSION.SDK_INT >= 26) importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
                 isLongClickable = false
                 with(settings) {
                     javaScriptEnabled = false

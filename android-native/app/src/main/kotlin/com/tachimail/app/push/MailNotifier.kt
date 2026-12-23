@@ -30,6 +30,7 @@ object MailNotifier {
         return PendingIntent.getActivity(ctx, 0, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }
 
+    @android.annotation.SuppressLint("MissingPermission") // canPost() checks POST_NOTIFICATIONS and the notification setting first
     fun newMail(ctx: Context, detail: NotificationDetail, messages: List<MessageSummary>) {
         if (!canPost(ctx) || messages.isEmpty()) return
         NotificationChannels.ensure(ctx)
@@ -54,6 +55,7 @@ object MailNotifier {
         runCatching { NotificationManagerCompat.from(ctx).notify(ID_NEW_MAIL, n) }
     }
 
+    @android.annotation.SuppressLint("MissingPermission") // canPost() checks first
     fun expiring(ctx: Context) {
         if (!canPost(ctx)) return
         NotificationChannels.ensure(ctx)
