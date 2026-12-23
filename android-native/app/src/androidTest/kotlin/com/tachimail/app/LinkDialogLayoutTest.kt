@@ -9,7 +9,10 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.onAllNodes
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.core.app.ApplicationProvider
@@ -38,6 +41,14 @@ class LinkDialogLayoutTest {
     }
 
     private fun check(lang: String, dark: Boolean) {
+        try { checkInner(lang, dark) } catch (e: AssertionError) {
+            val n = rule.onAllNodes(isRoot()).fetchSemanticsNodes().size
+            val tree = (0 until n).joinToString("\n=====\n") { rule.onAllNodes(isRoot())[it].printToString(30) }
+            throw AssertionError(e.message + "\nSEMANTICS ($lang dark=$dark):\n" + tree, e)
+        }
+    }
+
+    private fun checkInner(lang: String, dark: Boolean) {
         val ctx = localized(lang)
         rule.setContent { Host(ctx, dark) { LinkConfirmDialog("http://192.168.0.1/verify?t=1", "Verify", onDismiss = {}) } }
         rule.waitForIdle()
