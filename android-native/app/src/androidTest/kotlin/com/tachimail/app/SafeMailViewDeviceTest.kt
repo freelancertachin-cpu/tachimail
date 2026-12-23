@@ -38,7 +38,7 @@ class SafeMailViewDeviceTest {
         var wv: WebView? = null
         rule.waitUntil(15_000) {
             rule.runOnUiThread { wv = findWebView(rule.activity.window.decorView) }
-            wv != null && rule.runOnUiThread { }.let { true } && (wv!!.contentHeight > 0)
+            wv != null && wv!!.contentHeight > 0
         }
         rule.runOnUiThread {
             val s = wv!!.settings
