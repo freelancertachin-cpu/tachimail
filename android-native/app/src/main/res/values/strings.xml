@@ -165,7 +165,7 @@
     <string name="notif_expiry_title">Address expiring soon</string>
     <string name="notif_expiry_text">Your temporary address expires in about 5 minutes.</string>
     <string name="notif_limits_title">What to expect</string>
-    <string name="notif_limits_body">Instant push needs a server that watches your inbox and sends a wake-up through Google's FCM. None of the three mail services is known to offer push to apps, and no TachiMail server exists yet. So today you get alerts while the app is open, plus the optional periodic check. Notifications never contain the message body or a code.</string>
+    <string name="notif_limits_body">Instant push needs a server that watches your inbox and sends a wake-up through Google FCM. None of the three mail services is known to offer push to apps, and no TachiMail server exists yet. So today you get alerts while the app is open, plus the optional periodic check. Notifications never contain the message body or a code.</string>
 
     <!-- General settings -->
     <string name="settings_title">Settings</string>
