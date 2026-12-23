@@ -9,9 +9,8 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.core.app.ApplicationProvider
@@ -41,9 +40,10 @@ class LinkDialogLayoutTest {
 
     private fun check(lang: String, dark: Boolean) {
         try { checkInner(lang, dark) } catch (e: AssertionError) {
-            val n = rule.onAllNodes(isRoot()).fetchSemanticsNodes().size
-            val tree = (0 until n).joinToString("\n=====\n") { rule.onAllNodes(isRoot())[it].printToString(30) }
-            throw AssertionError(e.message + "\nSEMANTICS ($lang dark=$dark):\n" + tree, e)
+            val dump = rule.onAllNodes(hasText("", substring = true)).fetchSemanticsNodes().joinToString("\n") {
+                "${it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text)} bounds=${it.boundsInRoot}"
+            }
+            throw AssertionError(e.message + " [$lang dark=$dark] VISIBLE-TEXT-NODES:\n" + dump, e)
         }
     }
 

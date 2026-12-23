@@ -139,6 +139,6 @@ jobs:
                   print(f"{ts.get('name')}: tests={ts.get('tests')} failures={ts.get('failures')} errors={ts.get('errors')}")
                   for tc in ts.findall('testcase'):
                       for bad in list(tc.findall('failure'))+list(tc.findall('error')):
-                          print('  FAILED', tc.get('name'), '-', (bad.text or '')[:400])
+                          print('  FAILED', tc.get('name'), '-', (bad.text or '')[:3000])
           print(f"INSTRUMENTED TOTAL tests={t} failures={f} errors={e} skipped={s}")
           PY
