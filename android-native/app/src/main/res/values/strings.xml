@@ -218,7 +218,7 @@
     <string name="privacy_device_title">Stored on this device</string>
     <string name="privacy_device_body">Your current address and its expiry, an encrypted session token (for mail.tm and GuerrillaMail), your settings, and — if enabled — up to five recent addresses and which messages you opened. Message bodies, detected codes and links are kept in memory only. Nothing is backed up.</string>
     <string name="privacy_notifications_title">Notifications</string>
-    <string name="privacy_notifications_body">Alerts are created on your device. Push through a server is not active in this version. If it is added later, push messages will never contain email content and this page will be updated first.</string>
+    <string name="privacy_notifications_body">Alerts are created on your device. If you turn on the optional background check, the app contacts your mail service about every 15 minutes or later while it is closed; this is off by default. Notifications never contain message text or codes. Push through a server is not active in this version. If it is added later, push messages will never contain email content and this page will be updated first.</string>
     <string name="privacy_choices_title">Your choices</string>
     <string name="privacy_choices_body">You can turn history off or clear all local data in Settings at any time. Uninstalling the app removes everything it stored.</string>
 
