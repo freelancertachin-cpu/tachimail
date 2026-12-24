@@ -55,7 +55,7 @@ class MainActivity : AppCompatActivity() {
                     onDispose { }
                 }
                 Surface(Modifier.fillMaxSize(), color = androidx.compose.material3.MaterialTheme.colorScheme.background) {
-                    AppNavHost()
+                    com.tachimail.app.core.motion.ProvideMotion { AppNavHost(startWithSetup = !s.onboardingDone) }
                 }
             }
         }

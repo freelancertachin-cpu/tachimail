@@ -29,7 +29,8 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.toRoute
+import com.tachimail.app.feature.setup.SetupScreen
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -56,7 +57,9 @@ private val tabs = listOf(
 )
 
 @Composable
-fun AppNavHost(modifier: Modifier = Modifier, mainVm: MainViewModel = hiltViewModel()) {
+fun AppNavHost(startWithSetup: Boolean, modifier: Modifier = Modifier, mainVm: MainViewModel = hiltViewModel()) {
+    val start: Any = remember { if (startWithSetup) SetupRoute(firstRun = true) else HomeRoute }
+    val motion = com.tachimail.app.core.motion.LocalMotion.current
     val nav = rememberNavController()
     val backStack by nav.currentBackStackEntryAsState()
     val dest = backStack?.destination
@@ -95,7 +98,26 @@ fun AppNavHost(modifier: Modifier = Modifier, mainVm: MainViewModel = hiltViewMo
             }
         },
     ) { pad ->
-        NavHost(navController = nav, startDestination = HomeRoute, modifier = Modifier.padding(pad)) {
+        NavHost(
+            navController = nav, startDestination = start, modifier = Modifier.padding(pad),
+            enterTransition = { motion.enter() },
+            exitTransition = { motion.exit() },
+            popEnterTransition = { motion.fadeOnly() },
+            popExitTransition = { motion.exit() },
+        ) {
+            composable<SetupRoute> { entry ->
+                val first = entry.toRoute<SetupRoute>().firstRun
+                SetupScreen(
+                    firstRun = first,
+                    onContinue = { nav.navigate(HomeRoute) { popUpTo<SetupRoute> { inclusive = true }; launchSingleTop = true } },
+                    onBack = { nav.popBackStack() },
+                    onOpenInbox = { if (first) nav.navigate(HomeRoute) { popUpTo<SetupRoute> { inclusive = true } } else nav.navigateTab(InboxRoute) },
+                    onOpenManager = { nav.navigate(ManagerRoute) },
+                    onOpenHistory = { nav.navigate(HistoryRoute) },
+                    onOpenPrivacy = { nav.navigate(PrivacyRoute) },
+                    onOpenNotifications = { nav.navigate(NotificationSettingsRoute) },
+                )
+            }
             composable<HomeRoute> { HomeScreen(onOpenInbox = { nav.navigateTab(InboxRoute) }) }
             composable<InboxRoute> { InboxScreen(onOpenMessage = { id -> nav.navigate(ReaderRoute(id)) }) }
             composable<ReaderRoute> { ReaderScreen(onBack = { nav.popBackStack() }) }
@@ -105,6 +127,7 @@ fun AppNavHost(modifier: Modifier = Modifier, mainVm: MainViewModel = hiltViewMo
                     onOpenNotifications = { nav.navigate(NotificationSettingsRoute) },
                     onOpenAbout = { nav.navigate(AboutRoute) },
                     onOpenPrivacy = { nav.navigate(PrivacyRoute) },
+                    onOpenSetup = { nav.navigate(SetupRoute(firstRun = false)) },
                 )
             }
             composable<NotificationSettingsRoute> { NotificationSettingsScreen(onBack = { nav.popBackStack() }) }
@@ -115,7 +138,7 @@ fun AppNavHost(modifier: Modifier = Modifier, mainVm: MainViewModel = hiltViewMo
 }
 
 private fun androidx.navigation.NavController.navigateTab(route: Any) = navigate(route) {
-    popUpTo(graph.findStartDestination().id) { saveState = true }
+    popUpTo<HomeRoute> { saveState = true }
     launchSingleTop = true
     restoreState = true
 }

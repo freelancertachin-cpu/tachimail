@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import java.io.IOException
@@ -14,6 +15,8 @@ import javax.inject.Singleton
 
 @Singleton
 class SettingsRepository @Inject constructor(private val store: DataStore<Preferences>) {
+
+    suspend fun current(): AppSettings = settings.first()
 
     val settings: Flow<AppSettings> = store.data
         .catch { if (it is IOException) emit(androidx.datastore.preferences.core.emptyPreferences()) else throw it }
@@ -27,6 +30,8 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
     suspend fun setClearClipboard(v: Boolean) = edit { it[K.clip] = v }
     suspend fun setAlertNewMail(v: Boolean) = edit { it[K.alertMail] = v }
     suspend fun setAlertExpiry(v: Boolean) = edit { it[K.alertExpiry] = v }
+    suspend fun setOnboardingDone(v: Boolean) = edit { it[K.onboarding] = v }
+    suspend fun setNotifPromptAsked(v: Boolean) = edit { it[K.notifAsked] = v }
     suspend fun setBackgroundCheck(v: Boolean) = edit { it[K.bgCheck] = v }
     suspend fun setNotificationDetail(v: NotificationDetail) = edit { it[K.detail] = v.name }
 
@@ -45,6 +50,8 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
         val alertExpiry = booleanPreferencesKey("alert_expiry")
         val detail = stringPreferencesKey("notification_detail")
         val bgCheck = booleanPreferencesKey("background_check")
+        val onboarding = booleanPreferencesKey("onboarding_done")
+        val notifAsked = booleanPreferencesKey("notif_prompt_asked")
     }
 }
 
@@ -63,6 +70,8 @@ internal fun Preferences.toSettings(): AppSettings {
         alertNewMail = this[SettingsRepository.K.alertMail] ?: d.alertNewMail,
         alertExpiry = this[SettingsRepository.K.alertExpiry] ?: d.alertExpiry,
         backgroundCheck = this[SettingsRepository.K.bgCheck] ?: d.backgroundCheck,
+        onboardingDone = this[SettingsRepository.K.onboarding] ?: d.onboardingDone,
+        notifPromptAsked = this[SettingsRepository.K.notifAsked] ?: d.notifPromptAsked,
         notificationDetail = this[SettingsRepository.K.detail].toEnumOr(d.notificationDetail),
     )
 }

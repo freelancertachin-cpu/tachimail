@@ -33,6 +33,7 @@ fun SettingsScreen(
     onOpenNotifications: () -> Unit,
     onOpenAbout: () -> Unit,
     onOpenPrivacy: () -> Unit,
+    onOpenSetup: () -> Unit,
     vm: SettingsViewModel = hiltViewModel(),
 ) {
     val s by vm.settings.collectAsState()
@@ -81,6 +82,7 @@ fun SettingsScreen(
 
             SectionHeader(stringResource(R.string.settings_more))
             TmCard {
+                NavRow(stringResource(R.string.settings_setup), onOpenSetup, stringResource(R.string.settings_setup_desc))
                 NavRow(stringResource(R.string.settings_notifications), onOpenNotifications)
                 NavRow(stringResource(R.string.settings_privacy), onOpenPrivacy)
                 NavRow(stringResource(R.string.settings_about), onOpenAbout)

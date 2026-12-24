@@ -24,4 +24,8 @@ data class AppSettings(
     /** Opt-in periodic check (about every 15+ min, not real-time). Off by default: it makes network requests while the app is closed. */
     val backgroundCheck: Boolean = false,
     val notificationDetail: NotificationDetail = NotificationDetail.MINIMAL,
+    /** First-run setup finished (Continue tapped). Permission states are NEVER stored: Android is the source of truth. */
+    val onboardingDone: Boolean = false,
+    /** The system notification prompt has been shown at least once (needed only to tell "never asked" from "permanently denied"). */
+    val notifPromptAsked: Boolean = false,
 )

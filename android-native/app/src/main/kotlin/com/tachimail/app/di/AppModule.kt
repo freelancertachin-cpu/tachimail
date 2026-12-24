@@ -27,5 +27,6 @@ object AppModule {
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class BindingsModule {
+    @dagger.Binds abstract fun systemStatus(impl: com.tachimail.app.feature.setup.AndroidSystemStatus): com.tachimail.app.feature.setup.SystemStatus
     @dagger.Binds abstract fun connectivity(impl: com.tachimail.app.data.repo.NetworkMonitor): com.tachimail.app.data.repo.Connectivity
 }
