@@ -41,6 +41,7 @@ class FakeHistoryDao : HistoryDao {
     }
     override suspend fun trim(keep: Int) { rows.value = rows.value.sortedByDescending { it.createdAt }.take(keep) }
     override suspend fun all() = rows.value
+    override suspend fun delete(address: String, provider: String) { rows.value = rows.value.filterNot { it.address == address && it.provider == provider } }
     override suspend fun clear() { rows.value = emptyList() }
 }
 
