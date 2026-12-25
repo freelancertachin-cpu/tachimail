@@ -31,6 +31,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.toRoute
 import com.tachimail.app.feature.setup.SetupScreen
+import com.tachimail.app.feature.manager.ManagerScreen
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -131,6 +132,7 @@ fun AppNavHost(startWithSetup: Boolean, modifier: Modifier = Modifier, mainVm: M
                 )
             }
             composable<NotificationSettingsRoute> { NotificationSettingsScreen(onBack = { nav.popBackStack() }) }
+            composable<ManagerRoute> { ManagerScreen(onBack = { nav.popBackStack() }, onOpenInbox = { nav.navigateTab(InboxRoute) }) }
             composable<AboutRoute> { AboutScreen(onBack = { nav.popBackStack() }) }
             composable<PrivacyRoute> { PrivacyScreen(onBack = { nav.popBackStack() }) }
         }

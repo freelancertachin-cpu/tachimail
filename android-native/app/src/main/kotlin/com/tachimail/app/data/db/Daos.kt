@@ -19,6 +19,7 @@ interface HistoryDao {
     @Query("DELETE FROM address_history WHERE id NOT IN (SELECT id FROM address_history ORDER BY createdAt DESC LIMIT :keep)")
     suspend fun trim(keep: Int)
     @Query("SELECT * FROM address_history") suspend fun all(): List<AddressHistoryEntity>
+    @Query("DELETE FROM address_history WHERE address = :address AND provider = :provider") suspend fun delete(address: String, provider: String)
     @Query("DELETE FROM address_history") suspend fun clear()
 }
 

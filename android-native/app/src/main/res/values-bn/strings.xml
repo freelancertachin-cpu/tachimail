@@ -290,4 +290,22 @@
     <string name="setup_skip_hint">যেকোনো কার্ড এড়িয়ে যেতে পারেন। এই অনুমতি ছাড়াও TachiMail কাজ করে।</string>
     <string name="settings_setup">সেটআপ ও অনুমতি</string>
     <string name="settings_setup_desc">নোটিফিকেশন, ব্যাকগ্রাউন্ড চেক, ব্যাটারি ও দ্রুত পছন্দ</string>
+    <string name="mgr_title">ইমেইল ম্যানেজার</string>
+    <string name="mgr_note_temp">এগুলো মেইল প্রদানকারীর তৈরি অস্থায়ী ঠিকানা। এটি TachiMail অ্যাকাউন্ট নয় এবং কোনো সাইন-ইন লাগে না।</string>
+    <string name="mgr_current">বর্তমান ঠিকানা</string>
+    <string name="mgr_no_current">এখন কোনো সচল ঠিকানা নেই।</string>
+    <string name="mgr_expires_in">মেয়াদ শেষ হবে %1$s পরে</string>
+    <string name="mgr_create_new">নতুন ঠিকানা তৈরি করুন</string>
+    <string name="mgr_limits">প্রতিটি প্রদানকারী নিজের মেয়াদ ও নিয়ম ঠিক করে। ঠিকানার মেয়াদ বাড়ানো যায় না, আর মেয়াদ শেষ হলে বা প্রদানকারী মুছে দিলে ফিরে পাওয়া যায় না।</string>
+    <string name="mgr_recent">সাম্প্রতিক ঠিকানা</string>
+    <string name="mgr_switch">বদলান</string>
+    <string name="mgr_forget">এই ডিভাইস থেকে সরান</string>
+    <string name="mgr_confirm_leave">আপনার বর্তমান ঠিকানা সাম্প্রতিক তালিকায় সংরক্ষিত নেই, তাই আর ফিরে আসতে পারবেন না। চালিয়ে যাবেন?</string>
+    <string name="mgr_confirm_forget">%1$s এই ডিভাইস থেকে সরাবেন? এর সংরক্ষিত অ্যাক্সেস মুছে যাবে। প্রদানকারীর কাছে থাকা মেইলবক্স মুছবে না।</string>
+    <string name="mgr_switched">ঠিকানা বদলানো হয়েছে</string>
+    <string name="mgr_forgotten">এই ডিভাইস থেকে সরানো হয়েছে</string>
+    <string name="mgr_cleared">সাম্প্রতিক ঠিকানা মুছে ফেলা হয়েছে</string>
+    <string name="mgr_fail_expired">ওই ঠিকানার মেয়াদ শেষ।</string>
+    <string name="mgr_fail_token">ওই ঠিকানার অ্যাক্সেস আর এই ডিভাইসে সংরক্ষিত নেই, তাই খোলা যাবে না।</string>
+    <string name="mgr_fail_gone">ওই ঠিকানা আর পাওয়া যাচ্ছে না।</string>
 </resources>

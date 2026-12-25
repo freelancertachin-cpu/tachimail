@@ -293,4 +293,22 @@
     <string name="setup_skip_hint">You can skip any card. TachiMail works without these permissions.</string>
     <string name="settings_setup">Setup and permissions</string>
     <string name="settings_setup_desc">Notifications, background checks, battery and quick preferences</string>
+    <string name="mgr_title">Email Manager</string>
+    <string name="mgr_note_temp">These are temporary addresses made by mail providers. They are not a TachiMail account and no sign-in is involved.</string>
+    <string name="mgr_current">Current address</string>
+    <string name="mgr_no_current">No active address right now.</string>
+    <string name="mgr_expires_in">expires in %1$s</string>
+    <string name="mgr_create_new">Create new address</string>
+    <string name="mgr_limits">Each provider sets its own lifetime and rules. An address cannot be extended, and once it expires or the provider removes it, it cannot be recovered.</string>
+    <string name="mgr_recent">Recent addresses</string>
+    <string name="mgr_switch">Switch</string>
+    <string name="mgr_forget">Remove from this device</string>
+    <string name="mgr_confirm_leave">Your current address is not saved in recent addresses, so you will not be able to come back to it. Continue?</string>
+    <string name="mgr_confirm_forget">Remove %1$s from this device? Its saved access is deleted. This does not delete the mailbox at the provider.</string>
+    <string name="mgr_switched">Switched address</string>
+    <string name="mgr_forgotten">Removed from this device</string>
+    <string name="mgr_cleared">Recent addresses cleared</string>
+    <string name="mgr_fail_expired">That address has expired.</string>
+    <string name="mgr_fail_token">Access to that address is no longer saved on this device, so it cannot be reopened.</string>
+    <string name="mgr_fail_gone">That address is no longer available.</string>
 </resources>

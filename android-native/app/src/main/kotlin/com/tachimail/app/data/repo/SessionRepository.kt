@@ -98,17 +98,35 @@ class SessionRepository @Inject constructor(
 
     fun cancelCreate() { createJob?.cancel() }
 
+    enum class ActivateResult { OK, NOT_FOUND, EXPIRED, TOKEN_MISSING }
+
     /** Re-opens an unexpired address from history. Requires its token to still be in the vault (if it needs one). */
-    suspend fun activate(address: String, providerName: String): Boolean = lock.withLock {
-        val provider = ProviderId.fromName(providerName) ?: return false
-        val e = history.find(address, providerName) ?: return false
-        if (ExpiryPolicy.isExpired(clock.now(), e.expiresAt)) return false
+    suspend fun activate(address: String, providerName: String): Boolean = activateDetailed(address, providerName) == ActivateResult.OK
+
+    suspend fun activateDetailed(address: String, providerName: String): ActivateResult = lock.withLock {
+        val provider = ProviderId.fromName(providerName) ?: return ActivateResult.NOT_FOUND
+        val e = history.find(address, providerName) ?: return ActivateResult.NOT_FOUND
+        if (ExpiryPolicy.isExpired(clock.now(), e.expiresAt)) return ActivateResult.EXPIRED
         val token = vault.get(TokenVault.keyFor(providerName, address))
-        if (provider != ProviderId.NENZ && token == null) return false
+        if (provider != ProviderId.NENZ && token == null) return ActivateResult.TOKEN_MISSING
+        val previous = _state.value.activeInbox
         val inbox = InboxHandle(provider, address, token, e.expiresAt, e.expiryAssumed)
         store.save(inbox, provider != ProviderId.NENZ)
         history.touch(address, providerName, clock.now())
+        // Leaving another live inbox: apply the same retention rule as createNew() so its token cannot linger without a history row.
+        if (previous != null && !(previous.address == address && previous.provider.name == providerName)) retire(previous)
         activateLocked(inbox, provider != ProviderId.NENZ)
+        ActivateResult.OK
+    }
+
+    /** Removes one remembered address from this device. Refuses the active inbox. Returns false when nothing was removed. */
+    suspend fun forgetAddress(address: String, providerName: String): Boolean = lock.withLock {
+        val active = _state.value.activeInbox
+        if (active != null && active.address == address && active.provider.name == providerName) return false
+        if (history.find(address, providerName) == null) return false
+        vault.remove(TokenVault.keyFor(providerName, address))
+        readState.deleteForInbox(Keys.inboxKey(providerName, address))
+        history.delete(address, providerName)
         true
     }
 

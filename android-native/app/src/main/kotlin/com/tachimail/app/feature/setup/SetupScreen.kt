@@ -281,8 +281,6 @@ fun SetupScreen(
     }
 }
 
-private fun Modifier.height(52.dp) = this.height(52.dp)
-
 @Composable
 private fun SetupCard(title: String, body: String?, status: String? = null, statusGood: Boolean = false, content: @Composable () -> Unit) {
     val motion = LocalMotion.current
