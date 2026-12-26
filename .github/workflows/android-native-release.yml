@@ -8,6 +8,10 @@ on:
       tag:
         description: 'Release tag, e.g. native-v2.0.0-alpha.1'
         required: true
+      commit:
+        description: 'Full commit SHA to build and tag (must have a green native CI run)'
+        required: true
+        default: 'e5b143522699a2c2792fef568985aa63c42f9045'
       prerelease:
         description: 'Mark as pre-release'
         type: boolean
@@ -23,6 +27,7 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    environment: TachiMail
     timeout-minutes: 40
     defaults:
       run:
@@ -31,6 +36,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit }}
 
       - name: Gate 1 - signing secrets present
         env:
@@ -52,7 +59,7 @@ jobs:
 
       - name: Gate 2 - the commit passed native CI
         run: |
-          sha="${GITHUB_SHA}"
+          sha="${{ inputs.commit }}"
           ok=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/android-native.yml/runs?head_sha=${sha}&status=success" --jq '.total_count')
           if [ "$ok" = "0" ]; then echo "::error::No successful 'TachiMail Native Android (isolated)' run for $sha. Run CI first."; exit 1; fi
 
@@ -93,7 +100,7 @@ jobs:
           {
             echo "TachiMail native Android ${{ inputs.tag }}"
             echo
-            echo "- Built from commit ${GITHUB_SHA}, signed with the owner's release key, verified with apksigner."
+            echo "- Built from commit ${{ inputs.commit }}, signed with the owner's release key, verified with apksigner."
             echo "- Temporary-email app: NenzMail, mail.tm and GuerrillaMail providers, secure reader, OTP detection, local notifications."
             echo "- Background checks are periodic (Android decides timing). There is no real-time push unless a backend is deployed."
             echo "- Not yet verified on a physical device."
@@ -105,7 +112,7 @@ jobs:
         run: |
           flags=""
           [ "${{ inputs.prerelease }}" = "true" ] && flags="--prerelease"
-          gh release create "${{ inputs.tag }}" $flags --target "$GITHUB_SHA" --title "TachiMail Android ${{ inputs.tag }}" --notes-file "$RUNNER_TEMP/notes.md" \
+          gh release create "${{ inputs.tag }}" $flags --target "${{ inputs.commit }}" --title "TachiMail Android ${{ inputs.tag }}" --notes-file "$RUNNER_TEMP/notes.md" \
             "$RUNNER_TEMP/TachiMail-${{ inputs.tag }}.apk" "$RUNNER_TEMP/TachiMail-${{ inputs.tag }}.apk.sha256"
       - name: Remove keystore
         if: always()
