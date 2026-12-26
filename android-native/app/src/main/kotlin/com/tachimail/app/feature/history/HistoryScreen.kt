@@ -64,7 +64,7 @@ fun HistoryScreen(onOpenInbox: () -> Unit, vm: HistoryViewModel = hiltViewModel(
                         val expired = ExpiryPolicy.isExpired(now, e.expiresAt)
                         val current = e.address == ui.currentAddress
                         Row(
-                            Modifier.fillMaxWidth().heightIn(min = 64.dp)
+                            Modifier.animateItem().fillMaxWidth().heightIn(min = 64.dp)
                                 .clickable(enabled = !expired && !current) { vm.open(e, onOpenInbox) }
                                 .padding(horizontal = Space.l, vertical = Space.m),
                         ) {

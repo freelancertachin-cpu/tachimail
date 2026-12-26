@@ -19,6 +19,12 @@ is touched by this project. Status: **alpha, not released, not signed, not deplo
 | Local notifications (in-app, optional periodic background check, expiry reminder) | Implemented, **not real-time** |
 | Real-time push | **Not implemented.** Needs a backend and provider support: see `docs/PUSH_BACKEND_REQUIREMENTS.md` |
 
+## First launch, setup and Email Manager
+- First launch plays the logo intro (skipped when Android animations are off), then the Setup Center: app cards plus real permission cards. Setup is reachable later from Settings.
+- Permission state is always read from Android (never stored); only onboarding completion and preferences persist.
+- The Email Manager creates, switches and removes locally remembered temporary addresses. Details of Firebase/login: `docs/FIREBASE_AND_ACCOUNT_STATUS.md`.
+- Releases: manual workflow `android-native-release.yml`, signed only with owner-provided secrets (`TACHIMAIL_KEYSTORE_BASE64`, `TACHIMAIL_KEYSTORE_PASSWORD`, `TACHIMAIL_KEY_ALIAS`, `TACHIMAIL_KEY_PASSWORD`); it refuses to run without them.
+
 ## Build
 
 Requirements: JDK 17, Android SDK 35, Gradle 8.9. **There is no Gradle wrapper in the repo** (it could not be generated in the
